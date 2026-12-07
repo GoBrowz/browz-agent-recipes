@@ -22,6 +22,8 @@ claude mcp add browz -- npx -y @browz/mcp
 
 - The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)). The MCP
   server reads the app's own Local API token from its data folder, so no token goes in any config.
+- A Browz account is optional for local use: this recipe works while the app shows its sign-in
+  screen. An account adds sync across computers, teams and the hosted MCP server for cloud agents.
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) and Node.js 20 or later (for `npx`).
   Without Node, point `command` at the binary inside the app instead, e.g.
   `/Applications/Browz.app/Contents/Resources/browz-mcp` on macOS.

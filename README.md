@@ -25,6 +25,9 @@ it, the output to expect, and what is good to know.
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
 folder, using only our own demo pages, `example.com` and `example.org`.
 
+The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
+[![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz)
+
 ## Before you start
 
 - Install Browz and open it: [gobrowz.com/download](https://gobrowz.com/download). The Local API and
@@ -44,12 +47,8 @@ folder, using only our own demo pages, `example.com` and `example.org`.
 - Give each agent its own local agent key with only the scopes, profiles and sites it needs, rather
   than the owner's token.
 
-## Questions and issues
-
-Open an issue in this repository, or reach Browz support from the app (Settings › Help and support)
-or [gobrowz.com/help](https://gobrowz.com/help.html#contact). Each recipe folder is
-self-contained: copy one into your own project and change it as you like.
-
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+The recipes in this repository are under the MIT licence ([LICENSE](LICENSE)). Browz itself, the
+Browz app and the `@browz/sdk` and `@browz/mcp` packages are not covered by it; they are used under
+the Browz terms ([gobrowz.com](https://gobrowz.com)).
