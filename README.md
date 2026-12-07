@@ -28,6 +28,14 @@ folder, using only our own demo pages, `example.com` and `example.org`.
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
 [![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz)
 
+## Agent skill
+
+[`skills/browz/SKILL.md`](skills/browz/SKILL.md) is an agent skill (the `SKILL.md` format used by
+Claude Code and other agents) that teaches an agent to use Browz: connect over MCP or CDP, one
+isolated session per task, hand sign-ins and CAPTCHAs to a person, and close the session at the end.
+Install it with `npx skills add GoBrowz/browz-agent-recipes`, or copy the folder into your agent's
+skills folder (for Claude Code, `~/.claude/skills/browz/`).
+
 ## Before you start
 
 - Install Browz and open it: [gobrowz.com/download](https://gobrowz.com/download). The Local API and
