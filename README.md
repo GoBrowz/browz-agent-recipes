@@ -28,6 +28,11 @@ folder, using only our own demo pages, `example.com` and `example.org`.
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
 [![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz)
 
+## More
+
+- [MCP tools reference](https://gobrowz.com/docs/mcp-tools): every tool the Browz MCP server exposes.
+- [What breaks AI browser agents](https://gobrowz.com/research/what-breaks-ai-browser-agents): our research report.
+
 ## Agent skill
 
 [`skills/browz/SKILL.md`](skills/browz/SKILL.md) is an agent skill (the `SKILL.md` format used by
