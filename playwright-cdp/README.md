@@ -39,10 +39,11 @@ BROWZ_TEST_URL=https://example.org/ node index.mjs
 ## Expected output
 
 ```json
-{"ok":true,"profileId":"p4c63aea92524310e","browser":"156.0.8078.48","url":"https://example.com/","title":"Example Domain","screenshot":"screenshot.png"}
+{"ok":true,"profileId":"pd6865ba6d5731889","browser":"156.0.8078.48","url":"https://example.com/","title":"Example Domain","screenshot":"screenshot.png"}
 ```
 
-Run on 12 Nov 2026 against Browz 0.1.8 (headless agent, scratch data folder).
+Run on 12 Nov 2026 against Browz 0.1.8, and again on 9 Dec 2026 against Browz 0.1.12 (headless
+agent, scratch data folder).
 
 ## Good to know
 
@@ -52,3 +53,5 @@ Run on 12 Nov 2026 against Browz 0.1.8 (headless agent, scratch data folder).
   fine; Browz's own `browz_snapshot`/`browz_act` (MCP) and `/api/v1/browser/snapshot`/`act` (REST)
   read and act without running any script in the page.
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
+- Guide: [gobrowz.com/integrations/automation/playwright](https://gobrowz.com/integrations/automation/playwright).
+  For an AI agent with Playwright's browser tools, see [playwright-mcp](../playwright-mcp/).

@@ -3,7 +3,8 @@
 Copy-paste examples for people building AI agents and automation on [Browz](https://gobrowz.com).
 Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
 these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
-OpenAPI 3.1), the TypeScript SDK, and CDP for Playwright and Puppeteer.
+OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, and the agent frameworks
+browser-use, Stagehand and Playwright MCP.
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
 it, the output to expect, and what is good to know.
@@ -13,7 +14,10 @@ it, the output to expect, and what is good to know.
 | [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
 | [openai-agents-hosted-mcp](openai-agents-hosted-mcp/) | An OpenAI Agents SDK agent on the hosted server with an agent token | hosted MCP (Streamable HTTP) | ran `--no-llm` against `serve` |
-| [playwright-cdp](playwright-cdp/) | Existing Playwright code inside a Browz profile | Local API + CDP | ran |
+| [playwright-cdp](playwright-cdp/) | Existing Playwright code inside a Browz profile | Local API + CDP | ran (again on 0.1.12) |
+| [playwright-mcp](playwright-mcp/) | Playwright MCP's browser tools for Claude Code, Cursor or any MCP client, in a Browz profile | Local API + CDP, `@playwright/mcp --cdp-endpoint` | ran (check and Claude Code, 0.1.12) |
+| [browser-use](browser-use/) | A browser-use 1.0 agent working in a Browz profile | Local API + CDP, `Browser(cdp_url=…)` | ran `--no-llm` (0.1.12) |
+| [stagehand](stagehand/) | Stagehand 3 `act`, `extract` and `observe` in a Browz profile | `@browz/sdk` + CDP, `stagehandOptions` | ran `check` (0.1.12) |
 | [puppeteer-cdp](puppeteer-cdp/) | Existing Puppeteer code inside a Browz profile | Local API + CDP | ran |
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
@@ -23,7 +27,9 @@ it, the output to expect, and what is good to know.
 | [headless-scheduled](headless-scheduled/) | A scheduled job on a server: one wiped session per page | `browz-mcp serve`, cron/systemd/launchd | ran |
 
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
-folder, using only our own demo pages, `example.com` and `example.org`.
+folder, using only our own demo pages, `example.com` and `example.org`. The rows marked 0.1.12 were
+run on 9 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
+framework and the profile with a scripted stand-in for the model.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
 [![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz)

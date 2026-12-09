@@ -8,3 +8,4 @@ out/
 agent-key
 secrets
 .DS_Store
+.playwright-mcp/

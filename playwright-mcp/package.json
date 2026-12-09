@@ -1,0 +1,24 @@
+{
+  "name": "browz-recipe-playwright-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright MCP attached to a Browz profile over CDP",
+  "bin": {
+    "browz-playwright-mcp": "browz-playwright-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node browz-playwright-mcp.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@browz/sdk": "0.3.0",
+    "@playwright/mcp": "0.0.86"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

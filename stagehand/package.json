@@ -1,0 +1,19 @@
+{
+  "name": "browz-recipe-stagehand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stagehand 3 driving a Browz profile over CDP",
+  "scripts": {
+    "start": "node index.mjs",
+    "check": "node index.mjs --no-llm"
+  },
+  "dependencies": {
+    "@browserbasehq/stagehand": "3.7.4",
+    "@browz/sdk": "0.3.0",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
