@@ -4,7 +4,8 @@ Copy-paste examples for people building AI agents and automation on [Browz](http
 Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
 these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
 OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, the agent frameworks
-browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, and CrewAI, and n8n workflows.
+browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack and Strands Agents, and n8n
+workflows.
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
 it, the output to expect, and what is good to know.
@@ -20,6 +21,8 @@ it, the output to expect, and what is good to know.
 | [stagehand](stagehand/) | Stagehand 3 `act`, `extract` and `observe` in a Browz profile | `@browz/sdk` + CDP, `stagehandOptions` | ran `check` (0.1.12) |
 | [langchain-langgraph](langchain-langgraph/) | A LangChain agent in a LangGraph graph that opens its own Browz session first and always closes it | local MCP (stdio), `langchain.mcp.MCPAdapter`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [crewai](crewai/) | A CrewAI crew whose agent works in its own Browz session, opened and closed around the crew | local MCP (stdio), `MCPServerAdapter`, `browz_session_open` | ran `--no-llm` (0.1.12) |
+| [haystack](haystack/) | A Haystack `Agent` that works in its own Browz session, opened and closed around it | local MCP (stdio), mcp-haystack `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
+| [strands](strands/) | A Strands Agents agent that works in its own Browz session, opened and closed around it | local MCP (stdio), Strands `MCPClient`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [n8n](n8n/) | Three n8n workflows: HTTP Request nodes, the MCP Client node, and an AI Agent with the MCP Client Tool | Local API (REST), `browz-mcp --http` | ran `check --no-llm` (n8n 2.50.8, 0.1.12) |
 | [puppeteer-cdp](puppeteer-cdp/) | Existing Puppeteer code inside a Browz profile | Local API + CDP | ran |
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |

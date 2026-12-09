@@ -1,0 +1,14 @@
+[project]
+name = "browz-recipe-haystack"
+version = "1.0.0"
+description = "A Haystack agent with the Browz MCP tools"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "haystack-ai==3.5.0",
+  "mcp-haystack==3.0.0",
+  "anthropic-haystack==8.2.1",
+  "browz-mcp==0.1.4",
+]
+
+[tool.uv]
+package = false

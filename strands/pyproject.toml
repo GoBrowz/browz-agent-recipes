@@ -1,0 +1,13 @@
+[project]
+name = "browz-recipe-strands"
+version = "1.0.0"
+description = "A Strands Agents agent with the Browz MCP tools"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "strands-agents[anthropic,openai]==1.69.0",
+  "mcp==2.3.0",
+  "browz-mcp==0.1.4",
+]
+
+[tool.uv]
+package = false
