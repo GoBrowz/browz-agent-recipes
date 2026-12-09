@@ -59,7 +59,7 @@ def load_env(path=HERE / ".env"):
                 os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-def browz_toolset() -> MCPToolset:
+def mcp_toolset() -> MCPToolset:
     """An MCPToolset for the local Browz MCP server over stdio. Only BROWZ_* settings are passed on
     (a non-default data folder or port); the token stays in the data folder. Opening a profile can
     take longer than a default timeout, so both are raised."""
@@ -124,7 +124,7 @@ def scripted(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
 
 async def run(args, result: dict) -> None:
     identity = os.environ.get("BROWZ_IDENTITY", "").strip()
-    browz = browz_toolset()
+    browz = mcp_toolset()
     async with browz:                                    # one browz-mcp process for the whole run
         open_args = {"task": "Pydantic AI agent: " + TASK[:150]}
         if identity:
