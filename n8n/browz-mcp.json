@@ -1,0 +1,287 @@
+{
+  "name": "Browz: page check (MCP)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ae416373-cadf-58f8-8d92-c1f88aa213c9",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4403de68-edf8-5a43-9c72-beb435cce7b4",
+              "name": "identity",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "abf8f79e-d86c-51a0-be05-d25dadd6df71",
+              "name": "pageUrl",
+              "value": "https://example.com/",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c9a92f8b-0d84-5cbd-9d0b-72cab9a47326",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://127.0.0.1:50334/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "browz_session_open"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ $json.identity ? { task: 'n8n page check', mode: 'persistent', identity: $json.identity } : { task: 'n8n page check' } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "44c35857-665b-599b-8fb4-cb03d6a3ac3b",
+      "name": "Open session",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "browzMcp",
+          "name": "Browz MCP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://127.0.0.1:50334/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "browz_navigate"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ { id: $('Open session').item.json.content[0].text.profileId, url: $('Settings').item.json.pageUrl } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "e566a9d4-a34a-55d0-93e3-5f1fa188d372",
+      "name": "Open page",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        300
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "browzMcp",
+          "name": "Browz MCP"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://127.0.0.1:50334/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "browz_snapshot"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ { id: $('Open session').item.json.content[0].text.profileId } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "9291d679-4ab4-5ad7-a9a7-013d2b67b71c",
+      "name": "Read page",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "browzMcp",
+          "name": "Browz MCP"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://127.0.0.1:50334/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "browz_session_close"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ { sessionId: $('Open session').item.json.content[0].text.sessionId } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "23043f7b-49f1-5504-80b6-57ca3b611b46",
+      "name": "Close session",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        300
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "browzMcp",
+          "name": "Browz MCP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "872916d8-cf19-5c7e-976a-a3b13f079bfe",
+              "name": "profileId",
+              "value": "={{ $('Open session').item.json.content[0].text.profileId }}",
+              "type": "string"
+            },
+            {
+              "id": "6b8987a2-20e9-5a7b-b472-ec4bb9f59f23",
+              "name": "sessionMode",
+              "value": "={{ $('Open session').item.json.content[0].text.mode }}",
+              "type": "string"
+            },
+            {
+              "id": "fd11f22b-ef90-564c-83e5-f232bb9f3035",
+              "name": "title",
+              "value": "={{ String($('Read page').item.json.content?.[0]?.text ?? '').match(/^Title: (.*)$/m)?.[1] ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a855ca08-62b8-5c39-b84c-0484a9bf39b2",
+              "name": "closed",
+              "value": "={{ $json.content[0].text.state }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6941bfd2-45a9-503b-b0d8-678858bfa781",
+      "name": "Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Open session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open session": {
+      "main": [
+        [
+          {
+            "node": "Open page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open page": {
+      "main": [
+        [
+          {
+            "node": "Read page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read page": {
+      "main": [
+        [
+          {
+            "node": "Close session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Close session": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "id": "bcf1d096100451",
+  "versionId": "5a146422-0118-523f-a91d-8ffea12da237"
+}

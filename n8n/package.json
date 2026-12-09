@@ -1,0 +1,16 @@
+{
+  "name": "browz-recipe-n8n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "n8n workflows that drive Browz profiles: Local API, MCP Client and an AI Agent with the MCP Client Tool",
+  "scripts": {
+    "check": "node check.mjs --no-llm"
+  },
+  "dependencies": {
+    "@browz/sdk": "0.3.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

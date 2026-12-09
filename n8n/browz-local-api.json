@@ -1,0 +1,336 @@
+{
+  "name": "Browz: page check (Local API)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ae416373-cadf-58f8-8d92-c1f88aa213c9",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/profile/create",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: 'n8n-page-check-' + $now.toMillis() }) }}",
+        "options": {}
+      },
+      "id": "fb0f1cf6-22e2-52a0-ab6e-f1f47ce7246d",
+      "name": "Create profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/browser/start",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Create profile').item.json.data.id }) }}",
+        "options": {}
+      },
+      "id": "4f42fb1d-79b0-507d-87f0-df343bd9d971",
+      "name": "Start profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/browser/navigate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Create profile').item.json.data.id, url: 'https://example.com/' }) }}",
+        "options": {}
+      },
+      "id": "e566a9d4-a34a-55d0-93e3-5f1fa188d372",
+      "name": "Open page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/browser/snapshot",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Create profile').item.json.data.id }) }}",
+        "options": {}
+      },
+      "id": "9291d679-4ab4-5ad7-a9a7-013d2b67b71c",
+      "name": "Read page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/browser/stop",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Create profile').item.json.data.id }) }}",
+        "options": {}
+      },
+      "id": "ca99d318-d9fd-5a5e-99d1-31f557dc9350",
+      "name": "Stop profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/profile/delete",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Create profile').item.json.data.id }) }}",
+        "options": {}
+      },
+      "id": "49d2c32f-c567-56b5-bd7a-06e8c9803984",
+      "name": "Delete profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:50333/api/v1/profile/purge",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Create profile').item.json.data.id }) }}",
+        "options": {}
+      },
+      "id": "70bc21c1-ba8a-5b27-b905-ffd9d93106a7",
+      "name": "Purge profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "browzLocalApi",
+          "name": "Browz Local API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "872916d8-cf19-5c7e-976a-a3b13f079bfe",
+              "name": "profileId",
+              "value": "={{ $('Create profile').item.json.data.id }}",
+              "type": "string"
+            },
+            {
+              "id": "fd11f22b-ef90-564c-83e5-f232bb9f3035",
+              "name": "title",
+              "value": "={{ $('Read page').item.json.data?.title ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "54b87336-49e8-5f19-bd15-6b583ecfecf7",
+              "name": "url",
+              "value": "={{ $('Open page').item.json.data?.url ?? '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6941bfd2-45a9-503b-b0d8-678858bfa781",
+      "name": "Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "Create profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create profile": {
+      "main": [
+        [
+          {
+            "node": "Start profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start profile": {
+      "main": [
+        [
+          {
+            "node": "Open page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open page": {
+      "main": [
+        [
+          {
+            "node": "Read page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read page": {
+      "main": [
+        [
+          {
+            "node": "Stop profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop profile": {
+      "main": [
+        [
+          {
+            "node": "Delete profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete profile": {
+      "main": [
+        [
+          {
+            "node": "Purge profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Purge profile": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "id": "8a785fcdb89b5a",
+  "versionId": "dbd584fd-dc96-5c07-b040-56ba3ab20d5c"
+}
