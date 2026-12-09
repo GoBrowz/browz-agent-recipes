@@ -1,6 +1,6 @@
 # Browz agent recipes
 
-Copy-paste examples for people building AI agents and automation on [Browz](https://gobrowz.com).
+Copy-paste examples for people building AI agents and automation on [Browz](https://gobrowz.com/?ref=gh-recipes).
 Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
 these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
 OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, the agent frameworks
@@ -43,8 +43,8 @@ The hosted MCP server is listed on Glama, where you can browse its tools and che
 
 ## More
 
-- [MCP tools reference](https://gobrowz.com/docs/mcp-tools): every tool the Browz MCP server exposes.
-- [What breaks AI browser agents](https://gobrowz.com/research/what-breaks-ai-browser-agents): our research report.
+- [MCP tools reference](https://gobrowz.com/docs/mcp-tools?ref=gh-recipes): every tool the Browz MCP server exposes.
+- [What breaks AI browser agents](https://gobrowz.com/research/what-breaks-ai-browser-agents?ref=gh-recipes): our research report.
 
 ## Agent skill
 
@@ -56,17 +56,17 @@ skills folder (for Claude Code, `~/.claude/skills/browz/`).
 
 ## Before you start
 
-- Install Browz and open it: [gobrowz.com/download](https://gobrowz.com/download). The Local API and
+- Install Browz and open it: [gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes). The Local API and
   the local MCP server read the app's own token from its data folder (`~/.browz/api-token`), so no
   recipe asks you to paste a token. The headless recipe uses `browz-mcp serve` instead of the app.
 - Reference: the MCP tool list ([gobrowz.com/mcp/tools.json](https://gobrowz.com/mcp/tools.json)), the
   Local API ([gobrowz.com/openapi/local-api.json](https://gobrowz.com/openapi/local-api.json)) and the
-  agent guide ([gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents)).
+  agent guide ([gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents?ref=gh-recipes)).
 
 ## Use them responsibly
 
 - Use Browz only where each site's terms allow it, and within Browz's acceptable use policy
-  ([gobrowz.com/acceptable-use](https://gobrowz.com/acceptable-use)): no fraud, no accounts a
+  ([gobrowz.com/acceptable-use](https://gobrowz.com/acceptable-use?ref=gh-recipes)): no fraud, no accounts a
   platform forbids, no returning after a ban, no fake engagement.
 - A person completes CAPTCHAs; Browz never solves them. Your passwords and codes stay in Browz and
   the agent never sees them. When a page needs a person, the agent asks you ([human-handoff](human-handoff/)).
@@ -77,4 +77,4 @@ skills folder (for Claude Code, `~/.claude/skills/browz/`).
 
 The recipes in this repository are under the MIT licence ([LICENSE](LICENSE)). Browz itself, the
 Browz app and the `@browz/sdk` and `@browz/mcp` packages are not covered by it; they are used under
-the Browz terms ([gobrowz.com](https://gobrowz.com)).
+the Browz terms ([gobrowz.com](https://gobrowz.com/?ref=gh-recipes)).

@@ -17,7 +17,7 @@ profiles instead (never deleted).
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Node.js 20 or later.
 
 Credentials come from `~/.browz/api-token` and `~/.browz/agent.json` (`BROWZ_DATA`, `BROWZ_TOKEN`,

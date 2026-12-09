@@ -27,7 +27,7 @@ the MCP Client Tool, the Browz MCP server and the browser are all real.
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)), on the
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)), on the
   same computer as n8n. The Local API and the local MCP server answer on loopback only, so run n8n
   directly on that computer, not in Docker.
 - n8n 2.x (we ran 2.50.8; it needs Node.js 24): `npx n8n`, or your own install.
@@ -91,4 +91,4 @@ model uses the same workflow and was not run for this release.
 - The agent never sees your passwords: sign in by hand once in a persistent identity's window and
   later runs start signed in. A person completes CAPTCHAs; Browz never solves them.
 - Use it only on sites whose terms allow automated access.
-- Guide: [gobrowz.com/integrations/ai-agents/n8n](https://gobrowz.com/integrations/ai-agents/n8n).
+- Guide: [gobrowz.com/integrations/ai-agents/n8n](https://gobrowz.com/integrations/ai-agents/n8n?ref=gh-recipes).

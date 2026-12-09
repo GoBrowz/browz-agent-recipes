@@ -29,7 +29,7 @@ without an API key.
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - [uv](https://docs.astral.sh/uv/) (Python 3.11 to 3.13; CrewAI does not support 3.14 yet).
 - An Anthropic or OpenAI API key for the model. `--no-llm` needs none.
 
@@ -84,4 +84,4 @@ the same crew and tools and was not run for this release.
 - The agent never sees your passwords: sign in by hand once in a persistent identity's window and
   later runs start signed in. A person completes CAPTCHAs; Browz never solves them.
 - Use it only on sites whose terms allow automated access.
-- Guide: [gobrowz.com/integrations/ai-agents/crewai](https://gobrowz.com/integrations/ai-agents/crewai).
+- Guide: [gobrowz.com/integrations/ai-agents/crewai](https://gobrowz.com/integrations/ai-agents/crewai?ref=gh-recipes).

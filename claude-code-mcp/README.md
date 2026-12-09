@@ -20,7 +20,7 @@ claude mcp add browz -- npx -y @browz/mcp
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)). The MCP
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)). The MCP
   server reads the app's own Local API token from its data folder, so no token goes in any config.
 - A Browz account is optional for local use: this recipe works while the app shows its sign-in
   screen. An account adds sync across computers, teams and the hosted MCP server for cloud agents.
@@ -59,7 +59,7 @@ against a scratch data folder).
 ## Good to know
 
 - Your plan sets how many sessions run at once (2 on Free, 5 on Pro 20, and more on larger plans; see
-  [sessions](https://gobrowz.com/docs/ai-agents)). Close sessions you are done with; an ephemeral
+  [sessions](https://gobrowz.com/docs/ai-agents?ref=gh-recipes)). Close sessions you are done with; an ephemeral
   session left open is wiped after `ttlMinutes` (default one day).
 - A session with no proxy uses this computer's IP. Pass `"proxy": "pool"` (or a `proxyId`) to
   `browz_session_open` to give each task its own exit.

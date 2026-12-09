@@ -20,7 +20,7 @@ Two rules make the difference:
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Node.js 20 or later.
 
 The script reads the app's Local API token from `~/.browz/api-token` and the port from
@@ -53,5 +53,5 @@ agent, scratch data folder).
   fine; Browz's own `browz_snapshot`/`browz_act` (MCP) and `/api/v1/browser/snapshot`/`act` (REST)
   read and act without running any script in the page.
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
-- Guide: [gobrowz.com/integrations/automation/playwright](https://gobrowz.com/integrations/automation/playwright).
+- Guide: [gobrowz.com/integrations/automation/playwright](https://gobrowz.com/integrations/automation/playwright?ref=gh-recipes).
   For an AI agent with Playwright's browser tools, see [playwright-mcp](../playwright-mcp/).

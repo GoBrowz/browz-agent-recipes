@@ -21,7 +21,7 @@ No script runs in the page: snapshot reads the accessibility tree and act sends 
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Node.js 20 or later. No packages to install.
 - Optional: two proxies in your Browz pool (`BROWZ_PROXY_A`, `BROWZ_PROXY_B`, their pool ids).
   Without them both profiles share this computer's IP, which a site can use to link them.

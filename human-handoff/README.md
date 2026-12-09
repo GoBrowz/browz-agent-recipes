@@ -27,7 +27,7 @@ browz_request_human" (see the `CLAUDE.md` in [claude-code-mcp](../claude-code-mc
 ## Prerequisites
 
 - The Browz app, installed and open, on the computer you are sitting at
-  ([gobrowz.com/download](https://gobrowz.com/download)).
+  ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Node.js 20 or later.
 
 ## Run it

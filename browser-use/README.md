@@ -26,7 +26,7 @@ Python cell a model would. It checks Browz and browser-use together without an A
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - [uv](https://docs.astral.sh/uv/) (Python 3.11 or later).
 - An Anthropic or OpenAI API key for the model. `--no-llm` needs none.
 - Optional: a proxy from your Browz pool (`browz proxy add …`, or `POST /api/v1/proxy/create`);
@@ -68,4 +68,4 @@ release.
   profile with `BROWZ_PROFILE_ID`) and later runs start signed in. A person completes CAPTCHAs;
   Browz never solves them.
 - Use it only on sites whose terms allow automated access.
-- Guide: [gobrowz.com/integrations/automation/browser-use](https://gobrowz.com/integrations/automation/browser-use).
+- Guide: [gobrowz.com/integrations/automation/browser-use](https://gobrowz.com/integrations/automation/browser-use?ref=gh-recipes).

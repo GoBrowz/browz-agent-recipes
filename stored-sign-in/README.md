@@ -26,7 +26,7 @@ code and the TOTP seed never reach the agent, its model or its logs.
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)), and its
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)), and its
   `browz` command (or set `BROWZ` to it).
 - Node.js 20 or later.
 - For the Claude Code variant: [Claude Code](https://docs.claude.com/en/docs/claude-code).

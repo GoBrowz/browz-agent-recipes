@@ -27,7 +27,7 @@ throwaway profile is gone.
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Node.js 20 or later.
 - An MCP client: Claude Code, Cursor, VS Code, Claude Desktop, or your own.
 
@@ -75,4 +75,4 @@ Playwright MCP 0.0.86 and Claude Code 2.1.
 - The agent never sees your passwords: sign in by hand once in the profile's window and later
   sessions start signed in. A person completes CAPTCHAs; Browz never solves them.
 - Use it only on sites whose terms allow automated access.
-- Guide: [gobrowz.com/integrations/automation/playwright-mcp](https://gobrowz.com/integrations/automation/playwright-mcp).
+- Guide: [gobrowz.com/integrations/automation/playwright-mcp](https://gobrowz.com/integrations/automation/playwright-mcp?ref=gh-recipes).

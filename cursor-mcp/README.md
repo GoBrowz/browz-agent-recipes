@@ -12,7 +12,7 @@ bug report, or read a page behind a sign-in you complete yourself.
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Cursor, and Node.js 20 or later for `npx`. Without Node, set `command` to the binary inside the
   app (`/Applications/Browz.app/Contents/Resources/browz-mcp` on macOS) and `args` to `[]`.
 

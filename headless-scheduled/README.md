@@ -19,7 +19,7 @@ each page it checks.
 - The Browz binaries on the server: on macOS the app bundle
   (`/Applications/Browz.app/Contents/Resources/browz-mcp`; the app need not be open); on Linux x64
   the agent and engine package or the Docker image (see the headless guide,
-  [gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents)). Run it as an ordinary user, never
+  [gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents?ref=gh-recipes)). Run it as an ordinary user, never
   root.
 - Node.js 20 or later for `run.mjs`.
 - About 0.25 GB of memory per open session, plus 1 GB.

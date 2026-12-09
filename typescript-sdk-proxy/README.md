@@ -17,7 +17,7 @@ The typed client, [`@browz/sdk`](https://www.npmjs.com/package/@browz/sdk), end 
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Node.js 22.18 or later (it runs `.ts` files directly), or compile with `tsc`.
 - A proxy you are allowed to use, as a URL: `http://user:pass@host:port` (`https`, `socks4` and
   `socks5` work too). Without one, the profile runs on this computer's IP.

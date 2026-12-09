@@ -22,7 +22,7 @@ file: [gobrowz.com/openapi/local-api.json](https://gobrowz.com/openapi/local-api
 
 ## Prerequisites
 
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download)).
+- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - Python 3.9 or later.
 
 The token is read from `~/.browz/api-token` and the port from `~/.browz/agent.json`
