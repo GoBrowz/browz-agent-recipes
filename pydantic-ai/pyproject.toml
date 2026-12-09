@@ -1,0 +1,12 @@
+[project]
+name = "browz-recipe-pydantic-ai"
+version = "1.0.0"
+description = "A Pydantic AI agent with the Browz MCP tools"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "pydantic-ai-slim[mcp,anthropic,openai]==2.80.0",
+  "browz-mcp==0.1.4",
+]
+
+[tool.uv]
+package = false

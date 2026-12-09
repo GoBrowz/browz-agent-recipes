@@ -4,8 +4,8 @@ Copy-paste examples for people building AI agents and automation on [Browz](http
 Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
 these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
 OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, the agent frameworks
-browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack and Strands Agents, and n8n
-workflows.
+browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack, Strands Agents, Pydantic AI
+and the OpenAI Agents SDK, and n8n workflows.
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
 it, the output to expect, and what is good to know.
@@ -14,7 +14,7 @@ it, the output to expect, and what is good to know.
 |---|---|---|---|
 | [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
-| [openai-agents-hosted-mcp](openai-agents-hosted-mcp/) | An OpenAI Agents SDK agent on the hosted server with an agent token | hosted MCP (Streamable HTTP) | ran `--no-llm` against `serve` |
+| [openai-agents-hosted-mcp](openai-agents-hosted-mcp/) | An OpenAI Agents SDK agent on the hosted server with an agent token | hosted MCP (Streamable HTTP) | ran `--no-llm` against `serve` (0.1.12) |
 | [playwright-cdp](playwright-cdp/) | Existing Playwright code inside a Browz profile | Local API + CDP | ran (again on 0.1.12) |
 | [playwright-mcp](playwright-mcp/) | Playwright MCP's browser tools for Claude Code, Cursor or any MCP client, in a Browz profile | Local API + CDP, `@playwright/mcp --cdp-endpoint` | ran (check and Claude Code, 0.1.12) |
 | [browser-use](browser-use/) | A browser-use 1.0 agent working in a Browz profile | Local API + CDP, `Browser(cdp_url=…)` | ran `--no-llm` (0.1.12) |
@@ -23,6 +23,7 @@ it, the output to expect, and what is good to know.
 | [crewai](crewai/) | A CrewAI crew whose agent works in its own Browz session, opened and closed around the crew | local MCP (stdio), `MCPServerAdapter`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [haystack](haystack/) | A Haystack `Agent` that works in its own Browz session, opened and closed around it | local MCP (stdio), mcp-haystack `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [strands](strands/) | A Strands Agents agent that works in its own Browz session, opened and closed around it | local MCP (stdio), Strands `MCPClient`, `browz_session_open` | ran `--no-llm` (0.1.12) |
+| [pydantic-ai](pydantic-ai/) | A Pydantic AI agent with typed output that works in its own Browz session, opened and closed around it | local MCP (stdio), Pydantic AI `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [n8n](n8n/) | Three n8n workflows: HTTP Request nodes, the MCP Client node, and an AI Agent with the MCP Client Tool | Local API (REST), `browz-mcp --http` | ran `check --no-llm` (n8n 2.50.8, 0.1.12) |
 | [puppeteer-cdp](puppeteer-cdp/) | Existing Puppeteer code inside a Browz profile | Local API + CDP | ran |
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |

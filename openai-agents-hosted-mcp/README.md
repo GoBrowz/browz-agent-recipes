@@ -22,7 +22,7 @@ profile there (same engine, fingerprint, proxy and storage); nothing runs in a h
   and Linux).
 - A Browz **agent token**: in the app, *Automate › Connect an AI agent*, or on your account page.
   It is shown once. Keep it in the environment, never in code.
-- [uv](https://docs.astral.sh/uv/) (or Python 3.10+ with `pip install openai-agents`).
+- [uv](https://docs.astral.sh/uv/) (or Python 3.10+ with `pip install openai-agents==0.26.2`).
 - `OPENAI_API_KEY` for the model (not needed with `--no-llm`).
 
 ## Run it
@@ -58,12 +58,18 @@ With more than one computer online, set `BROWZ_DEVICE_ID` (from the `browz_devic
 With the model, the last field is `"answer"`, e.g. "The page title is Example Domain. I took a
 screenshot, ended the session and deleted the profile."
 
-How this was checked (12 Nov 2026): `--no-llm` ran end to end through `MCPServerStreamableHttp`
-against Browz 0.1.8's `browz-mcp serve` over HTTP with a bearer token (`"tools": 39` there, the
-local server's count). It was not run against the hosted server itself, and the model path was not
-run; it is the SDK's standard `Agent` + `Runner` usage.
+How this was checked (9 Dec 2026, again): `--no-llm` ran end to end through `MCPServerStreamableHttp`
+with openai-agents 0.26.2 (mcp 2.3.0) against Browz 0.1.12's `browz-mcp serve` (headless, scratch
+data folder) over HTTP with a bearer token (`"tools": 39` there, the local server's count); first
+run on 12 Nov 2026 against 0.1.8. It was not run against the hosted server itself, and the model
+path was not run; it is the SDK's standard `Agent` + `Runner` usage. `--no-llm` calls the tools
+directly rather than through a stand-in model.
 
 ## Good to know
+
+- The versions are pinned in `pyproject.toml` and `uv.lock`.
+- For a local agent that opens its own session and gets only the page tools, see the
+  [pydantic-ai](../pydantic-ai/), [strands](../strands/) and [haystack](../haystack/) recipes.
 
 - The hosted server is a free public beta. On the Free plan an account gets 2 hosted sessions at
   once, 2,000 actions and 300 relay minutes a month, and 30 tool calls a minute per connection.
