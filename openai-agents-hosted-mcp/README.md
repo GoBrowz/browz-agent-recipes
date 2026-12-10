@@ -68,8 +68,10 @@ directly rather than through a stand-in model.
 ## Good to know
 
 - The versions are pinned in `pyproject.toml` and `uv.lock`.
-- For a local agent that opens its own session and gets only the page tools, see the
-  [pydantic-ai](../pydantic-ai/), [strands](../strands/) and [haystack](../haystack/) recipes.
+- For the same SDK on the computer with Browz, with an agent that works in its own session and gets
+  only the page tools, see [openai-agents-local-mcp](../openai-agents-local-mcp/) (and the
+  [pydantic-ai](../pydantic-ai/), [strands](../strands/), [haystack](../haystack/) and
+  [llamaindex](../llamaindex/) recipes for other frameworks).
 
 - The hosted server is a free public beta. On the Free plan an account gets 2 hosted sessions at
   once, 2,000 actions and 300 relay minutes a month, and 30 tool calls a minute per connection.

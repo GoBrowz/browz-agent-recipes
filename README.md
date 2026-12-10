@@ -4,8 +4,8 @@ Copy-paste examples for people building AI agents and automation on [Browz](http
 Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
 these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
 OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, Selenium, the agent frameworks
-browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack, Strands Agents, Pydantic AI
-and the OpenAI Agents SDK, and n8n workflows.
+browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack, Strands Agents, Pydantic AI,
+LlamaIndex and the OpenAI Agents SDK, and n8n workflows.
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
 it, the output to expect, and what is good to know.
@@ -24,6 +24,8 @@ it, the output to expect, and what is good to know.
 | [haystack](haystack/) | A Haystack `Agent` that works in its own Browz session, opened and closed around it | local MCP (stdio), mcp-haystack `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [strands](strands/) | A Strands Agents agent that works in its own Browz session, opened and closed around it | local MCP (stdio), Strands `MCPClient`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [pydantic-ai](pydantic-ai/) | A Pydantic AI agent with typed output that works in its own Browz session, opened and closed around it | local MCP (stdio), Pydantic AI `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
+| [llamaindex](llamaindex/) | A LlamaIndex `FunctionAgent` that works in its own Browz session, with the profile id fixed for every tool | `browz-mcp serve` (Streamable HTTP), `llama-index-tools-mcp` `McpToolSpec`, `browz_session_open` | ran `--no-llm` (0.1.12) |
+| [openai-agents-local-mcp](openai-agents-local-mcp/) | An OpenAI Agents SDK agent that works in its own Browz session, opened and closed around it | local MCP (stdio), `MCPServerStdio` with a tool filter, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [n8n](n8n/) | Three n8n workflows: HTTP Request nodes, the MCP Client node, and an AI Agent with the MCP Client Tool | Local API (REST), `browz-mcp --http` | ran `check --no-llm` (n8n 2.50.8, 0.1.12) |
 | [puppeteer-cdp](puppeteer-cdp/) | Existing Puppeteer code inside a Browz profile | Local API + CDP | ran |
 | [selenium](selenium/) | Selenium in a saved profile that keeps its cookies and proxy between runs | Local API + ChromeDriver `debuggerAddress` | ran (0.1.12, ChromeDriver 156) |
