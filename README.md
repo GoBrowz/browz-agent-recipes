@@ -3,7 +3,7 @@
 Copy-paste examples for people building AI agents and automation on [Browz](https://gobrowz.com/?ref=gh-recipes).
 Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
 these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
-OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, the agent frameworks
+OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, Selenium, the agent frameworks
 browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack, Strands Agents, Pydantic AI
 and the OpenAI Agents SDK, and n8n workflows.
 
@@ -26,6 +26,7 @@ it, the output to expect, and what is good to know.
 | [pydantic-ai](pydantic-ai/) | A Pydantic AI agent with typed output that works in its own Browz session, opened and closed around it | local MCP (stdio), Pydantic AI `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [n8n](n8n/) | Three n8n workflows: HTTP Request nodes, the MCP Client node, and an AI Agent with the MCP Client Tool | Local API (REST), `browz-mcp --http` | ran `check --no-llm` (n8n 2.50.8, 0.1.12) |
 | [puppeteer-cdp](puppeteer-cdp/) | Existing Puppeteer code inside a Browz profile | Local API + CDP | ran |
+| [selenium](selenium/) | Selenium in a saved profile that keeps its cookies and proxy between runs | Local API + ChromeDriver `debuggerAddress` | ran (0.1.12, ChromeDriver 156) |
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
 | [two-accounts-side-by-side](two-accounts-side-by-side/) | Two accounts a site allows, signed in at once, kept apart | Local API snapshot + act | ran |
@@ -35,7 +36,7 @@ it, the output to expect, and what is good to know.
 
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
 folder, using only our own demo pages, `example.com` and `example.org`. The rows marked 0.1.12 were
-run on 9 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
+run on 9 and 10 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
 framework and the profile with a scripted stand-in for the model.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:

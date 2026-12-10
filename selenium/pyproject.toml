@@ -1,0 +1,11 @@
+[project]
+name = "browz-recipe-selenium"
+version = "1.0.0"
+description = "Selenium attached to a saved Browz profile with ChromeDriver's debuggerAddress"
+requires-python = ">=3.10"
+dependencies = [
+  "selenium==4.46.0",
+]
+
+[tool.uv]
+package = false
