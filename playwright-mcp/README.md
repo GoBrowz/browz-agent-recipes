@@ -17,13 +17,18 @@ storage, which it keeps between sessions.
 4. when the client disconnects, stops the profile through Browz (`POST /api/v1/browser/stop`), which
    saves its cookies and storage, and deletes and purges a throwaway profile.
 
-A profile gets a new DevTools port at every start, so a fixed `--cdp-endpoint` in an MCP config
-stops working once the profile restarts. The wrapper looks the endpoint up each time. Options after
-the command go to Playwright MCP (for example `--caps vision`).
+A profile gets a new DevTools port at every start, so a fixed `ws://` or `http://` address in an
+MCP config stops working once the profile restarts. The wrapper looks the endpoint up each time.
+Options after the command go to Playwright MCP (for example `--caps vision`). Playwright MCP 0.0.87
+and later can also find the port themselves: see [a fixed config](#a-fixed-config-no-wrapper-playwright-mcp-0087-or-later).
 
 `check.mjs` tests the wiring without a model. It starts the wrapper as an MCP client would, calls
 `browser_navigate` and `browser_snapshot`, reads the title back through Browz, and checks that the
 throwaway profile is gone.
+
+`fixed-config-check.mjs` tests the fixed config below without a model: it sets a cookie through
+Playwright MCP, reconnects, restarts the profile through Browz (new port), reconnects with the same
+`--cdp-endpoint` and reads the cookie back.
 
 ## Prerequisites
 
@@ -37,6 +42,7 @@ throwaway profile is gone.
 cd playwright-mcp
 npm install
 npm run check                    # the wiring, no model: should print "ok": true
+npm run check:fixed              # the fixed config (Playwright MCP 0.0.87+): "ok": true
 claude mcp add playwright -- node "$PWD/browz-playwright-mcp.mjs"   # Claude Code
 claude "Open https://example.com and tell me the page title"
 ```
@@ -46,20 +52,67 @@ Claude Desktop, add the server to their MCP config the same way: `command` `node
 path of `browz-playwright-mcp.mjs`. To use one of your profiles, add
 `"env": { "BROWZ_PROFILE": "Research – Sydney" }` to the server entry.
 
+## A fixed config, no wrapper (Playwright MCP 0.0.87 or later)
+
+Playwright MCP 0.0.87 accepts `remote-debugging://chrome?userDataDir=<folder>` as `--cdp-endpoint`.
+It then reads the browser's current port from the `DevToolsActivePort` file in that folder each time
+it connects. A Browz profile's folder is `<Browz data folder>/profiles/<profile id>` (`~/.browz` by
+default) and does not change, so one MCP config keeps working across profile restarts:
+
+```sh
+browz list               # your profiles and their ids
+browz start pw-agent     # or open the profile in the app
+```
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y", "@playwright/mcp@0.0.87",
+        "--cdp-endpoint", "remote-debugging://chrome?userDataDir=%2FUsers%2Fyou%2F.browz%2Fprofiles%2Fpb8dfa13c988698ee"
+      ]
+    }
+  }
+}
+```
+
+- The folder must be URL-encoded: `node -e "console.log(encodeURIComponent(require('os').homedir() + '/.browz/profiles/<id>'))"`.
+- `chrome` only names the kind of browser; with `userDataDir` set, Playwright MCP reads the port from
+  the Browz profile's folder.
+- Start the profile first. This config attaches and never starts or stops anything: Playwright MCP
+  connects at the first tool call, and if the profile is not running that call fails with
+  "Could not connect to chrome". The profile stays open when the client disconnects; `browz stop
+  pw-agent` (or closing it in the app) saves it.
+- Use the wrapper when you want the profile started and stopped with the client, or a throwaway
+  profile per session.
+
 ## Expected output
 
 `npm run check`:
 
 ```json
-{"ok":true,"tools":25,"profileId":"p5b316ccd740c3264","snapshotTitle":"Example Domain","titleViaBrowz":"Example Domain","profileLeft":false}
+{"ok":true,"tools":25,"profileId":"p49ae17aa85ce7917","snapshotTitle":"Example Domain","titleViaBrowz":"Example Domain","profileLeft":false}
 ```
 
 Claude Code (`claude -p` with this folder's `.mcp.json`, only `browser_navigate` and
 `browser_snapshot` allowed) answered `Example Domain` in 3 turns, and the throwaway profile was
 deleted when it exited.
 
-Both were run on 9 Dec 2026 against Browz 0.1.12 (headless agent, scratch data folder), with
-Playwright MCP 0.0.86 and Claude Code 2.1.
+`npm run check:fixed`:
+
+```json
+{"ok":true,"profileId":"p39401d133c7139ff","portFirst":53621,"title":"Example Domain","afterReconnect":"pwmcp=kept","runningAfterDisconnect":true,"portAfterRestart":53699,"afterRestart":"pwmcp=kept"}
+```
+
+With the fixed config above (`browz start`, then `browz stop` and `browz start` between sessions, so
+the port changed from 54319 to 54523), Claude Code (`claude -p --mcp-config`) answered
+`The page title is "Example Domain" and document.cookie is "signedin=yes"` after the restart.
+
+Both checks and the fixed-config Claude Code run were run on 18 Dec 2026 against Browz 0.1.12
+(headless agent, scratch data folder) with Playwright MCP 0.0.87 and Claude Code 2.1. The wrapper's
+Claude Code run is from 9 Dec 2026, with Playwright MCP 0.0.86.
 
 ## Good to know
 

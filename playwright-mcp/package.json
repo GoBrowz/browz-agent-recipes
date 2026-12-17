@@ -9,11 +9,12 @@
   },
   "scripts": {
     "start": "node browz-playwright-mcp.mjs",
-    "check": "node check.mjs"
+    "check": "node check.mjs",
+    "check:fixed": "node fixed-config-check.mjs"
   },
   "dependencies": {
     "@browz/sdk": "0.3.0",
-    "@playwright/mcp": "0.0.86"
+    "@playwright/mcp": "0.0.87"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2"
