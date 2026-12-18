@@ -1,0 +1,21 @@
+{
+  "name": "browz-recipe-vercel-ai-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Vercel AI SDK agent with the Browz MCP tools",
+  "scripts": {
+    "start": "node index.mjs",
+    "check": "node index.mjs --no-llm"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.125",
+    "@ai-sdk/mcp": "2.0.119",
+    "@browz/sdk": "0.3.0",
+    "ai": "7.1.15",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

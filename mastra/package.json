@@ -1,0 +1,23 @@
+{
+  "name": "browz-recipe-mastra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Mastra agent with the Browz MCP tools",
+  "scripts": {
+    "start": "node index.mjs",
+    "check": "node index.mjs --no-llm"
+  },
+  "dependencies": {
+    "@browz/sdk": "0.3.0",
+    "@mastra/core": "1.91.0",
+    "@mastra/mcp": "2.13.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "ai": "7.1.15"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
