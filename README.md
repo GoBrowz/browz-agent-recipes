@@ -1,12 +1,23 @@
 # Browz agent recipes
 
-Copy-paste examples for people building AI agents and automation on [Browz](https://gobrowz.com/?ref=gh-recipes).
-Each profile in Browz is an isolated browser with its own fingerprint, proxy, cookies and storage;
-these recipes show the ways in: the MCP server, the hosted MCP server, the Local API (REST,
-OpenAPI 3.1), the TypeScript SDK, CDP for Playwright and Puppeteer, Selenium, the agent frameworks
-browser-use, Stagehand, Playwright MCP, LangChain and LangGraph, CrewAI, Haystack, Strands Agents, Pydantic AI,
-LlamaIndex, the OpenAI Agents SDK, the Vercel AI SDK, Mastra and the Claude Agent SDK, and n8n
-workflows.
+Working recipes that give AI agents a persistent, signed-in browser profile with its own proxy, through
+[Browz](https://gobrowz.com/?ref=gh-recipes). Each profile is an isolated browser with its own
+fingerprint, proxy, cookies and storage, so an agent keeps its sign-ins between runs. Recipes cover the
+Claude Agent SDK, Vercel AI SDK, Mastra, Playwright MCP, browser-use, CrewAI, LangChain and LangGraph,
+LlamaIndex, the OpenAI Agents SDK, n8n, Stagehand, Pydantic AI, Haystack, Strands Agents, Claude Code,
+Cursor, Playwright, Puppeteer and Selenium, over the MCP server, the hosted MCP server, the Local API
+(REST, OpenAPI 3.1), the TypeScript SDK and CDP.
+
+## Quick start
+
+1. Install Browz and open it: [gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes).
+2. Pick a recipe from the table below and open its folder.
+3. Follow its README (usually `npm install && node index.mjs`, or `uv run main.py`). Add `--no-llm`
+   where offered to check the setup without a model key.
+
+Requirements: the Browz app running on the same computer (the headless recipe runs `browz-mcp serve`
+instead), Node.js 20+ for the JavaScript recipes, [uv](https://docs.astral.sh/uv/) and Python 3.11+ for the
+Python ones, and a model API key for recipes that run an LLM.
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
 it, the output to expect, and what is good to know.
@@ -50,6 +61,19 @@ The hosted MCP server is listed on Glama, where you can browse its tools and che
 
 ## More
 
+- [All recipes on gobrowz.com](https://gobrowz.com/docs/recipes?ref=gh-recipes) and the integration pages for
+  [Claude Agent SDK](https://gobrowz.com/integrations/ai-agents/claude-agent-sdk?ref=gh-recipes),
+  [Vercel AI SDK](https://gobrowz.com/integrations/ai-agents/vercel-ai-sdk?ref=gh-recipes),
+  [Mastra](https://gobrowz.com/integrations/ai-agents/mastra?ref=gh-recipes),
+  [CrewAI](https://gobrowz.com/integrations/ai-agents/crewai?ref=gh-recipes),
+  [LangGraph](https://gobrowz.com/integrations/ai-agents/langgraph?ref=gh-recipes),
+  [LlamaIndex](https://gobrowz.com/integrations/ai-agents/llamaindex?ref=gh-recipes),
+  [OpenAI Agents SDK](https://gobrowz.com/integrations/ai-agents/openai-agents?ref=gh-recipes),
+  [Pydantic AI](https://gobrowz.com/integrations/ai-agents/pydantic-ai?ref=gh-recipes),
+  [n8n](https://gobrowz.com/integrations/ai-agents/n8n?ref=gh-recipes),
+  [browser-use](https://gobrowz.com/integrations/automation/browser-use?ref=gh-recipes),
+  [Playwright MCP](https://gobrowz.com/integrations/automation/playwright-mcp?ref=gh-recipes),
+  [Stagehand](https://gobrowz.com/integrations/automation/stagehand?ref=gh-recipes).
 - [MCP tools reference](https://gobrowz.com/docs/mcp-tools?ref=gh-recipes): every tool the Browz MCP server exposes.
 - [What breaks AI browser agents](https://gobrowz.com/research/what-breaks-ai-browser-agents?ref=gh-recipes): our research report.
 

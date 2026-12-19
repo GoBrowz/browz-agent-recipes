@@ -64,3 +64,7 @@ Run on 12 Nov 2026 with Python 3.9 against Browz 0.1.8 (headless agent, scratch 
 - Give a script less than the owner's token: a local agent key (`blcl_…`) limits it to some
   profiles, sites and scopes (Browz app: Settings › AI agents).
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
+
+## Guide
+
+- REST API on gobrowz.com: [gobrowz.com/integrations/automation/rest-api](https://gobrowz.com/integrations/automation/rest-api?ref=gh-recipes).

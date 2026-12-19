@@ -41,3 +41,7 @@ page showed, plus the screenshot.
   command runs end to end in [claude-code-mcp](../claude-code-mcp/).
 - Your plan sets how many sessions run at once (Free 2). Close sessions when the task is done.
 - A person completes CAPTCHAs; Browz never solves them. Use it only on sites whose terms allow automated access.
+
+## Guide
+
+- Browz for Cursor on gobrowz.com: [gobrowz.com/browz-for-cursor](https://gobrowz.com/browz-for-cursor?ref=gh-recipes).

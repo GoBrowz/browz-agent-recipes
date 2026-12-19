@@ -46,3 +46,7 @@ Run on 12 Nov 2026 against Browz 0.1.8 with `@browz/sdk` 0.2.0 from npm, through
   Browz's message (caught as `BrowzError`).
 - `cdpEndpoint` is there for Playwright or Puppeteer (see [playwright-cdp](../playwright-cdp/)).
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
+
+## Guide
+
+- Local API and SDK on gobrowz.com: [gobrowz.com/docs/api](https://gobrowz.com/docs/api?ref=gh-recipes).

@@ -45,3 +45,7 @@ Run on 12 Nov 2026 against Browz 0.1.8 (headless agent, scratch data folder).
 - `page.evaluate()` and `page.$()` run script in the page; prefer plain navigation and input where
   you can.
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
+
+## Guide
+
+- Puppeteer on gobrowz.com: [gobrowz.com/integrations/automation/puppeteer](https://gobrowz.com/integrations/automation/puppeteer?ref=gh-recipes).

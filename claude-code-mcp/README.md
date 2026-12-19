@@ -65,3 +65,7 @@ against a scratch data folder).
   `browz_session_open` to give each task its own exit.
 - A person completes CAPTCHAs; Browz never solves them. When a page asks for a person, the agent hands the window to you.
 - Use it only on sites whose terms allow automated access.
+
+## Guide
+
+- Claude Code on gobrowz.com: [gobrowz.com/integrations/ai-agents/claude-code](https://gobrowz.com/integrations/ai-agents/claude-code?ref=gh-recipes).

@@ -160,3 +160,7 @@ each run, tool results included, held neither the password nor the seed.
   `browz_request_human` ([human-handoff](../human-handoff/)). A person completes CAPTCHAs; Browz never
   solves them.
 - Store sign-ins only for sites whose terms allow automated access, and only for your own accounts.
+
+## Guide
+
+- agent sign-in without sharing a password on gobrowz.com: [gobrowz.com/ai-agent-login-without-sharing-password](https://gobrowz.com/ai-agent-login-without-sharing-password?ref=gh-recipes).

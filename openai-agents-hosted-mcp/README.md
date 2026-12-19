@@ -83,3 +83,7 @@ directly rather than through a stand-in model.
 - Page snapshots, screenshots and typed text pass through our server encrypted and are deleted after
   7 days; the action log (tool, profile, page origin and path, outcome) is kept 90 days.
 - A person completes CAPTCHAs; Browz never solves them. Use it only where each site's terms allow automated access.
+
+## Guide
+
+- OpenAI Agents SDK on gobrowz.com: [gobrowz.com/integrations/ai-agents/openai-agents](https://gobrowz.com/integrations/ai-agents/openai-agents?ref=gh-recipes).

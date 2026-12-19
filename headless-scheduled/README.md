@@ -81,3 +81,7 @@ Ubuntu 24.04; the plist with `plutil -lint`.
 - Give scheduled jobs their own local agent key (`browz-mcp agent-token create --profiles own …`)
   instead of the server's token.
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
+
+## Guide
+
+- AI agents on gobrowz.com: [gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents?ref=gh-recipes).

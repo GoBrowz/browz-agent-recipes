@@ -67,3 +67,7 @@ a test stand-in for the person.
 - Your passwords and codes stay in Browz: the agent never sees them. A person completes CAPTCHAs; Browz never solves them. For sign-ins
   you want automated, store them in Browz and let the agent fill them by reference with
   `browz_credential_fill`; the secret stays in Browz.
+
+## Guide
+
+- AI agents on gobrowz.com: [gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents?ref=gh-recipes).

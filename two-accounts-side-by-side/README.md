@@ -59,3 +59,7 @@ Run on 12 Nov 2026 against Browz 0.1.8 (headless agent, scratch data folder).
   details, phone numbers and behaviour.
 - To turn this into an agent task, use `browz_session_open` with a `persistent` mode and one
   `identity` per account over MCP: each identity returns to its own profile, cookies and proxy.
+
+## Guide
+
+- all recipes on gobrowz.com: [gobrowz.com/docs/recipes](https://gobrowz.com/docs/recipes?ref=gh-recipes).
