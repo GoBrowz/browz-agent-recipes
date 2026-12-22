@@ -21,7 +21,8 @@ profiles through MCP, a local REST API, a CLI, SDKs or CDP. The Browz app must b
   must have Browz open with Settings › Account › Remote control on.
 - **CDP:** create and start a profile through the Local API (`http://127.0.0.1:50333`,
   `POST /api/v1/profile/create`, `POST /api/v1/browser/start`, bearer token from
-  `~/.browz/api-token`), then attach to the returned `cdpEndpoint`. Attach, never launch: use
+  `~/.browz/api-token`; let the script read the file, and never print the token or copy it into the
+  chat), then attach to the returned `cdpEndpoint`. Attach, never launch: use
   `chromium.connectOverCDP()` and the existing context (`browser.contexts()[0]`), or
   `puppeteer.connect()`. Disconnect at the end; do not close the browser.
 

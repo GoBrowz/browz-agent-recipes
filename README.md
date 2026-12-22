@@ -57,7 +57,7 @@ run on 9, 10 and 19 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `
 framework and the profile with a scripted stand-in for the model.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
-[![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz.mcp/browz)
+[![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz/browz)
 
 ## More
 
@@ -76,6 +76,16 @@ The hosted MCP server is listed on Glama, where you can browse its tools and che
   [Stagehand](https://gobrowz.com/integrations/automation/stagehand?ref=gh-recipes).
 - [MCP tools reference](https://gobrowz.com/docs/mcp-tools?ref=gh-recipes): every tool the Browz MCP server exposes.
 - [What breaks AI browser agents](https://gobrowz.com/research/what-breaks-ai-browser-agents?ref=gh-recipes): our research report.
+
+## Install as a plugin or extension
+
+This repository is also a small plugin: the local Browz MCP server (39 tools) plus the agent skill below.
+Browz must be installed and open; local use needs no account.
+
+- **Claude Code:** `/plugin install browz --marketplace GoBrowz/browz-agent-recipes`
+- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes`
+- **Clients that load [Agent Plugins](https://agent-plugins.org/):** the manifest is [`plugin.json`](plugin.json),
+  with the server in [`mcp.json`](mcp.json).
 
 ## Agent skill
 

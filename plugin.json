@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "browz",
+  "version": "1.0.0",
+  "description": "Give your agent its own persistent browser profile for each task, with separate cookies, fingerprint and proxy, through the Browz app on your computer.",
+  "displayName": "Browz",
+  "author": {
+    "name": "Browz",
+    "url": "https://gobrowz.com/?ref=gh-recipes"
+  },
+  "homepage": "https://gobrowz.com/docs/ai-agents?ref=gh-recipes",
+  "repository": "https://github.com/GoBrowz/browz-agent-recipes",
+  "license": "MIT",
+  "keywords": [
+    "browz",
+    "browser",
+    "browser-automation",
+    "mcp",
+    "persistent-profiles",
+    "ai-agents"
+  ],
+  "privacyPolicyUrl": "https://gobrowz.com/privacy?ref=gh-recipes",
+  "termsOfServiceUrl": "https://gobrowz.com/terms?ref=gh-recipes"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "browz",
+  "owner": {
+    "name": "Browz",
+    "email": "support@gobrowz.com"
+  },
+  "metadata": {
+    "description": "The Browz plugin for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "browz",
+      "source": "./",
+      "description": "Give your agent its own persistent browser profile for each task, with separate cookies, fingerprint and proxy, through the Browz app on your computer."
+    }
+  ]
+}
