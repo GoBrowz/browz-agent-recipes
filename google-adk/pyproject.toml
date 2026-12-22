@@ -1,0 +1,12 @@
+[project]
+name = "browz-recipe-google-adk"
+version = "1.0.0"
+description = "A Google ADK agent with the local Browz MCP server over stdio"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "google-adk[mcp]==2.17.1",
+  "browz-mcp==0.1.4",
+]
+
+[tool.uv]
+package = false

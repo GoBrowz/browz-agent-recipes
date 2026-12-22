@@ -1,30 +1,67 @@
 # Browz agent recipes
 
-Working recipes that give AI agents a persistent, signed-in browser profile with its own proxy, through
-[Browz](https://gobrowz.com/?ref=gh-recipes). Each profile is an isolated browser with its own
-fingerprint, proxy, cookies and storage, so an agent keeps its sign-ins between runs. Recipes cover the
-Claude Agent SDK, Vercel AI SDK, Mastra, Playwright MCP, browser-use, CrewAI, LangChain and LangGraph,
-LlamaIndex, the OpenAI Agents SDK, n8n, Stagehand, Pydantic AI, Haystack, Strands Agents, Claude Code,
-Cursor, Playwright, Puppeteer and Selenium, over the MCP server, the hosted MCP server, the Local API
-(REST, OpenAPI 3.1), the TypeScript SDK and CDP.
+Give an AI agent its own persistent, signed-in browser over MCP. [Browz](https://gobrowz.com/?ref=gh-recipes)
+runs isolated browser profiles on your computer, each with its own fingerprint, proxy, cookies and
+storage; these are working recipes for the agent tools you already use.
 
-## Quick start
+## Your first MCP call
 
-1. Install Browz and open it: [gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes).
-2. Pick a recipe from the table below and open its folder.
-3. Follow its README (usually `npm install && node index.mjs`, or `uv run main.py`). Add `--no-llm`
-   where offered to check the setup without a model key.
+1. [Download Browz](https://gobrowz.com/download?ref=gh-recipes) (macOS, Windows, Linux) and open it. Local
+   use needs no account and no token.
+2. Add the server to your agent:
 
-Requirements: the Browz app running on the same computer (the headless recipe runs `browz-mcp serve`
-instead), Node.js 20+ for the JavaScript recipes, [uv](https://docs.astral.sh/uv/) and Python 3.11+ for the
-Python ones, and a model API key for recipes that run an LLM.
+   ```sh
+   claude mcp add browz -- npx -y @browz/mcp      # Claude Code
+   codex mcp add browz -- npx -y @browz/mcp       # Codex
+   ```
+
+   Any other MCP client (Cursor and most others read this shape; [OpenCode](opencode-mcp/) has its own):
+
+   ```json
+   { "mcpServers": { "browz": { "command": "npx", "args": ["-y", "@browz/mcp"] } } }
+   ```
+
+3. Ask it: *"Using Browz, open https://example.com in a session of its own, tell me the page title, then
+   close the session."*
+
+No agent at hand? Call the server directly with the MCP Inspector. A browser opens, and the reply holds
+its `profileId` and `sessionId`:
+
+```sh
+npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp \
+  --method tools/call --tool-name browz_session_open --tool-arg task=hello
+```
+
+Close it the same way with `--tool-name browz_session_close --tool-arg sessionId=<sessionId>`.
+
+The local server has 39 tools ([reference](https://gobrowz.com/docs/mcp-tools?ref=gh-recipes)). Agents in the
+cloud use the hosted server, `https://mcp.gobrowz.com/mcp` (17 tools, OAuth, free public beta), which
+needs a Browz account and the app open on your computer.
+
+## Pick a recipe
+
+- **Coding agents:** [Claude Code](claude-code-mcp/), [Codex](codex-mcp/), [OpenCode](opencode-mcp/),
+  [Cursor](cursor-mcp/), [Playwright MCP](playwright-mcp/).
+- **Python frameworks:** [LangChain and LangGraph](langchain-langgraph/), [Google ADK](google-adk/),
+  [OpenAI Agents SDK](openai-agents-local-mcp/), [Pydantic AI](pydantic-ai/), [CrewAI](crewai/),
+  [LlamaIndex](llamaindex/), [Strands Agents](strands/), [Haystack](haystack/), [browser-use](browser-use/).
+- **TypeScript frameworks:** [Vercel AI SDK](vercel-ai-sdk/), [Mastra](mastra/),
+  [Claude Agent SDK](claude-agent-sdk/), [Stagehand](stagehand/).
+- **Your own code:** [Playwright](playwright-cdp/), [Puppeteer](puppeteer-cdp/), [Selenium](selenium/),
+  [Python over REST](python-rest-api/), [TypeScript SDK](typescript-sdk-proxy/), [n8n](n8n/).
+- **Sign-ins and servers:** [hand a sign-in to a person](human-handoff/),
+  [stored sign-ins](stored-sign-in/), [scheduled jobs on a server](headless-scheduled/).
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
-it, the output to expect, and what is good to know.
+it, the output to expect, and what is good to know. Add `--no-llm` or run the check where offered to test
+the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
+[uv](https://docs.astral.sh/uv/) and Python 3.11+.
 
 | Recipe | Shows | Uses | Checked |
 |---|---|---|---|
 | [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1) |
+| [codex-mcp](codex-mcp/) | Codex with one isolated, wiped browser per task and only the tools it needs | local MCP (stdio), `.codex/config.toml` | ran `check` with a scripted model (Codex 0.179, 0.1.12) |
+| [opencode-mcp](opencode-mcp/) | OpenCode as a browsing agent: Browz tools allowed, everything else denied | local MCP (stdio), `opencode.json` | ran with a model and `check` (OpenCode 1.19, 0.1.12) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
 | [openai-agents-hosted-mcp](openai-agents-hosted-mcp/) | An OpenAI Agents SDK agent on the hosted server with an agent token | hosted MCP (Streamable HTTP) | ran `--no-llm` against `serve` (0.1.12) |
 | [playwright-cdp](playwright-cdp/) | Existing Playwright code inside a Browz profile | Local API + CDP | ran (again on 0.1.12) |
@@ -36,6 +73,7 @@ it, the output to expect, and what is good to know.
 | [haystack](haystack/) | A Haystack `Agent` that works in its own Browz session, opened and closed around it | local MCP (stdio), mcp-haystack `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [strands](strands/) | A Strands Agents agent that works in its own Browz session, opened and closed around it | local MCP (stdio), Strands `MCPClient`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [pydantic-ai](pydantic-ai/) | A Pydantic AI agent with typed output that works in its own Browz session, opened and closed around it | local MCP (stdio), Pydantic AI `MCPToolset`, `browz_session_open` | ran `--no-llm` (0.1.12) |
+| [google-adk](google-adk/) | A Google ADK `LlmAgent` that works in its own Browz session, opened and closed around it | local MCP (stdio), ADK `McpToolset` with a `tool_filter`, `browz_session_open` | ran `--no-llm` (ADK 2.17, 0.1.12) |
 | [llamaindex](llamaindex/) | A LlamaIndex `FunctionAgent` that works in its own Browz session, with the profile id fixed for every tool | `browz-mcp serve` (Streamable HTTP), `llama-index-tools-mcp` `McpToolSpec`, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [openai-agents-local-mcp](openai-agents-local-mcp/) | An OpenAI Agents SDK agent that works in its own Browz session, opened and closed around it | local MCP (stdio), `MCPServerStdio` with a tool filter, `browz_session_open` | ran `--no-llm` (0.1.12) |
 | [vercel-ai-sdk](vercel-ai-sdk/) | A Vercel AI SDK `generateText` agent that works in its own Browz session, opened and closed around it | local MCP (stdio), `@ai-sdk/mcp` `createMCPClient`, `browz_session_open` | ran `--no-llm` (0.1.12) |
@@ -53,7 +91,7 @@ it, the output to expect, and what is good to know.
 
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
 folder, using only our own demo pages, `example.com` and `example.org`. The rows marked 0.1.12 were
-run on 9, 10 and 19 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
+run on 9, 10, 19 and 23 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
 framework and the profile with a scripted stand-in for the model.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
@@ -66,6 +104,8 @@ The hosted MCP server is listed on Glama, where you can browse its tools and che
   [Vercel AI SDK](https://gobrowz.com/integrations/ai-agents/vercel-ai-sdk?ref=gh-recipes),
   [Mastra](https://gobrowz.com/integrations/ai-agents/mastra?ref=gh-recipes),
   [CrewAI](https://gobrowz.com/integrations/ai-agents/crewai?ref=gh-recipes),
+  [Codex](https://gobrowz.com/integrations/ai-agents/codex-cli?ref=gh-recipes),
+  [Google ADK](https://gobrowz.com/integrations/ai-agents/google-adk?ref=gh-recipes),
   [LangGraph](https://gobrowz.com/integrations/ai-agents/langgraph?ref=gh-recipes),
   [LlamaIndex](https://gobrowz.com/integrations/ai-agents/llamaindex?ref=gh-recipes),
   [OpenAI Agents SDK](https://gobrowz.com/integrations/ai-agents/openai-agents?ref=gh-recipes),

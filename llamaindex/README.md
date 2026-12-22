@@ -83,6 +83,9 @@ with a model uses the same agent and tools and was not run for this release.
   open, but each call then starts a new server process; over HTTP the server is started once.
 - `allowed_tools` plus partial parameters is the smallest useful surface: the model can only work in
   the one profile the script opened, and cannot open a second browser or delete a profile.
+- `global_partial_params` applies to every tool you allow. All five page tools take `id`; if you add a
+  tool that does not, take the parameter off for it with
+  `partial_params_by_tool={"<tool>": {"id": None}}`.
 - For real limits, give the agent a local agent key instead of the server's token
   (`browz-mcp agent-token create --name llamaindex --profiles own --sites example.com` prints it once,
   add `--data <folder>` for a `serve` data folder; save it to a file only you can read, then run with

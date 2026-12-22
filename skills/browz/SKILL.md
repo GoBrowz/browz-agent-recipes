@@ -14,7 +14,7 @@ profiles through MCP, a local REST API, a CLI, SDKs or CDP. The Browz app must b
 ## Connect
 
 - **Local MCP (stdio), preferred:** `npx -y @browz/mcp` (or `uvx browz-mcp`). For Claude Code:
-  `claude mcp add browz -- npx -y @browz/mcp`. It reads the app's own credentials, so there is no
+  `claude mcp add browz -- npx -y @browz/mcp`; for Codex: `codex mcp add browz -- npx -y @browz/mcp`. It reads the app's own credentials, so there is no
   token to paste.
 - **Hosted MCP (free public beta), for cloud agents:** `https://mcp.gobrowz.com/mcp` (Streamable
   HTTP, OAuth 2.1 or a Browz agent token as a bearer token). It relays to the user's computer, which
@@ -52,7 +52,8 @@ profiles through MCP, a local REST API, a CLI, SDKs or CDP. The Browz app must b
 ## Recipes and reference
 
 Complete, runnable examples in this repository:
-[claude-code-mcp](../../claude-code-mcp/), [cursor-mcp](../../cursor-mcp/),
+[claude-code-mcp](../../claude-code-mcp/), [codex-mcp](../../codex-mcp/),
+[opencode-mcp](../../opencode-mcp/), [cursor-mcp](../../cursor-mcp/),
 [openai-agents-hosted-mcp](../../openai-agents-hosted-mcp/), [playwright-cdp](../../playwright-cdp/),
 [puppeteer-cdp](../../puppeteer-cdp/), [typescript-sdk-proxy](../../typescript-sdk-proxy/),
 [python-rest-api](../../python-rest-api/), [human-handoff](../../human-handoff/),

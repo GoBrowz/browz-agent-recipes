@@ -1,0 +1,21 @@
+# Project-scoped Codex settings: Codex reads this file once you trust the project.
+# To have Browz in every project instead: codex mcp add browz -- npx -y @browz/mcp
+
+[mcp_servers.browz]
+command = "npx"
+args = ["-y", "@browz/mcp"]
+# The first start may download the launcher, and a slow page can take a while to load.
+startup_timeout_sec = 60
+tool_timeout_sec = 120
+# Wait for the server before the first turn, and stop if it does not start.
+required = true
+# The session and page tools. The agent cannot list, change or delete your profiles.
+enabled_tools = [
+  "browz_session_open", "browz_session_close", "browz_request_human",
+  "browz_navigate", "browz_snapshot", "browz_act", "browz_wait", "browz_screenshot",
+]
+# These tools run without asking. Use "prompt" to approve each call yourself.
+default_tools_approval_mode = "approve"
+# Codex passes only a few variables to MCP servers. These are used only when you set them: a local
+# agent key, another data folder, another copy of the server.
+env_vars = ["BROWZ_LOCAL_AGENT_TOKEN_FILE", "BROWZ_DATA", "BROWZ_MCP"]
