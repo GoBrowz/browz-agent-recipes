@@ -10,3 +10,4 @@ secrets
 .DS_Store
 .playwright-mcp/
 .key/
+.state/

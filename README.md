@@ -52,7 +52,8 @@ needs a Browz account and the app open on your computer.
   [Claude Agent SDK](claude-agent-sdk/), [Stagehand](stagehand/).
 - **Your own code:** [Playwright](playwright-cdp/), [Puppeteer](puppeteer-cdp/), [Selenium](selenium/),
   [Python over REST](python-rest-api/), [TypeScript SDK](typescript-sdk-proxy/), [n8n](n8n/).
-- **Sign-ins and servers:** [stay signed in between runs](stay-signed-in/),
+- **Sign-ins and servers:** [two agents at once, each with its own profile, proxy and sign-in](two-accounts-side-by-side/),
+  [stay signed in between runs](stay-signed-in/),
   [hand a sign-in to a person](human-handoff/), [stored sign-ins](stored-sign-in/),
   [limit an agent to three sites](three-sites-only/),
   [scheduled jobs on a server](headless-scheduled/).
@@ -89,7 +90,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | [selenium](selenium/) | Selenium in a saved profile that keeps its cookies and proxy between runs | Local API + ChromeDriver `debuggerAddress` | ran (0.1.12, ChromeDriver 156) |
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
-| [two-accounts-side-by-side](two-accounts-side-by-side/) | Two accounts a site allows, signed in at once, kept apart | Local API snapshot + act | ran |
+| [two-accounts-side-by-side](two-accounts-side-by-side/) | Two agents at the same time, each in its own profile with its own proxy, cookies, sign-in and key; proved from the shop's log, with one agent killed and recovered | local MCP with an agent key per agent, `browz_session_open`, `browz_session_resume`, `@browz/sdk` | ran (script and Claude Code, 0.1.12) |
 | [stay-signed-in](stay-signed-in/) | An agent that stays signed in between runs, and stops with a clear message when the session has ended | local MCP, persistent `browz_session_open`, `browz_wait`, `browz_request_human` | ran (script, hand-off and Claude Code, 0.1.12) |
 | [three-sites-only](three-sites-only/) | A research agent whose key allows three sites and one profile: a planted line sends it to a fourth, Browz refuses, the run reports it | local MCP with an agent key, `--sites`, `--profiles` | ran (script and Claude Code, 0.1.12) |
 | [human-handoff](human-handoff/) | The agent hands the window to you for a sign-in, then carries on | local MCP, `browz_request_human` | ran (headed Mac) |

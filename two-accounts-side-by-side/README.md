@@ -1,65 +1,199 @@
-# Two accounts, side by side, kept apart
+# Two agents at once, each in its own profile, with its own proxy and sign-in
 
-Two Browz profiles sign in to the same site at the same time, each to its own account, and neither
-sees the other's session. For people and agents that hold more than one account where the site
-allows it: a business and a personal account, or one account per client you manage.
+You look after two accounts and want an agent on each, at the same time, over MCP. The mix-ups to avoid are easy to
+make: one agent acting in the other's account, a cookie carried across, a request that leaves through the wrong proxy.
 
-## What it does
+Here each agent gets a [Browz](https://gobrowz.com/?ref=gh-recipes) profile of its own, tied to its own proxy, and a key that
+opens that profile and no other. A small made-up shop runs on your computer behind two test proxies, so you need no real accounts
+and buy no proxy. The shop writes down every request with the proxy, the account and the cookies it came with, and the run is judged
+from that log, **not from what the agents say**.
 
-`index.mjs` serves a small demo shop on `127.0.0.1` (a form that sets a session cookie, and an
-account page), then:
+| | amber's agent | birch's agent |
+|---|---|---|
+| signed in as | `amber` | `birch` |
+| proxy | `north` | `south` |
+| its key opens | amber's profile | birch's profile |
 
-1. creates two profiles, one per account (optionally each on its own proxy);
-2. starts both;
-3. signs each one in at the same time, the way a person would: `POST /api/v1/browser/snapshot` to
-   read the form, `POST /api/v1/browser/act` to fill the field and click the button,
-   `POST /api/v1/browser/wait` until the page says who is signed in;
-4. opens the account page in both and checks that each still shows only its own account;
-5. stops, deletes and purges both profiles.
+| File | What it is |
+|---|---|
+| `demo-shop.mjs` | the shop, and the two test proxies that label what passes through them |
+| `setup.mjs` | your side, once: test the proxies, make the profiles, sign in, make the keys |
+| `session.mjs` | your side, every run: open the two browsers, close them, take over one that was left open |
+| `agent.mjs` | one agent as a plain script, no model; it packs the open orders of its account |
+| `run.mjs` | both agents at the same time, as scripts or as two Claude Code sessions |
+| `check.mjs` | the verdict, from the shop's log |
+| `test.mjs` | all of it by itself, with a crash in the middle |
+| `config.mjs`, `browz.mjs` | who works where; a few lines that call the Browz MCP server |
+| `index.mjs` | the short version, over the Local API: two sign-ins side by side, no agents, keys or test proxies. It makes two profiles of its own |
 
-No script runs in the page: snapshot reads the accessibility tree and act sends real input events.
+## Steps
 
-## Prerequisites
-
-- The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
-- Node.js 20 or later. No packages to install.
-- Optional: two proxies in your Browz pool (`BROWZ_PROXY_A`, `BROWZ_PROXY_B`, their pool ids).
-  Without them both profiles share this computer's IP, which a site can use to link them.
-
-## Run it
+You need the Browz app, installed and open ([download](https://gobrowz.com/download?ref=gh-recipes); no account
+needed), Node.js 20.11 or later, and an internet connection: Browz looks up each proxy's exit address before it opens a profile.
 
 ```sh
 cd two-accounts-side-by-side
-node index.mjs
-BROWZ_PROXY_A=px… BROWZ_PROXY_B=px… node index.mjs
+npm install
+npm run shop                 # terminal 1: the shop and the two test proxies; leave it running
 ```
+
+In a second terminal:
+
+```sh
+npm run setup                # 1. proxies, profiles, sign-ins, keys
+npm start                    # 2. both agents at the same time, then the check
+node run.mjs --kill amber    # 3. again, but amber's agent is killed after its second order
+node run.mjs amber           # 4. recover amber
+npm run revoke               # 5. when you are done: the keys stop working
+```
+
+**With two Claude Code sessions**, use `npm run claude` for step 2 and add `--claude` in steps 3 and 4. Each session gets its account's
+name, its profile id, the rules in `claude-code/rules.md`, its own key and four Browz tools: open a page, read it, click, wait. Neither is told that the
+other exists.
+
+**To test it all by itself**, with your own shop stopped: `npm test`, or `npm test -- --claude`.
 
 ## Expected output
 
-```json
-{
-  "ok": true,
-  "site": "http://127.0.0.1:63852",
-  "accounts": [
-    { "profile": "p792b6d0b22982419", "expected": "alice", "title": "Account", "heading": "Signed in as alice" },
-    { "profile": "p4f4f7fd8faf44a2f", "expected": "bob", "title": "Account", "heading": "Signed in as bob" }
-  ]
-}
+```text
+$ npm start
+the key of amber on the profile of birch: Error: profile pc404304c5ad633dd is outside the profiles this agent token may use
+the key of birch on the profile of amber: Error: profile p82f2d44ea7065705 is outside the profiles this agent token may use
+[amber] packed order 101
+[birch] packed order 201
+[amber] packed order 102
+[birch] packed order 202
+…
+What the shop saw:
+account  proxy  requests  browser cookie  session cookie  packed
+amber    north  11        8dc12243        7d1e150a        101 102 103 104
+birch    south  11        8083d5f1        8e4b7ba0        201 202 203 204
+OK: 22 requests, each through its own account's proxy, no cookie shared.
 ```
 
-Run on 12 Nov 2026 against Browz 0.1.8 (headless agent, scratch data folder).
+The check fails (exit code 1) when any request came through the other proxy or none, a cookie was seen with two accounts or two proxies,
+an order was packed twice or not at all, or the two did not overlap in time. `npm test` also spoils a copy of the log in each
+of these ways but the last, to show that the check can fail.
 
-## Good to know
+## When one agent dies
 
-- **Only where the site allows it.** Many sites limit how many accounts one person may hold, or
-  forbid automated sign-ups. Browz's acceptable use policy forbids creating accounts a platform
-  forbids, fake-account networks, and returning to a service after a ban.
-- Separate cookies and storage are guaranteed by the profile folders. Whether a site can still link
-  two accounts depends on more than the browser: your IP (give each profile its own proxy), payment
-  details, phone numbers and behaviour.
-- To turn this into an agent task, use `browz_session_open` with a `persistent` mode and one
-  `identity` per account over MCP: each identity returns to its own profile, cookies and proxy.
+```text
+$ node run.mjs --kill amber
+[amber] KILLED. Its session is still open in Browz.
+[birch] packed order 203
+[birch] packed order 204
+…
+amber    north  9         8dc12243        7d1e150a        101 102 103
+birch    south  11        8083d5f1        8e4b7ba0        201 202 203 204
 
-## Guide
+$ node run.mjs amber
+Browz: Error: identity two-agents/amber is already in open session as_5d6ceb…; resume or close that session (two agents never share one identity's storage)
+       resuming as_5d6ceb…
+[amber] packed order 104
+```
 
-- all recipes on gobrowz.com: [gobrowz.com/docs/recipes](https://gobrowz.com/docs/recipes?ref=gh-recipes).
+- **The other agent does not notice.** It has its own browser, proxy and session.
+- **The killed agent's session stays open**, and Browz refuses to open that identity a second time. `session.mjs` reads the
+  session id from the refusal and calls `browz_session_resume`, which attaches to the browser, or starts it again if that died too. The
+  sign-in is still there. To close the session instead: `node session.mjs close amber`.
+- **Resuming takes the session over**, so first be sure that no other run is still using it.
+- **Read the page again before you carry on.** In this run order 103 was packed although the agent was killed after 102: the click
+  was already on its way. An agent that trusted its own list would have tried it twice.
+
+## The keys
+
+`setup.mjs` makes one for each agent, for one day, with the [Browz SDK](https://gobrowz.com/docs/ai-agents?ref=gh-recipes):
+
+```js
+api.agentKeys.create({ name: 'two-agents-amber', profiles: [profileId], scopes: ['browz:browser'], days: 1 })
+```
+
+- **`profiles`**: this profile only. A call with any other profile id is refused by Browz, whatever the model was talked into.
+- **`scopes: ['browz:browser']`**: open pages, read them and act on them. The key cannot open or close a profile, or choose its proxy, so
+  `session.mjs` does the opening as you.
+- **Leave the scopes out and the key can also list all your saved proxies**, those of the other agent included: names, hosts and usernames, not
+  passwords. That is how Browz 0.1.12 works, and `npm test` shows it. If your agent needs the wider scopes, put nothing private in those fields.
+- The key does not limit which sites the agent opens. For that, see [three-sites-only](../three-sites-only/).
+
+The key reaches the agent's MCP server as a file name; see `.state/amber.mcp.json` after the setup. To sit at the two sessions yourself:
+
+```sh
+node session.mjs open                                                    # prints the two profile ids
+claude --mcp-config .state/amber.mcp.json --strict-mcp-config            # terminal 2: give it its profile id and a job
+claude --mcp-config .state/birch.mcp.json --strict-mcp-config            # terminal 3
+node session.mjs close                                                   # at the end
+```
+
+## With your own proxies and sites
+
+First check that you may: use it only with accounts you are allowed to run, follow **each site's rules on multiple accounts** and on
+automated access, and stay within the [acceptable use policy](https://gobrowz.com/acceptable-use?ref=gh-recipes). If a site allows one account
+per person, separate profiles do not change that.
+
+1. **Test the proxies before anything else.** This changes nothing in Browz:
+
+   ```sh
+   export PROXY_NORTH='http://user:password@host-a:8000'     # http, https, socks4 or socks5
+   export PROXY_SOUTH='http://user:password@host-b:8000'
+   npm run proxies
+   ```
+
+   Both must work, and the two exit addresses must differ. Run it again an hour later: a rotating proxy will show another
+   address, and some sites end a sign-in when the address changes.
+   If you change a proxy later, run `npm run setup` again. In 0.1.12 a profile keeps its own copy of the proxy, so editing the saved proxy
+   alone does not reach it; the setup updates both.
+2. In `config.mjs`, change the names in `ACCOUNTS` and `SHOP`. The made-up shop cannot be reached through a real proxy.
+3. In `setup.mjs`, take out the `signIn` line and run `npm run setup`. Then open each profile in the Browz app (it is called "Agent identity
+   two-agents/…"), sign in by hand and close it. The agent needs no password.
+4. Put your job in `agent.mjs`, or in the task in `run.mjs` and in `rules.md`. Keep the test for the account's name on every page.
+5. A real site does not show you its log, so `check.mjs` cannot judge it, and `run.mjs` stops without the demo shop. Use `session.mjs open`,
+   start your two agents, and look for yourself once: an address checker such as `https://api.ipify.org` and the account page, in both profiles.
+
+If a proxy stops working, Browz does not open the profile: `REFUSING TO LAUNCH … Browz never launches a proxied profile on this machine's own
+connection instead.`
+
+## What this does not do
+
+It keeps the work, the cookies and the sign-ins apart. It does not hide that both profiles run on one computer:
+
+- **The hardware looks the same.** Two profiles on one computer still share most of what a page can read about it. On our Mac the processor count,
+  screen size and graphics card were identical. A site that compares the two can see that.
+- **The two test proxies share one exit address: your own.** They run on your computer and are there to show which way a request went. Two real
+  proxies change the address, and nothing else.
+- **You are still one person.** A phone number, card, recovery email or working pattern can connect two accounts.
+- **A key covers Browz, not the computer.** `run.mjs` starts Claude Code with its built-in tools off. An agent with a shell can read your files, the
+  other agent's key among them. Run one you do not trust as another user or in a container.
+
+## What can go wrong
+
+- **`not signed in as amber`**: the demo shop forgets sign-ins when it restarts. Run `npm run setup` again. On a real site a person signs in again; see
+  [stay-signed-in](../stay-signed-in/).
+- **`unauthorized: this agent token was revoked by the owner`**, or expired (one day here): run `npm run setup`.
+- **`trial-profile-limit`**: without an account Browz keeps up to 3 profiles on a computer, and in 0.1.12 a deleted one still counts. This
+  recipe makes two and uses them every time. `index.mjs` needs room for two more on each run, so without an account it runs once,
+  in a Browz that has at most one profile.
+- **`EADDRINUSE`, port 4220, 4221 or 4222**: something else uses it. Set `PORT=5220`, the same in both terminals, and run the setup again.
+- **Linux**: the Browz app has a known problem on Ubuntu 23.10 and later. See the
+  [download page](https://gobrowz.com/download?ref=gh-recipes) first.
+
+## What was run
+
+On 24 December 2026, on an Apple silicon Mac, headless, with the released Browz 0.1.12 for macOS (the file on the download page, checked by
+its SHA-256), a scratch home and data folder, no Browz account, the two test proxies and only the demo shop:
+
+- **Script:** `npm test` passed, repeatedly, and the steps above by hand. Also by hand: the browser killed with `kill -9` and resumed; a session
+  closed instead of resumed; a proxy that was down, and one with a wrong password; a restarted shop; a revoked key; another port.
+- **Claude Code 2.1.357, `npm test -- --claude`:** Claude Haiku 5.5 six times and Claude Sonnet 5.5 twice. Each time both sessions worked at once, amber's was
+  killed after two orders, birch's finished, and a new session packed amber's last two. All eight passed. After that we changed only how
+  `setup.mjs` updates a proxy, and ran it again from a fresh clone, below.
+- **From a fresh clone, with an empty data folder:** `npm test`, and `npm test -- --claude` with Claude Haiku twice: all passed.
+
+Eight clean runs of a short, friendly job say little about longer ones. The Browz agent and MCP server from the app were started directly, without
+opening the app's own window. Not run: Windows, Linux, commercial proxies, real websites, a sign-in by hand, a window on screen, more than two
+agents, or the two Claude Code sessions typed into by a person.
+
+## Guides
+
+- [Browz for AI agents](https://gobrowz.com/docs/ai-agents?ref=gh-recipes), with every key option, and its
+  [39 local MCP tools](https://gobrowz.com/docs/mcp-tools?ref=gh-recipes)
+- Related recipes: [stay-signed-in](../stay-signed-in/), [three-sites-only](../three-sites-only/), [human-handoff](../human-handoff/)
