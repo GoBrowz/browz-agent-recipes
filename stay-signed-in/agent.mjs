@@ -38,7 +38,8 @@ async function askPersonToSignIn(call, id) {
 
 /** The job. Replace it with yours; it only ever gets text from a signed-in page. */
 function saveOrders(snapshot) {
-  const orders = [...snapshot.matchAll(/Order (\d+) ([^"\n]+)/g)].map(([, number, item]) => ({ number, item }));
+  const orders = [...snapshot.matchAll(/text "(\d+)"\s+- text "([^"]+)"\s+- text "([^"]+)"/g)] // one list item: number, item, status
+    .map(([, number, item, status]) => ({ number, item, status })).filter((o) => !o.status.includes('Packed'));
   mkdirSync('out', { recursive: true });
   writeFileSync('out/orders.json', `${JSON.stringify(orders, null, 2)}\n`);
   console.log(`OK: signed in, ${orders.length} open orders saved to out/orders.json`);

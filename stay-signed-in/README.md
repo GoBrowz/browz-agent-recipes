@@ -11,6 +11,12 @@ saves nothing, says so, and exits with code 3 until a person signs in again.
 It runs against a small demo shop on your own computer with a made-up account, so you need no real account
 to try it.
 
+[![Claude Code is asked to mark a demo shop's paid orders as packed. It opens a saved Browz profile that is already signed in, packs two orders, leaves the unpaid one and reports back. In a second run, with Browz closed in between, it is still signed in and packs two more.](https://raw.githubusercontent.com/GoBrowz/browz-agent-recipes/media/stays-signed-in.gif)](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12)
+
+*44 seconds, no sound: [play the video](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12) · [transcript](https://github.com/GoBrowz/browz-agent-recipes/tree/media#readme). Two real runs on the same day, with Browz closed in between and waiting time cut, on a local
+demo shop. Claude had short project notes: the rules in `claude-code/rules.md`, the shop's address and the profile's name. The terminal and browser bar are
+drawn for the video. [Do the same job yourself](#the-job-in-the-video).*
+
 | File | What it is |
 |---|---|
 | `agent.mjs` | the agent as a plain script, no model: the check, the hand-off to a person, a small job |
@@ -59,6 +65,20 @@ It gives Claude the task, the rules in `rules.md` and five Browz tools. It then 
 the page snapshots Claude received, so the exit code does not depend on how Claude words its answer. The sign-in
 is still yours to do, with step 2. To use the rules in your own project, paste them into its `CLAUDE.md` and add the server with
 `claude mcp add browz -- npx -y @browz/mcp`.
+
+### The job in the video
+
+With the demo shop running and signed in (step 2):
+
+```sh
+# Claude marks the paid orders as packed and leaves the rest
+node claude-code/run.mjs --pack
+# the next day's orders; quit and open Browz first if you like, but leave the shop running
+npm run next-day
+node claude-code/run.mjs --pack
+```
+
+This gives Claude one more tool, `browz_act`, to click with. The request and the answer are worded a little differently from the video.
 
 **To test it all by itself:** `npm test` (about a minute).
 
@@ -140,6 +160,9 @@ SHA-256), a scratch home and data folder, no Browz account, no proxy, and only t
   only in a `CLAUDE.md` were not loaded, because our test folder was inside a Claude Code scratchpad, where it skips that file, so Claude
   left its session open and blocked the next one; and an exit code taken from
   Claude's last line was once wrong. So the script passes the rules itself and reads the pages itself.
+- **On 24 December,** after the shop got the look, the order status and the "Mark packed" buttons it has in the video: `npm test` passed; with Claude Haiku,
+  `run.mjs` once, and `run.mjs --pack` signed in on both days, with Browz closed in between (it packed the two paid orders each time and left the
+  third), and once after the session had ended (exit 3).
 - **From a fresh clone:** `npm test` with the server started by `npx -y @browz/mcp`, and `run.mjs` once signed out and
   once signed in.
 

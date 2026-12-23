@@ -22,9 +22,16 @@ function reset() {
 }
 reset();
 
-const page = (title, body) => `<!doctype html><html lang="en"><meta charset="utf-8"><title>${title}</title><body><h1>${title}</h1>${body}</body></html>`;
-const ordersPage = (account) => page('Orders', `<p>Signed in as ${account}</p><ul>${orders[account].map((o) => `<li>Order ${o.number}: ${o.item}.
-  ${o.packed ? 'Packed.' : `<form method="post" action="/pack/${o.number}"><button>Pack order ${o.number}</button></form>`}</li>`).join('')}</ul>`);
+const css = `*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#14161a;font:600 30px/1.2 -apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:14px 0}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;height:52px}
+h1{font-size:34px;margin:0}header p{margin:0;background:#dcfce7;color:#14532d;border-radius:99px;padding:8px 24px;font-size:29px}
+ul{list-style:none;margin:0;padding:0}li{background:#fff;border:2px solid #e2e5ea;border-radius:14px;height:68px;padding:0 8px 0 22px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+form{margin:0}button{font:inherit;font-size:26px;background:#1d4ed8;color:#fff;border:0;border-radius:10px;height:50px;padding:0 20px}
+li.packed{background:#f0fdf4;border-color:#22c55e}li.packed b{color:#15803d;padding-right:16px}`;
+const page = (title, body, top = `<h1>${title}</h1>`) => `<!doctype html><html lang="en"><meta charset="utf-8"><title>${title}</title><style>${css}</style><body><main>${top}${body}</main></body></html>`;
+const ordersPage = (account) => page('Orders', `<ul>${orders[account].map((o) => `<li class="${o.packed ? 'packed' : ''}"><span>${o.number} ${o.item}</span>
+  ${o.packed ? '<b>&#10003; Packed</b>' : `<form method="post" action="/pack/${o.number}"><button>Pack order ${o.number}</button></form>`}</li>`).join('')}</ul>`,
+`<header><h1>Demo Shop</h1><p>Signed in as ${account}</p></header>`);
 
 const shop = http.createServer((req, res) => {
   const proxy = req.headers['x-test-proxy']; // the proxies replace whatever the browser sent under this name

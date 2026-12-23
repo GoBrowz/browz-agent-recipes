@@ -5,6 +5,12 @@ Give an AI agent its own persistent, signed-in browser over MCP.
 with its own proxy, cookies and storage, plus a consistent fingerprint; these are working recipes
 for the agent tools you already use.
 
+[![Two Claude Code agents work at the same time in Browz, each in its own profile with its own proxy and sign-in. Each packs its own account's four orders in a local demo shop. The shop's log shows 22 requests, none mixed. When amber's agent tries birch's profile, Browz refuses.](https://raw.githubusercontent.com/GoBrowz/browz-agent-recipes/media/two-agents.gif)](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12)
+
+*Two Claude Code agents at once, 33 seconds: [play the video](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12) · [transcript](https://github.com/GoBrowz/browz-agent-recipes/tree/media#readme) · [run it yourself](two-accounts-side-by-side/).
+A real run with start-up and waiting time cut, on a local demo shop with test proxies. The agents had short project notes, and we asked amber's agent
+to try the other profile, to show the refusal. A second video shows [an agent that stays signed in](stay-signed-in/).*
+
 ## Your first MCP call
 
 1. [Download Browz](https://gobrowz.com/download?ref=gh-recipes) (macOS, Windows, Linux) and open it. Local

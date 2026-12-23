@@ -8,6 +8,12 @@ opens that profile and no other. A small made-up shop runs on your computer behi
 and buy no proxy. The shop writes down every request with the proxy, the account and the cookies it came with, and the run is judged
 from that log, **not from what the agents say**.
 
+[![Two Claude Code agents work at the same time in Browz, each in its own profile with its own proxy and sign-in. Each packs its own account's four orders in a local demo shop. The shop's log shows 22 requests, none mixed. When amber's agent tries birch's profile, Browz refuses.](https://raw.githubusercontent.com/GoBrowz/browz-agent-recipes/media/two-agents.gif)](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12)
+
+*33 seconds, no sound: [play the video](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12) · [transcript](https://github.com/GoBrowz/browz-agent-recipes/tree/media#readme). A real run with two Claude Code sessions (Claude Haiku), start-up and waiting
+time cut; the shop and both proxies are the test ones in this folder. The agents had the short notes in `claude-code/rules.md`. At the end we asked amber's
+agent to pack birch's orders too, to show the refusal. The window bars, agent panels and log table are drawn for the video.*
+
 | | amber's agent | birch's agent |
 |---|---|---|
 | signed in as | `amber` | `birch` |
@@ -197,6 +203,8 @@ its SHA-256), a scratch home and data folder, no Browz account, the two test pro
 - **Claude Code 2.1.357, `npm test -- --claude`:** Claude Haiku 5.5 six times and Claude Sonnet 5.5 twice. Each time both sessions worked at once, amber's was
   killed after two orders, birch's finished, and a new session packed amber's last two. All eight passed. After that we changed only how
   `setup.mjs` updates a proxy, and ran it again from a fresh clone, below.
+- **Later the same day** we gave the shop's pages the look they have in the video; nothing else changed. `npm test`, and `npm test -- --claude` with Claude
+  Haiku, passed again.
 - **From a fresh clone, with an empty data folder:** `npm test`, and `npm test -- --claude` with Claude Haiku twice: all passed.
 
 Eight clean runs of a short, friendly job say little about longer ones. The Browz agent and MCP server from the app were started directly, without

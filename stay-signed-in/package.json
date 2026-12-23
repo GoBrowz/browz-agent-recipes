@@ -8,6 +8,7 @@
     "site": "node demo-site.mjs",
     "sign-in": "node agent.mjs sign-in",
     "start": "node agent.mjs",
+    "next-day": "node demo-site.mjs --next-day",
     "expire": "node demo-site.mjs --expire",
     "test": "node test.mjs"
   },

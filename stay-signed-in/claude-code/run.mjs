@@ -1,6 +1,7 @@
 // The same job done by Claude Code, unattended:   node claude-code/run.mjs
+// The job in the video, which changes something:   node claude-code/run.mjs --pack
 //
-// Claude gets the task, the rules in rules.md and five Browz tools, nothing else. Whether it was signed in is
+// Claude gets the task, the rules in rules.md and five Browz tools (with --pack also browz_act, to click), nothing else. Whether it was signed in is
 // not left to its wording: this script reads the page snapshots Claude received and looks for the marker.
 // Exit codes: 0 done, 3 not signed in (Claude's answer is not used), 1 anything else.
 import { spawn } from 'node:child_process';
@@ -10,9 +11,11 @@ import { createInterface } from 'node:readline';
 const WORK_URL = process.env.WORK_URL || 'http://127.0.0.1:4180/orders';
 const MARKER = process.env.MARKER || 'Signed in as demo-seller';
 const IDENTITY = process.env.IDENTITY || 'demo-shop/demo-seller';
-const TASK = `Using the Browz identity ${IDENTITY}, open ${WORK_URL} and list the open orders.
+const PACK = process.argv.includes('--pack');
+const TASK = `Using the Browz identity ${IDENTITY}, open ${WORK_URL} and ${PACK
+  ? 'mark the paid orders as packed, one at a time. Leave the rest. Say which you packed, and which you left and why.' : 'list the open orders.'}
 The marker for being signed in is: ${MARKER}`;
-const TOOLS = ['session_open', 'navigate', 'wait', 'snapshot', 'session_close'].map((t) => `mcp__browz__browz_${t}`);
+const TOOLS = ['session_open', 'navigate', 'wait', 'snapshot', 'session_close', ...(PACK ? ['act'] : [])].map((t) => `mcp__browz__browz_${t}`);
 
 const here = new URL('.', import.meta.url);
 const claude = spawn('claude', ['-p', TASK, '--append-system-prompt', readFileSync(new URL('rules.md', here), 'utf8'),
