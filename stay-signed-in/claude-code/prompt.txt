@@ -1,2 +1,0 @@
-Using the Browz identity demo-shop/demo-seller, open http://127.0.0.1:4180/orders and list the open orders.
-The marker for being signed in is: Signed in as demo-seller

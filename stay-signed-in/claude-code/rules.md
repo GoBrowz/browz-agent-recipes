@@ -8,5 +8,4 @@ You work in a Browz browser profile that a person has signed in to.
 3. If the marker is missing, do not do the task, do not try to sign in and never ask for a password.
 4. Always call `browz_session_close` for the session you opened, before you answer, also when you stop. It
    keeps the profile and its sign-in; a session left open blocks the next run.
-5. End your answer with one line on its own: `OK: ` and a short summary, or `STOPPED: not signed in` and the marker that
-   was missing.
+5. If the marker was missing, say that you were not signed in. Do not give an answer from that page.
