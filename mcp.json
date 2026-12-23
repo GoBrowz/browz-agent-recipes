@@ -6,7 +6,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@browz/mcp"
+        "@browz/mcp@0.1.4"
       ]
     }
   }

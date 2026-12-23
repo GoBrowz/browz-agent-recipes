@@ -120,7 +120,8 @@ The hosted MCP server is listed on Glama, where you can browse its tools and che
 ## Install as a plugin or extension
 
 This repository is also a small plugin: the local Browz MCP server (39 tools) plus the agent skill below.
-Browz must be installed and open; local use needs no account.
+Browz must be installed and open; local use needs no account. The plugin starts one fixed launcher version,
+`@browz/mcp@0.1.4`.
 
 - **Claude Code:** `/plugin install browz --marketplace GoBrowz/browz-agent-recipes`
 - **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes`
@@ -157,5 +158,6 @@ skills folder (for Claude Code, `~/.claude/skills/browz/`).
 ## Licence
 
 The recipes in this repository are under the MIT licence ([LICENSE](LICENSE)). Browz itself, the
-Browz app and the `@browz/sdk` and `@browz/mcp` packages are not covered by it; they are used under
-the Browz terms ([gobrowz.com](https://gobrowz.com/?ref=gh-recipes)).
+Browz app and the `@browz/sdk` package are not covered by it; they are used under the Browz terms
+([gobrowz.com](https://gobrowz.com/?ref=gh-recipes)). The launcher behind `@browz/mcp` has its own repository,
+[GoBrowz/browz-mcp](https://github.com/GoBrowz/browz-mcp), under the MIT licence.

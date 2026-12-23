@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "browz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Give your agent its own persistent browser profile for each task, with separate cookies, fingerprint and proxy, through the Browz app on your computer.",
   "displayName": "Browz",
   "author": {
