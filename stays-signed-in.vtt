@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:02.800
+An AI agent that stays signed in. Real runs: Claude Code using Browz over MCP.
+
+00:02.800 --> 00:08.000
+You give Claude Code a small job: "In my Browz profile demo-shop, mark the paid orders as packed. Leave the rest."
+
+00:08.000 --> 00:11.800
+It opens its saved profile, already signed in. (Signed in once, before this run.)
+
+00:11.800 --> 00:17.200
+It packs the paid orders, not the unpaid one. (Waiting time is cut.)
+
+00:17.200 --> 00:22.400
+Then it reports back: orders 1041 and 1043 are marked as packed; 1042 is still awaiting payment.
+
+00:22.400 --> 00:25.800
+The next day. New session, new orders, same saved profile. (Both runs were recorded on one day, with Browz closed in between.)
+
+00:25.800 --> 00:29.200
+Same request. Still signed in. No new sign-in.
+
+00:29.200 --> 00:33.800
+It packs the two orders paid since then. (Waiting time is cut.)
+
+00:33.800 --> 00:38.600
+Done, and nobody had to sign in again: 1042 and 1044 packed; 1045 is still awaiting payment.
+
+00:38.600 --> 00:44.400
+Many saved profiles, each with its own proxy, cookies and sign-ins. gobrowz.com
