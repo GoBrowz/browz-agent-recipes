@@ -130,7 +130,8 @@ SHA-256), a scratch home and data folder, no Browz account, no proxy, and only t
 - **Hand-off, with a window:** steps 1 to 5 and a second sign-in. The person was a stand-in script that typed into the page.
 - **Claude Code 2.1.357 with Claude Haiku 5.5, headless:** `claude-code/run.mjs` five times: twice signed in (exit 0),
   three times after the session had ended (exit 3). Two earlier versions taught us the current shape: rules kept
-  only in a `CLAUDE.md` were not loaded in that run, so Claude left its session open and blocked the next one; and an exit code taken from
+  only in a `CLAUDE.md` were not loaded, because our test folder was inside a Claude Code scratchpad, where it skips that file, so Claude
+  left its session open and blocked the next one; and an exit code taken from
   Claude's last line was once wrong. So the script passes the rules itself and reads the pages itself.
 - **From a fresh clone:** `npm test` with the server started by `npx -y @browz/mcp`, and `run.mjs` once signed out and
   once signed in.

@@ -9,3 +9,4 @@ agent-key
 secrets
 .DS_Store
 .playwright-mcp/
+.key/

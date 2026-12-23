@@ -1,0 +1,22 @@
+{
+  "name": "browz-recipe-three-sites-only",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A research agent whose Browz key allows three sites and one profile",
+  "scripts": {
+    "sites": "node demo-sites.mjs",
+    "key": "node key.mjs create",
+    "log": "node key.mjs log",
+    "revoke": "node key.mjs revoke",
+    "start": "node agent.mjs",
+    "claude": "node claude-code/run.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

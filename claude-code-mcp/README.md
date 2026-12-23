@@ -41,6 +41,25 @@ prompt in `prompt.txt`:
 > Using Browz, in one isolated session of its own: open https://example.com, tell me the page title
 > and the text of its only link, take a screenshot, then close the session.
 
+**Check that the rules load.** The sample prompt spells out every step, so it works even when Claude Code does not read
+`CLAUDE.md`. Ask something that does not mention Browz:
+
+```sh
+claude -p "What is the page title of https://example.com, and what does its only link say?" \
+  --mcp-config .mcp.json --strict-mcp-config --allowedTools mcp__browz \
+  --output-format stream-json --verbose | grep -o '"name":"mcp__browz__[a-z_]*"'
+```
+
+You should see `browz_session_open` first and `browz_session_close` last. If you see nothing, `CLAUDE.md` was not loaded:
+
+- **The folder is inside a session's scratchpad** (`…/claude/<project>/<session id>/scratchpad/…`, where Claude Code may put a repository
+  it cloned for you). Claude Code does not load a `CLAUDE.md` from there. Move the folder somewhere else, such as your home folder.
+- **It was started with `--bare` or `--safe-mode`**, which skip `CLAUDE.md`.
+- **You are in another folder.** Start Claude Code in the folder that holds `CLAUDE.md`, or below it.
+
+`claude -p … --debug-file debug.txt` writes the reason to `debug.txt`: search it for `not loading`. For an unattended job, do not depend on
+the folder: pass the rules with `--append-system-prompt "$(cat CLAUDE.md)"`, as [stay-signed-in](../stay-signed-in/) does.
+
 ## Expected output
 
 Claude Code calls `browz_session_open`, `browz_navigate`, `browz_snapshot`, `browz_screenshot` and
@@ -53,8 +72,10 @@ Claude Code calls `browz_session_open`, `browz_navigate`, `browz_snapshot`, `bro
 - Session: ephemeral session as_…, profile p…; closed, and Browz reported the profile cleaned up.
 ```
 
-Verified on 12 Nov 2026 with Claude Code 2.1 and Browz 0.1.8 (the server bundled in the app,
-against a scratch data folder).
+Run on 24 Dec 2026 with Claude Code 2.1.357 (Claude Haiku 5.5) and the released Browz 0.1.12, against a scratch data folder.
+`try-it.sh`: three runs, each with one session, opened and closed. The check above: in this folder, all three runs used a Browz session
+and closed it; in a copy inside a session's scratchpad, none of three used Browz. Not run: the interactive window. First verified
+on 12 Nov 2026 with Browz 0.1.8.
 
 ## Good to know
 

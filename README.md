@@ -52,6 +52,7 @@ needs a Browz account and the app open on your computer.
   [Python over REST](python-rest-api/), [TypeScript SDK](typescript-sdk-proxy/), [n8n](n8n/).
 - **Sign-ins and servers:** [stay signed in between runs](stay-signed-in/),
   [hand a sign-in to a person](human-handoff/), [stored sign-ins](stored-sign-in/),
+  [limit an agent to three sites](three-sites-only/),
   [scheduled jobs on a server](headless-scheduled/).
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
@@ -61,7 +62,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 
 | Recipe | Shows | Uses | Checked |
 |---|---|---|---|
-| [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1) |
+| [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1, 0.1.12) |
 | [codex-mcp](codex-mcp/) | Codex with one isolated, wiped browser per task and only the tools it needs | local MCP (stdio), `.codex/config.toml` | ran `check` with a scripted model (Codex 0.179, 0.1.12) |
 | [opencode-mcp](opencode-mcp/) | OpenCode as a browsing agent: Browz tools allowed, everything else denied | local MCP (stdio), `opencode.json` | ran with a model and `check` (OpenCode 1.19, 0.1.12) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
@@ -88,13 +89,14 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
 | [two-accounts-side-by-side](two-accounts-side-by-side/) | Two accounts a site allows, signed in at once, kept apart | Local API snapshot + act | ran |
 | [stay-signed-in](stay-signed-in/) | An agent that stays signed in between runs, and stops with a clear message when the session has ended | local MCP, persistent `browz_session_open`, `browz_wait`, `browz_request_human` | ran (script, hand-off and Claude Code, 0.1.12) |
+| [three-sites-only](three-sites-only/) | A research agent whose key allows three sites and one profile: a planted line sends it to a fourth, Browz refuses, the run reports it | local MCP with an agent key, `--sites`, `--profiles` | ran (script and Claude Code, 0.1.12) |
 | [human-handoff](human-handoff/) | The agent hands the window to you for a sign-in, then carries on | local MCP, `browz_request_human` | ran (headed Mac) |
-| [stored-sign-in](stored-sign-in/) | The agent signs in with a password and one-time code stored in Browz, and never sees them | local MCP with an agent key, `browz_credential_fill` | ran (0.1.9, script and Claude Code) |
+| [stored-sign-in](stored-sign-in/) | The agent signs in with a password and one-time code stored in Browz, and never sees them | local MCP with an agent key, `browz_credential_fill` | ran (script 0.1.9, Claude Code 0.1.12) |
 | [headless-scheduled](headless-scheduled/) | A scheduled job on a server: one wiped session per page | `browz-mcp serve`, cron/systemd/launchd | ran |
 
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
 folder, using only our own demo pages, `example.com` and `example.org`. The rows marked 0.1.12 were
-run on 9, 10, 19 and 23 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
+run on 9, 10, 19, 23 and 24 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
 framework and the profile with a scripted stand-in for the model.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:

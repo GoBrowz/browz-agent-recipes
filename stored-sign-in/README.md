@@ -139,7 +139,8 @@ Claude Code  I signed in, and the page I reached is headed **"Signed in as demo-
 
 Run on 13 Nov 2026 against Browz 0.1.9 (the agent and MCP server from the macOS app, headless, with a
 scratch data folder), three times with `agent.mjs` and once with Claude Code; the full transcript of
-each run, tool results included, held neither the password nor the seed.
+each run, tool results included, held neither the password nor the seed. Run again with Claude Code 2.1.357 and the released Browz 0.1.12 on
+24 Dec 2026: same result.
 
 ## Good to know
 
