@@ -80,8 +80,9 @@ directly rather than through a stand-in model.
   `browz_snapshot`, `browz_act`, `browz_screenshot`, `browz_request_human`, …). Cookies, JavaScript
   (`browz_evaluate`), downloads and `browz_session_open` run on the local server
   ([claude-code-mcp](../claude-code-mcp/)).
-- Page snapshots, screenshots and typed text pass through our server encrypted and are deleted after
-  7 days; the action log (tool, profile, page origin and path, outcome) is kept 90 days.
+- Page snapshots, screenshots and typed text pass through our server, which can read them while passing
+  them on. It keeps a copy, encrypted with keys we hold, for 7 days, and backups can hold that copy for up to
+  30 more days; the action log (tool, profile, page origin and path, outcome) is kept 90 days.
 - A person completes CAPTCHAs; Browz never solves them. Use it only where each site's terms allow automated access.
 
 ## Guide
