@@ -1,0 +1,20 @@
+{
+  "name": "browz-recipe-stay-signed-in",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An agent that stays signed in between runs, and stops when it no longer is",
+  "scripts": {
+    "site": "node demo-site.mjs",
+    "sign-in": "node agent.mjs sign-in",
+    "start": "node agent.mjs",
+    "expire": "node demo-site.mjs --expire",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

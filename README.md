@@ -49,8 +49,9 @@ needs a Browz account and the app open on your computer.
   [Claude Agent SDK](claude-agent-sdk/), [Stagehand](stagehand/).
 - **Your own code:** [Playwright](playwright-cdp/), [Puppeteer](puppeteer-cdp/), [Selenium](selenium/),
   [Python over REST](python-rest-api/), [TypeScript SDK](typescript-sdk-proxy/), [n8n](n8n/).
-- **Sign-ins and servers:** [hand a sign-in to a person](human-handoff/),
-  [stored sign-ins](stored-sign-in/), [scheduled jobs on a server](headless-scheduled/).
+- **Sign-ins and servers:** [stay signed in between runs](stay-signed-in/),
+  [hand a sign-in to a person](human-handoff/), [stored sign-ins](stored-sign-in/),
+  [scheduled jobs on a server](headless-scheduled/).
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
 it, the output to expect, and what is good to know. Add `--no-llm` or run the check where offered to test
@@ -85,6 +86,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
 | [two-accounts-side-by-side](two-accounts-side-by-side/) | Two accounts a site allows, signed in at once, kept apart | Local API snapshot + act | ran |
+| [stay-signed-in](stay-signed-in/) | An agent that stays signed in between runs, and stops with a clear message when the session has ended | local MCP, persistent `browz_session_open`, `browz_wait`, `browz_request_human` | ran (script, hand-off and Claude Code, 0.1.12) |
 | [human-handoff](human-handoff/) | The agent hands the window to you for a sign-in, then carries on | local MCP, `browz_request_human` | ran (headed Mac) |
 | [stored-sign-in](stored-sign-in/) | The agent signs in with a password and one-time code stored in Browz, and never sees them | local MCP with an agent key, `browz_credential_fill` | ran (0.1.9, script and Claude Code) |
 | [headless-scheduled](headless-scheduled/) | A scheduled job on a server: one wiped session per page | `browz-mcp serve`, cron/systemd/launchd | ran |
