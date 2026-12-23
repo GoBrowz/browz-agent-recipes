@@ -88,10 +88,10 @@ with a model uses the same agent and tools and was not run for this release.
   tool that does not, take the parameter off for it with
   `partial_params_by_tool={"<tool>": {"id": None}}`.
 - For real limits, give the agent a local agent key instead of the server's token
-  (`browz-mcp agent-token create --name llamaindex --profiles own --sites example.com` prints it once,
+  (`browz-mcp agent-token create --data ~/.browz --name llamaindex --profiles own --sites example.com` prints it once,
   add `--data <folder>` for a `serve` data folder; save it to a file only you can read, then run with
   `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz enforces the key's scopes, profiles and sites, and
-  logs its calls (`browz-mcp agent-token log`).
+  logs its calls (`browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - `serve` listens on loopback. To reach it from another machine, put a TLS reverse proxy in front;
   never serve plain HTTP beyond the machine.
 - `browz_session_open` takes `proxy: "pool"` or a `proxyId` to give a new identity a proxy from your

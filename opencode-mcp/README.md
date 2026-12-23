@@ -71,9 +71,9 @@ version ran with the scripted model.
   shell fetched the page with `curl` in the middle of the task, outside the Browz profile and its proxy.
   `"*": "deny"` prevents that.
 - For real limits, give OpenCode a local agent key instead of the owner's token
-  (`browz-mcp agent-token create --name opencode --profiles own --sites example.com` prints it once;
+  (`browz-mcp agent-token create --data ~/.browz --name opencode --profiles own --sites example.com` prints it once;
   save it to a file only you can read, then set `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz enforces
-  the key's scopes, profiles and sites, and logs its calls.
+  the key's scopes, profiles and sites, and logs its calls. `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - To keep a sign-in between tasks, ask for a persistent session with a name ("use the Browz identity
   research-1"): the same profile, with its cookies and proxy, comes back each time.
 - A person completes CAPTCHAs; Browz never solves them. Use it only on sites whose terms allow
