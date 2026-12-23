@@ -78,7 +78,7 @@ Ubuntu 24.04; the plist with `plutil -lint`.
   pass `--allowed-host <name>`; never serve plain HTTP beyond the machine.
 - Not signed in to a Browz account, the local agent runs any number of sessions, unmetered.
   Signed in, your plan sets how many sessions run at once (2 on Free, 5 on Pro 20, and more on larger plans).
-- Give scheduled jobs their own local agent key (`browz-mcp agent-token create --profiles own …`)
+- Give scheduled jobs their own local agent key (`/Applications/Browz.app/Contents/Resources/browz-mcp agent-token create --profiles own …`)
   instead of the server's token.
 - Use it only on sites whose terms allow automated access. A person completes CAPTCHAs; Browz never solves them.
 

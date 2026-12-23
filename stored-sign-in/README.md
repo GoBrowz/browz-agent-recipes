@@ -27,7 +27,7 @@ code and the TOTP seed never reach the agent, its model or its logs.
 ## Prerequisites
 
 - The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)), and its
-  `browz` command (or set `BROWZ` to it).
+  command line: `try-it.sh` finds it inside the Mac app; on Windows or Linux set `BROWZ` to `browz-agent`.
 - Node.js 20 or later.
 - For the Claude Code variant: [Claude Code](https://docs.claude.com/en/docs/claude-code).
 
@@ -36,8 +36,10 @@ code and the TOTP seed never reach the agent, its model or its logs.
 ```sh
 cd stored-sign-in
 npm install
-./try-it.sh                 # agent.mjs is the agent
-AGENT=claude ./try-it.sh    # Claude Code is the agent
+# agent.mjs is the agent
+./try-it.sh
+# Claude Code is the agent
+AGENT=claude ./try-it.sh
 ```
 
 Or step by step, in two terminals:
@@ -47,8 +49,11 @@ Or step by step, in two terminals:
 node demo-site.mjs
 
 # Terminal 2
-URL=http://127.0.0.1:<port>                      # as demo-site.mjs printed it
-SECRETS=<secrets file>                           # as demo-site.mjs printed it
+function browz { /Applications/Browz.app/Contents/Resources/browz-agent "$@"; }
+# as demo-site.mjs printed it
+URL=http://127.0.0.1:<port>
+# as demo-site.mjs printed it
+SECRETS=<secrets file>
 PROFILE=$(browz --json create signin-demo | node -p 'JSON.parse(require("fs").readFileSync(0))[0].id')
 
 # Store the sign-in for this profile and this site. The password and seed come from stdin
@@ -63,8 +68,10 @@ rm "$SECRETS"
 
 BROWZ_LOCAL_AGENT_TOKEN_FILE=$PWD/agent-key DEMO_URL="$URL" PROFILE="$PROFILE" node agent.mjs
 
-browz agent-token log --agent la_…               # the key's own log
-browz json GET /api/v1/log/list                  # the local action log: credential.fill rows
+# the key’s own log
+browz agent-token log --agent la_…
+# the local action log: credential.fill rows
+browz json GET /api/v1/log/list
 browz agent-token revoke la_…
 rm agent-key
 ```

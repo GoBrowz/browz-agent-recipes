@@ -17,7 +17,7 @@ const actions = {
     if (!profile) {
       const made = await call('browz_profile_create', { name: PROFILE_NAME });
       if (!made.ok) throw new Error(made.text);
-      profile = JSON.parse(made.text);
+      profile = made.data;
     }
     await close();
 

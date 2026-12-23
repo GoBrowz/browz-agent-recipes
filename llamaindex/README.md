@@ -47,11 +47,16 @@ model's choices are scripted. It checks the wiring without an API key.
 ```sh
 cd llamaindex
 uv sync
-export BROWZ_MCP_TOKEN_FILE=~/.browz-mcp-token   # not needed for `--http` next to the app
-uv run main.py --no-llm                     # the wiring, no model: should print "ok": true
-echo 'ANTHROPIC_API_KEY=...' > .env         # or OPENAI_API_KEY; LLM_MODEL=<model id> to choose
-uv run main.py                              # the agent with the model
-BROWZ_IDENTITY=research-1 uv run main.py    # a persistent identity, kept for the next run
+# not needed for --http next to the app
+export BROWZ_MCP_TOKEN_FILE=~/.browz-mcp-token
+# the wiring, no model: should print "ok": true
+uv run main.py --no-llm
+# or OPENAI_API_KEY, LLM_MODEL=<model id> to choose
+echo 'ANTHROPIC_API_KEY=...' > .env
+# the agent with the model
+uv run main.py
+# a persistent identity, kept for the next run
+BROWZ_IDENTITY=research-1 uv run main.py
 ```
 
 `BROWZ_MCP_URL` points it at another port, for example `serve --port 50991`.
@@ -88,10 +93,10 @@ with a model uses the same agent and tools and was not run for this release.
   tool that does not, take the parameter off for it with
   `partial_params_by_tool={"<tool>": {"id": None}}`.
 - For real limits, give the agent a local agent key instead of the server's token
-  (`browz-mcp agent-token create --data ~/.browz --name llamaindex --profiles own --sites example.com` prints it once,
+  (`uvx browz-mcp agent-token create --data ~/.browz --name llamaindex --profiles own --sites example.com` prints it once,
   add `--data <folder>` for a `serve` data folder; save it to a file only you can read, then run with
   `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz enforces the key's scopes, profiles and sites, and
-  logs its calls (`browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
+  logs its calls (`uvx browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - `serve` listens on loopback. To reach it from another machine, put a TLS reverse proxy in front;
   never serve plain HTTP beyond the machine.
 - `browz_session_open` takes `proxy: "pool"` or a `proxyId` to give a new identity a proxy from your

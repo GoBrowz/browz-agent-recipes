@@ -27,17 +27,23 @@ needed), and Node.js 20 or later.
 ```sh
 cd stay-signed-in
 npm install
-npm run site               # terminal 1: the demo shop; leave it running
+# terminal 1: the demo shop, leave it running
+npm run site
 ```
 
 In a second terminal:
 
 ```sh
-node agent.mjs             # 1. nobody has signed in yet: it stops
-node agent.mjs sign-in     # 2. a Browz window opens: sign in as demo-seller / demo-password
-node agent.mjs             # 3. works, now and on every later run
-npm run expire             # 4. the shop ends the session, as sites do
-node agent.mjs             # 5. it stops instead of saving an empty list
+# 1. nobody has signed in yet: it stops
+node agent.mjs
+# 2. a Browz window opens: sign in as demo-seller / demo-password
+node agent.mjs sign-in
+# 3. works, now and on every later run
+node agent.mjs
+# 4. the shop ends the session, as sites do
+npm run expire
+# 5. it stops instead of saving an empty list
+node agent.mjs
 ```
 
 Then `node agent.mjs sign-in` again puts it right. You can close Browz between runs: the sign-in is kept in the profile.
@@ -45,7 +51,8 @@ Then `node agent.mjs sign-in` again puts it right. You can close Browz between r
 **With Claude Code**, while the demo shop runs:
 
 ```sh
-node claude-code/run.mjs   # exits 0 when done, 3 when not signed in
+# exits 0 when done, 3 when not signed in
+node claude-code/run.mjs
 ```
 
 It gives Claude the task, the rules in `rules.md` and five Browz tools. It then looks for the marker itself, in

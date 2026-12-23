@@ -12,8 +12,10 @@ for the agent tools you already use.
 2. Add the server to your agent:
 
    ```sh
-   claude mcp add browz -- npx -y @browz/mcp      # Claude Code
-   codex mcp add browz -- npx -y @browz/mcp       # Codex
+   # Claude Code
+   claude mcp add browz -- npx -y @browz/mcp
+   # Codex
+   codex mcp add browz -- npx -y @browz/mcp
    ```
 
    Any other MCP client (Cursor and most others read this shape; [OpenCode](opencode-mcp/) has its own):

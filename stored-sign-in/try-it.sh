@@ -3,14 +3,15 @@
 # that may use it, let the agent sign in, show what the log recorded, then revoke the key.
 # Run from anywhere, with the Browz app open (or a Browz agent running) and `npm install` done.
 #
-#   BROWZ       the Browz CLI (default: browz)
+#   BROWZ       the Browz CLI (default: the one inside the Mac app, else browz on your PATH)
 #   BROWZ_MCP   the browz-mcp binary for agent.mjs (default: npx -y @browz/mcp)
 #   AGENT=claude  let Claude Code (claude-code/) be the agent instead of agent.mjs
 #   MCP_CONFIG  with AGENT=claude: another MCP config than claude-code/.mcp.json
 #   KEEP=1      keep the demo profile and the stored sign-in afterwards
 set -eu
 cd "$(dirname "$0")"
-BROWZ=${BROWZ:-browz}
+cli=/Applications/Browz.app/Contents/Resources/browz-agent; [ -x "$cli" ] || cli=browz
+BROWZ=${BROWZ:-$cli}
 work=$(mktemp -d)
 site_pid=''
 profile=''

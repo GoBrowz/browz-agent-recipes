@@ -44,10 +44,14 @@ example `/Applications/Browz.app/Contents/Resources/browz-mcp`), else `npx -y @b
 ```sh
 cd vercel-ai-sdk
 npm install
-npm run check                               # the wiring, no model: should print "ok": true
-echo 'ANTHROPIC_API_KEY=...' > .env         # LLM_MODEL=<model id> to choose the model
-npm start                                   # the agent with the model
-BROWZ_IDENTITY=research-1 npm start         # a persistent identity, kept for the next run
+# the wiring, no model: should print "ok": true
+npm run check
+# LLM_MODEL=<model id> to choose the model
+echo 'ANTHROPIC_API_KEY=...' > .env
+# the agent with the model
+npm start
+# a persistent identity, kept for the next run
+BROWZ_IDENTITY=research-1 npm start
 ```
 
 ## Expected output
@@ -79,10 +83,10 @@ release.
   cannot open a second browser or delete a profile, and the browser is closed even when the model
   stops early.
 - For real limits, run the server with a local agent key instead of the owner's token
-  (`browz-mcp agent-token create --data ~/.browz --name ai-sdk --profiles own --sites example.com` prints it once;
+  (`npx -y @browz/mcp agent-token create --data ~/.browz --name ai-sdk --profiles own --sites example.com` prints it once;
   save it to a file only you can read, then run with `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). The
   script passes `BROWZ_*` settings on to the server. Browz enforces the key's scopes, profiles and
-  sites, and logs its calls (`browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
+  sites, and logs its calls (`npx -y @browz/mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - `browz_session_open` takes `proxy: "pool"` or a `proxyId` to give a new identity a proxy from your
   Browz pool; a returning identity keeps its own.
 - The agent never sees your passwords: sign in by hand once in a persistent identity's window and

@@ -32,9 +32,12 @@ without an API key.
 ```sh
 cd stagehand
 npm install
-npm run check                    # the wiring, no model: should print "ok": true
-cp .env.example .env             # then put your API key in .env
-npm start                        # extract and observe with the model
+# the wiring, no model: should print "ok": true
+npm run check
+# then put your API key in .env
+cp .env.example .env
+# extract and observe with the model
+npm start
 ```
 
 ## Expected output

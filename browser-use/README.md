@@ -40,10 +40,14 @@ The Browz SDK (`browz-mcp` on PyPI, imported as `browz`) reads the app's Local A
 ```sh
 cd browser-use
 uv sync
-uv run main.py --no-llm          # the wiring, no model: should print "ok": true
-cp .env.example .env             # then put your API key in .env
-uv run main.py                   # the agent with the model
-BROWZ_PROFILE_ID=<id> uv run main.py   # one of your own profiles (started and stopped, never deleted)
+# the wiring, no model: should print "ok": true
+uv run main.py --no-llm
+# then put your API key in .env
+cp .env.example .env
+# the agent with the model
+uv run main.py
+# one of your own profiles (started and stopped, never deleted)
+BROWZ_PROFILE_ID=<id> uv run main.py
 ```
 
 ## Expected output

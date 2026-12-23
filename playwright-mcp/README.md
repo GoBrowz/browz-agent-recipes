@@ -41,9 +41,12 @@ Playwright MCP, reconnects, restarts the profile through Browz (new port), recon
 ```sh
 cd playwright-mcp
 npm install
-npm run check                    # the wiring, no model: should print "ok": true
-npm run check:fixed              # the fixed config (Playwright MCP 0.0.87+): "ok": true
-claude mcp add playwright -- node "$PWD/browz-playwright-mcp.mjs"   # Claude Code
+# the wiring, no model: should print "ok": true
+npm run check
+# the fixed config (Playwright MCP 0.0.87+): "ok": true
+npm run check:fixed
+# Claude Code
+claude mcp add playwright -- node "$PWD/browz-playwright-mcp.mjs"
 claude "Open https://example.com and tell me the page title"
 ```
 
@@ -60,8 +63,11 @@ it connects. A Browz profile's folder is `<Browz data folder>/profiles/<profile 
 default) and does not change, so one MCP config keeps working across profile restarts:
 
 ```sh
-browz list               # your profiles and their ids
-browz start pw-agent     # or open the profile in the app
+function browz { /Applications/Browz.app/Contents/Resources/browz-agent "$@"; }
+# your profiles and their ids
+browz list
+# or open the profile in the app
+browz start pw-agent
 ```
 
 ```json

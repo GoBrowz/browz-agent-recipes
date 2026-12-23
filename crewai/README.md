@@ -42,10 +42,14 @@ it (for example `/Applications/Browz.app/Contents/Resources/browz-mcp`), else `n
 ```sh
 cd crewai
 uv sync
-uv run main.py --no-llm                     # the wiring, no model: should print "ok": true
-echo 'ANTHROPIC_API_KEY=...' > .env         # or OPENAI_API_KEY; LLM_MODEL=provider/model to choose
-uv run main.py                              # the crew with the model
-BROWZ_IDENTITY=research-1 uv run main.py    # a persistent identity, kept for the next run
+# the wiring, no model: should print "ok": true
+uv run main.py --no-llm
+# or OPENAI_API_KEY, LLM_MODEL=provider/model to choose
+echo 'ANTHROPIC_API_KEY=...' > .env
+# the crew with the model
+uv run main.py
+# a persistent identity, kept for the next run
+BROWZ_IDENTITY=research-1 uv run main.py
 ```
 
 ## Expected output
@@ -74,7 +78,7 @@ the same crew and tools and was not run for this release.
   does. Keeping the session tools with the script means the agent cannot open a second browser or
   delete a profile, and the browser is closed even when the crew fails.
 - For real limits, run the server with a local agent key instead of the owner's token
-  (`browz-mcp agent-token create --data ~/.browz --name crew --profiles own --sites example.com` prints it once;
+  (`uvx browz-mcp agent-token create --data ~/.browz --name crew --profiles own --sites example.com` prints it once;
   save it to a file only you can read, then run with `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz
   enforces the key's scopes, profiles and sites, and logs its calls. `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - Two agents in one crew can each have their own browser: open one session per agent and put its

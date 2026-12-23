@@ -3,6 +3,8 @@
 //   BROWZ_MCP   the browz-mcp binary to run (default: npx -y @browz/mcp, which finds the app's)
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport, getDefaultEnvironment } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { INFO_FILE, KEY_FILE, PAGES } from './config.mjs';
@@ -21,15 +23,15 @@ export async function connect(keyFile) {
   async function call(tool, input) {
     const result = await client.callTool({ name: tool, arguments: input }, undefined, { timeout: 120_000 });
     const text = result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
-    return { tool, input, ok: !result.isError, text };
+    return { tool, input, ok: !result.isError, text, data: result.structuredContent };
   }
   return { call, close: () => client.close() };
 }
 
-/** `browz-mcp agent-token ...`: your commands for agent keys. An agent key cannot run them. */
-export function agentToken(...rest) {
-  const run = spawnSync(command, [...args, 'agent-token', ...rest], { encoding: 'utf8', shell: process.platform === 'win32' });
-  if (run.error || run.status !== 0) throw new Error(`agent-token ${rest[0]}: ${run.error?.message || run.stderr.trim()}`);
+/** `browz-mcp agent-token ...`: your commands for agent keys. An agent key cannot run them. `--data` is the app's folder. */
+export function agentToken(action, ...rest) {
+  const run = spawnSync(command, [...args, 'agent-token', action, '--data', BROWZ_DATA || join(homedir(), '.browz'), ...rest], { encoding: 'utf8', shell: process.platform === 'win32' });
+  if (run.error || run.status !== 0) throw new Error(`agent-token ${action}: ${run.error?.message || run.stderr.trim()}`);
   return run;
 }
 

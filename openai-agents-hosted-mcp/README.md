@@ -30,10 +30,13 @@ profile there (same engine, fingerprint, proxy and storage); nothing runs in a h
 ```sh
 cd openai-agents-hosted-mcp
 uv sync
-export BROWZ_AGENT_TOKEN=...        # from your secret store
-uv run main.py --no-llm            # the Browz steps only
+# from your secret store
+export BROWZ_AGENT_TOKEN=...
+# the Browz steps only
+uv run main.py --no-llm
 export OPENAI_API_KEY=...
-uv run main.py                     # the agent does the task
+# the agent does the task
+uv run main.py
 ```
 
 With more than one computer online, set `BROWZ_DEVICE_ID` (from the `browz_devices_list` tool).

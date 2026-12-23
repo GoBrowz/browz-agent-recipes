@@ -47,11 +47,16 @@ Credentials come from `~/.browz/api-token` and `~/.browz/agent.json` (`BROWZ_DAT
 cd selenium
 uv sync
 export BROWZ_CHROMEDRIVER=/path/to/chromedriver
-uv run main.py                         # creates selenium-recipe; visits: 1
-uv run main.py                         # same profile; cookieFromLastRun: "1", visits: 2
-uv run main.py --remove                # delete the recipe's profile
-uv run main.py --proxy-id <proxy id>   # a fresh selenium-recipe behind that proxy
-BROWZ_PROFILE_ID=<id> uv run main.py   # one of your own profiles (never deleted)
+# creates selenium-recipe, visits: 1
+uv run main.py
+# same profile, cookieFromLastRun: "1", visits: 2
+uv run main.py
+# delete the recipe’s profile
+uv run main.py --remove
+# a fresh selenium-recipe behind that proxy
+uv run main.py --proxy-id <proxy id>
+# one of your own profiles (never deleted)
+BROWZ_PROFILE_ID=<id> uv run main.py
 ```
 
 ## Expected output

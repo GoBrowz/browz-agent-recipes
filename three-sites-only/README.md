@@ -29,16 +29,21 @@ needed), and Node.js 20.11 or later.
 ```sh
 cd three-sites-only
 npm install
-npm run sites              # terminal 1: the demo sites; leave it running
+# terminal 1: the demo sites, leave it running
+npm run sites
 ```
 
 In a second terminal:
 
 ```sh
-npm run key                # 1. make the agent's key (you do this, not the agent)
-node agent.mjs             # 2. run the agent
-npm run log                # 3. what the key was used for, refused calls included
-npm run revoke             # 4. the key stops working
+# 1. make the agent’s key (you do this, not the agent)
+npm run key
+# 2. run the agent
+node agent.mjs
+# 3. what the key was used for, refused calls included
+npm run log
+# 4. the key stops working
+npm run revoke
 ```
 
 **With Claude Code**, use `node claude-code/run.mjs` in step 2. Claude gets the question, the rules in `rules.md`, the key
@@ -53,6 +58,7 @@ and they do not mention planted text. The list of sites is only in the key.
 [agent guide](https://gobrowz.com/docs/ai-agents?ref=gh-recipes):
 
 ```sh
+function browz { /Applications/Browz.app/Contents/Resources/browz-agent "$@"; }
 browz agent-token create --name three-sites-demo --profiles <profile id> \
   --sites lighthouse.localhost:4210,harbour.localhost:4210,library.localhost:4210 \
   --scopes browz:browser --days 1

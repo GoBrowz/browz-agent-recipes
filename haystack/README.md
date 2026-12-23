@@ -43,10 +43,14 @@ it (for example `/Applications/Browz.app/Contents/Resources/browz-mcp`), else `n
 ```sh
 cd haystack
 uv sync
-uv run main.py --no-llm                     # the wiring, no model: should print "ok": true
-echo 'ANTHROPIC_API_KEY=...' > .env         # or OPENAI_API_KEY; LLM_MODEL=<model name> to choose
-uv run main.py                              # the agent with the model
-BROWZ_IDENTITY=research-1 uv run main.py    # a persistent identity, kept for the next run
+# the wiring, no model: should print "ok": true
+uv run main.py --no-llm
+# or OPENAI_API_KEY, LLM_MODEL=<model name> to choose
+echo 'ANTHROPIC_API_KEY=...' > .env
+# the agent with the model
+uv run main.py
+# a persistent identity, kept for the next run
+BROWZ_IDENTITY=research-1 uv run main.py
 ```
 
 ## Expected output
@@ -78,10 +82,10 @@ model uses the same agent and tools and was not run for this release.
 - In a `Pipeline`, pass the same `MCPToolset` to the `Agent` component (or a `ToolInvoker`) and let
   `Pipeline.warm_up()` connect it.
 - For real limits, run the server with a local agent key instead of the owner's token
-  (`browz-mcp agent-token create --data ~/.browz --name haystack --profiles own --sites example.com` prints it once;
+  (`uvx browz-mcp agent-token create --data ~/.browz --name haystack --profiles own --sites example.com` prints it once;
   save it to a file only you can read, then run with `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). The
   script passes `BROWZ_*` settings on to the server. Browz enforces the key's scopes, profiles and
-  sites, and logs its calls (`browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
+  sites, and logs its calls (`uvx browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - `browz_session_open` takes `proxy: "pool"` or a `proxyId` to give a new identity a proxy from your
   Browz pool; a returning identity keeps its own.
 - The agent never sees your passwords: sign in by hand once in a persistent identity's window and

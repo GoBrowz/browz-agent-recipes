@@ -27,9 +27,12 @@ configuration is read by the Codex CLI, the IDE extension and the ChatGPT deskto
 
 ```sh
 cd codex-mcp
-node check.mjs      # no sign-in and no key: should print "ok": true
-codex login         # once
-./try-it.sh         # the sample prompt with your Codex model
+# no sign-in and no key: should print "ok": true
+node check.mjs
+# once
+codex login
+# the sample prompt with your Codex model
+./try-it.sh
 ```
 
 Or run `codex` in this folder, trust the project when asked, and type the prompt in `prompt.txt`:
@@ -70,7 +73,7 @@ not run with an OpenAI model for this release.
 - Codex passes only a few environment variables on to MCP servers. `env_vars` names the `BROWZ_*` ones
   to let through, such as `BROWZ_LOCAL_AGENT_TOKEN_FILE`.
 - For real limits, give Codex a local agent key instead of the owner's token
-  (`browz-mcp agent-token create --data ~/.browz --name codex --profiles own --sites example.com` prints it once; save
+  (`npx -y @browz/mcp agent-token create --data ~/.browz --name codex --profiles own --sites example.com` prints it once; save
   it to a file only you can read, then set `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz enforces the
   key's scopes, profiles and sites, and logs its calls. `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - To keep a sign-in between tasks, ask for a persistent session with a name ("use the Browz identity

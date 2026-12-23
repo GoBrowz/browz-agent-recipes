@@ -28,9 +28,12 @@ whichever model you use in OpenCode.
 
 ```sh
 cd opencode-mcp
-node check.mjs                          # no key: should print "ok": true
-./try-it.sh                             # the sample prompt with your default model
-./try-it.sh -m <provider>/<model>       # or another one; `opencode models` lists them
+# no key: should print "ok": true
+node check.mjs
+# the sample prompt with your default model
+./try-it.sh
+# or another one, opencode models lists them
+./try-it.sh -m <provider>/<model>
 ```
 
 Or run `opencode` in this folder and type the prompt in `prompt.txt`:
@@ -71,7 +74,7 @@ version ran with the scripted model.
   shell fetched the page with `curl` in the middle of the task, outside the Browz profile and its proxy.
   `"*": "deny"` prevents that.
 - For real limits, give OpenCode a local agent key instead of the owner's token
-  (`browz-mcp agent-token create --data ~/.browz --name opencode --profiles own --sites example.com` prints it once;
+  (`npx -y @browz/mcp agent-token create --data ~/.browz --name opencode --profiles own --sites example.com` prints it once;
   save it to a file only you can read, then set `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz enforces
   the key's scopes, profiles and sites, and logs its calls. `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell).
 - To keep a sign-in between tasks, ask for a persistent session with a name ("use the Browz identity

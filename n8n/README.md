@@ -37,7 +37,8 @@ the MCP Client Tool, the Browz MCP server and the browser are all real.
 ## Run it
 
 ```sh
-npx -y @browz/mcp --http           # in a terminal you leave open: prints the token file's path
+# in a terminal you leave open: prints the token file’s path
+npx -y @browz/mcp --http
 ```
 
 In n8n:
@@ -54,7 +55,8 @@ To check all three from the command line, without touching your own n8n:
 ```sh
 cd n8n
 npm install
-npm run check                      # node check.mjs --no-llm: should print "ok": true
+# node check.mjs --no-llm: should print "ok": true
+npm run check
 ```
 
 ## Expected output
@@ -79,9 +81,9 @@ model uses the same workflow and was not run for this release.
   MCP server), the default ports. If yours differ, change them in the nodes; `~/.browz/agent.json`
   has the Local API's port.
 - Prefer a local agent key to the owner's tokens for the MCP nodes:
-  `browz-mcp agent-token create --data ~/.browz --name n8n --profiles own --sites example.com` prints one once; put it
+  `npx -y @browz/mcp agent-token create --data ~/.browz --name n8n --profiles own --sites example.com` prints one once; put it
   in the **Browz MCP** credential. Browz enforces its scopes, profiles and sites, and logs its calls
-  (`browz-mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell). The Local API token gives full access to your Browz; keep it in an
+  (`npx -y @browz/mcp agent-token log --data ~/.browz`). `--data` is the desktop app's data folder: `~/.browz` on Mac and Linux, `%USERPROFILE%\.browz` on Windows (`$env:USERPROFILE\.browz` in PowerShell). The Local API token gives full access to your Browz; keep it in an
   n8n credential, never in a workflow.
 - Keep the agent's tool list short (Include: Selected, in the MCP Client Tool) and tell it to close
   its session. For work that has to clean up whatever the model does, use the MCP Client workflow,
