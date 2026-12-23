@@ -18,6 +18,17 @@ for the agent tools you already use.
    codex mcp add browz -- npx -y @browz/mcp
    ```
 
+   Codex may begin a turn before a server started with `npx` is ready, and `codex exec` cannot ask you to allow a
+   call. For `codex exec`, add these two lines under `[mcp_servers.browz]` in `~/.codex/config.toml`; the second
+   lets Codex use Browz without asking:
+
+   ```toml
+   required = true
+   default_tools_approval_mode = "approve"
+   ```
+
+   Gemini CLI has an [extension](#install-as-a-plugin-or-extension).
+
    Any other MCP client (Cursor and most others read this shape; [OpenCode](opencode-mcp/) has its own):
 
    ```json
@@ -66,7 +77,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | Recipe | Shows | Uses | Checked |
 |---|---|---|---|
 | [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1, 0.1.12) |
-| [codex-mcp](codex-mcp/) | Codex with one isolated, wiped browser per task and only the tools it needs | local MCP (stdio), `.codex/config.toml` | ran `check` with a scripted model (Codex 0.179, 0.1.12) |
+| [codex-mcp](codex-mcp/) | Codex with one isolated, wiped browser per task and only the tools it needs | local MCP (stdio), `.codex/config.toml` | ran `check` with a scripted model (Codex 0.180, 0.1.12) |
 | [opencode-mcp](opencode-mcp/) | OpenCode as a browsing agent: Browz tools allowed, everything else denied | local MCP (stdio), `opencode.json` | ran with a model and `check` (OpenCode 1.19, 0.1.12) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
 | [openai-agents-hosted-mcp](openai-agents-hosted-mcp/) | An OpenAI Agents SDK agent on the hosted server with an agent token | hosted MCP (Streamable HTTP) | ran `--no-llm` against `serve` (0.1.12) |
@@ -132,7 +143,9 @@ Browz must be installed and open; local use needs no account. The plugin starts 
 `@browz/mcp@0.1.4`.
 
 - **Claude Code:** `/plugin install browz --marketplace GoBrowz/browz-agent-recipes`
-- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes`
+- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes`, then answer `y`.
+  Gemini starts Browz only in folders you have told it to trust; `/mcp` there shows it as ready, with 39 tools.
+- **Codex:** use `codex mcp add` [above](#your-first-mcp-call); it gives Codex all 39 tools.
 - **Clients that load [Agent Plugins](https://agent-plugins.org/):** the manifest is [`plugin.json`](plugin.json),
   with the server in [`mcp.json`](mcp.json).
 

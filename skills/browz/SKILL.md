@@ -48,7 +48,7 @@ account.
   [gobrowz.com/acceptable-use](https://gobrowz.com/acceptable-use). If a page says automated access
   is not allowed, stop and tell the user.
 - Prefer a local agent key with only the profiles, sites and scopes the task needs over the owner's
-  token (`browz agent-token create --name "<task>" --profiles own --sites <site>`).
+  token (`npx -y @browz/mcp agent-token create --data ~/.browz --name "<task>" --profiles own --sites <site>`).
 
 ## Recipes and reference
 

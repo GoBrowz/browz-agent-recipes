@@ -47,6 +47,9 @@ every project, with all its tools, run this once instead:
 codex mcp add browz -- npx -y @browz/mcp
 ```
 
+Then add `required = true` under `[mcp_servers.browz]` in `~/.codex/config.toml`, so that Codex waits for Browz. To check,
+type `/mcp` inside Codex: it should say `browz: connected (39 tools)`. `codex mcp list` shows only the saved entry.
+
 ## Expected output
 
 `node check.mjs` prints one line (shortened here):
@@ -57,7 +60,7 @@ codex mcp add browz -- npx -y @browz/mcp
 
 With a model, Codex makes the same calls, plus `browz_screenshot`, and answers in its own words.
 
-Run on 23 Dec 2026 with Codex CLI 0.179.0 against Browz 0.1.12 (a headless `browz-mcp serve` agent,
+Run on 24 Dec 2026 with Codex CLI 0.180.0 against Browz 0.1.12 (a headless `browz-mcp serve` agent,
 scratch data folder), with `check.mjs`: the real `codex exec`, this `config.toml`, the MCP server and the
 browser, and a scripted model. `try-it.sh` uses the same configuration and needs a Codex sign-in; it was
 not run with an OpenAI model for this release.
