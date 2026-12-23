@@ -1,9 +1,10 @@
 # LangChain and LangGraph in a Browz profile
 
 Give a [LangChain](https://docs.langchain.com/oss/python/langchain/overview) agent a browser of its
-own: a Browz profile with its own fingerprint, cookies and storage (and proxy, if you give it one),
-driven through the Browz MCP tools, inside a [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
-graph that opens the browser before the agent runs and closes it afterwards.
+own: a Browz profile with its own cookies and storage (and proxy, if you give it one), plus a
+consistent fingerprint, driven through the Browz MCP tools, inside a
+[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) graph that opens the browser
+before the agent runs and closes it afterwards.
 
 ## What it does
 

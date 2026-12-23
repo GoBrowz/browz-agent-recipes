@@ -1,8 +1,8 @@
 # OpenCode + Browz MCP: one isolated browser per task
 
-Give [OpenCode](https://opencode.ai/docs/mcp-servers/) a real browser for each task it does, with its
-own fingerprint, cookies and storage, wiped when the task ends. It works with whichever model you use in
-OpenCode.
+Give [OpenCode](https://opencode.ai/docs/mcp-servers/) a real browser for each task it does, with
+its own cookies and storage, plus a consistent fingerprint, wiped when the task ends. It works with
+whichever model you use in OpenCode.
 
 ## What it does
 

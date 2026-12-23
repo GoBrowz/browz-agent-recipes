@@ -1,15 +1,16 @@
 ---
 name: browz
-description: Browse the web through Browz, an anti-detect browser for people and AI agents, with one isolated browser profile (own fingerprint, proxy, cookies and storage) per task. Use when a task needs a real browser that stays separate from other tasks or accounts, when the user mentions Browz, or when driving Browz profiles over its MCP server (local or hosted at https://mcp.gobrowz.com/mcp) or attaching Playwright, Puppeteer or Selenium over CDP.
+description: Browse the web through Browz, an anti-detect browser for people and AI agents, with one isolated browser profile (own proxy, cookies and storage, plus a consistent fingerprint) per task. Use when a task needs a real browser that stays separate from other tasks or accounts, when the user mentions Browz, or when driving Browz profiles over its MCP server (local or hosted at https://mcp.gobrowz.com/mcp) or attaching Playwright, Puppeteer or Selenium over CDP.
 license: MIT
 ---
 
 # Browz: one isolated browser per task
 
 [Browz](https://gobrowz.com) runs on the user's computer (macOS, Windows, Linux). Each profile is a
-separate browser with its own fingerprint, proxy, cookies and storage. Agents drive the same
-profiles through MCP, a local REST API, a CLI, SDKs or CDP. The Browz app must be installed and open
-([gobrowz.com/download](https://gobrowz.com/download)); local use needs no account.
+separate browser with its own proxy, cookies and storage, plus a consistent fingerprint. Agents
+drive the same profiles through MCP, a local REST API, a CLI, SDKs or CDP. The Browz app must be
+installed and open ([gobrowz.com/download](https://gobrowz.com/download)); local use needs no
+account.
 
 ## Connect
 

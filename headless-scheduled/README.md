@@ -8,7 +8,7 @@ each page it checks.
 - `browz-mcp serve` (part of Browz) starts the Browz agent with headless profiles and serves MCP over
   Streamable HTTP at `http://127.0.0.1:50334/mcp`, behind a bearer token.
 - `run.mjs` connects with the official MCP client, and for each URL on its command line:
-  `browz_session_open` (an ephemeral session: a new profile with its own fingerprint and storage),
+  `browz_session_open` (an ephemeral session: a new profile with its own storage and a consistent fingerprint),
   `browz_navigate`, `browz_snapshot`, `browz_screenshot` (saved to `out/`), then
   `browz_session_close`, which wipes the profile. It writes `out/report.json` and exits non-zero if
   any page failed.

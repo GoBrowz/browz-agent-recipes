@@ -1,10 +1,10 @@
 # Claude Agent SDK in a Browz profile
 
 Give an agent built on the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) a
-browser of its own: a Browz profile with its own fingerprint, cookies and storage (and proxy, if you
-give it one), driven through the Browz MCP tools. The agent gets the five page tools and nothing
-else: no shell, no file edits, no other profiles. The script opens the browser before the agent
-runs and closes it afterwards, whatever the model does.
+browser of its own: a Browz profile with its own cookies and storage (and proxy, if you give it
+one), plus a consistent fingerprint, driven through the Browz MCP tools. The agent gets the five
+page tools and nothing else: no shell, no file edits, no other profiles. The script opens the
+browser before the agent runs and closes it afterwards, whatever the model does.
 
 ## What it does
 

@@ -1,8 +1,8 @@
 # Codex + Browz MCP: one isolated browser per task
 
-Give [Codex](https://learn.chatgpt.com/docs/extend/mcp) a real browser for each task it does, with its
-own fingerprint, cookies and storage, wiped when the task ends. The same configuration is read by the
-Codex CLI, the IDE extension and the ChatGPT desktop app.
+Give [Codex](https://learn.chatgpt.com/docs/extend/mcp) a real browser for each task it does, with
+its own cookies and storage, plus a consistent fingerprint, wiped when the task ends. The same
+configuration is read by the Codex CLI, the IDE extension and the ChatGPT desktop app.
 
 ## What it does
 

@@ -1,9 +1,9 @@
 # n8n workflows that drive Browz profiles
 
 Three [n8n](https://docs.n8n.io) workflows to import: each opens a Browz profile, a browser with its
-own fingerprint, cookies and storage (and proxy, if you give it one), reads a page in it and cleans
-up. One uses HTTP Request nodes against the Local API, one the MCP Client node, and one an AI Agent
-with the MCP Client Tool.
+own cookies and storage (and proxy, if you give it one), plus a consistent fingerprint, reads a page
+in it and cleans up. One uses HTTP Request nodes against the Local API, one the MCP Client node, and
+one an AI Agent with the MCP Client Tool.
 
 ## What it does
 

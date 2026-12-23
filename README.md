@@ -1,8 +1,9 @@
 # Browz agent recipes
 
-Give an AI agent its own persistent, signed-in browser over MCP. [Browz](https://gobrowz.com/?ref=gh-recipes)
-runs isolated browser profiles on your computer, each with its own fingerprint, proxy, cookies and
-storage; these are working recipes for the agent tools you already use.
+Give an AI agent its own persistent, signed-in browser over MCP.
+[Browz](https://gobrowz.com/?ref=gh-recipes) runs isolated browser profiles on your computer, each
+with its own proxy, cookies and storage, plus a consistent fingerprint; these are working recipes
+for the agent tools you already use.
 
 ## Your first MCP call
 

@@ -1,8 +1,8 @@
 # browser-use in a Browz profile
 
 Run a [browser-use](https://docs.browser-use.com) agent in a Browz profile instead of a fresh
-browser: the agent works in a browser with the profile's own fingerprint, proxy, cookies and
-storage, in a window you can watch.
+browser: the agent works in a browser with the profile's own proxy, cookies and storage, plus a
+consistent fingerprint, in a window you can watch.
 
 ## What it does
 

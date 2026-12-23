@@ -1,8 +1,8 @@
 # Stagehand in a Browz profile
 
 Run [Stagehand](https://docs.stagehand.dev) against a Browz profile on your own computer: `act`,
-`extract` and `observe` work in a browser with the profile's own fingerprint, proxy, cookies and
-storage.
+`extract` and `observe` work in a browser with the profile's own proxy, cookies and storage, plus a
+consistent fingerprint.
 
 ## What it does
 

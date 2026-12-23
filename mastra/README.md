@@ -1,9 +1,9 @@
 # Mastra in a Browz profile
 
-Give a [Mastra](https://mastra.ai) agent a browser of its own: a Browz profile with its own
-fingerprint, cookies and storage (and proxy, if you give it one), driven through the Browz MCP tools
-with Mastra's own `MCPClient` from `@mastra/mcp`. The script opens the browser before the agent runs
-and closes it afterwards, whatever the model does.
+Give a [Mastra](https://mastra.ai) agent a browser of its own: a Browz profile with its own cookies
+and storage (and proxy, if you give it one), plus a consistent fingerprint, driven through the Browz
+MCP tools with Mastra's own `MCPClient` from `@mastra/mcp`. The script opens the browser before the
+agent runs and closes it afterwards, whatever the model does.
 
 ## What it does
 

@@ -1,9 +1,9 @@
 # Google ADK in a Browz profile
 
-Give a [Google Agent Development Kit](https://google.github.io/adk-docs/) agent a browser of its own: a
-Browz profile with its own fingerprint, cookies and storage (and proxy, if you give it one), driven
-through the Browz MCP tools with ADK's own `McpToolset`. The script opens the browser before the agent
-runs and closes it afterwards, whatever the model does.
+Give a [Google Agent Development Kit](https://google.github.io/adk-docs/) agent a browser of its
+own: a Browz profile with its own cookies and storage (and proxy, if you give it one), plus a
+consistent fingerprint, driven through the Browz MCP tools with ADK's own `McpToolset`. The script
+opens the browser before the agent runs and closes it afterwards, whatever the model does.
 
 ## What it does
 

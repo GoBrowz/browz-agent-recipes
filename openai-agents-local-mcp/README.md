@@ -1,10 +1,11 @@
 # OpenAI Agents SDK + local Browz MCP (stdio)
 
-An agent built with the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/mcp/) works in
-a browser of its own: a Browz profile with its own fingerprint, cookies and storage (and proxy, if you
-give it one), driven through the Browz MCP server on the same computer with the SDK's
-`MCPServerStdio`. The script opens the browser before the agent runs and closes it afterwards,
-whatever the model does. For an agent in the cloud, see [openai-agents-hosted-mcp](../openai-agents-hosted-mcp/).
+An agent built with the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/mcp/)
+works in a browser of its own: a Browz profile with its own cookies and storage (and proxy, if you
+give it one), plus a consistent fingerprint, driven through the Browz MCP server on the same
+computer with the SDK's `MCPServerStdio`. The script opens the browser before the agent runs and
+closes it afterwards, whatever the model does. For an agent in the cloud, see
+[openai-agents-hosted-mcp](../openai-agents-hosted-mcp/).
 
 ## What it does
 

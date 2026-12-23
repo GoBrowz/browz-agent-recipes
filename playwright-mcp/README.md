@@ -1,9 +1,9 @@
 # Playwright MCP in a Browz profile
 
-Give Claude Code, Cursor, VS Code or any MCP client the
-[Playwright MCP](https://github.com/microsoft/playwright-mcp) browser tools, running in a Browz
-profile: the agent's pages open in a browser with the profile's own fingerprint, proxy, cookies and
-storage, which it keeps between sessions.
+Give Claude Code, Cursor, VS Code or any MCP client the [Playwright
+MCP](https://github.com/microsoft/playwright-mcp) browser tools, running in a Browz profile: the
+agent's pages open in a browser with the profile's own proxy, cookies and storage, plus a consistent
+fingerprint, which it keeps between sessions.
 
 ## What it does
 

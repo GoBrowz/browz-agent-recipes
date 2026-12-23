@@ -1,9 +1,9 @@
 # Strands Agents in a Browz profile
 
 Give a [Strands Agents](https://strandsagents.com) agent a browser of its own: a Browz profile with
-its own fingerprint, cookies and storage (and proxy, if you give it one), driven through the Browz
-MCP tools with Strands' own `MCPClient`. The script opens the browser before the agent runs and
-closes it afterwards, whatever the model does.
+its own cookies and storage (and proxy, if you give it one), plus a consistent fingerprint, driven
+through the Browz MCP tools with Strands' own `MCPClient`. The script opens the browser before the
+agent runs and closes it afterwards, whatever the model does.
 
 ## What it does
 

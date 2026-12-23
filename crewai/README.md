@@ -1,9 +1,9 @@
 # CrewAI in a Browz profile
 
 Give a [CrewAI](https://docs.crewai.com) agent a browser of its own: a Browz profile with its own
-fingerprint, cookies and storage (and proxy, if you give it one), driven through the Browz MCP
-tools. The script opens the browser before the crew runs and closes it afterwards, whatever the
-model does.
+cookies and storage (and proxy, if you give it one), plus a consistent fingerprint, driven through
+the Browz MCP tools. The script opens the browser before the crew runs and closes it afterwards,
+whatever the model does.
 
 ## What it does
 
