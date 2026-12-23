@@ -53,9 +53,9 @@ async function setup() {
     const { id: proxyId } = await api.proxies.create({ ...PROXIES.find((p) => p.name === proxy), name, id: saved.find((p) => p.name === name)?.id });
     // 2. The profile, tied to that proxy, signed in.
     await closeSession(owner, account); // one left open by an earlier run
-    const { profileId, sessionId } = JSON.parse(await owner.must('browz_session_open', {
+    const { profileId, sessionId } = (await owner.must('browz_session_open', {
       task: `Set up ${account}`, mode: 'persistent', identity: identityOf(account), proxy: { proxyId }, launch: false,
-    }));
+    })).data;
     await api.profiles.update(profileId, { proxyId }); // a profile keeps a copy of its proxy: this refreshes it after a change
     await owner.must('browz_session_resume', { sessionId, headless: true });
     await signIn(owner, profileId, account);

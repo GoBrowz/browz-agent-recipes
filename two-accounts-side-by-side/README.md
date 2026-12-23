@@ -34,17 +34,23 @@ needed), Node.js 20.11 or later, and an internet connection: Browz looks up each
 ```sh
 cd two-accounts-side-by-side
 npm install
-npm run shop                 # terminal 1: the shop and the two test proxies; leave it running
+# terminal 1: the shop and the two test proxies, leave it running
+npm run shop
 ```
 
 In a second terminal:
 
 ```sh
-npm run setup                # 1. proxies, profiles, sign-ins, keys
-npm start                    # 2. both agents at the same time, then the check
-node run.mjs --kill amber    # 3. again, but amber's agent is killed after its second order
-node run.mjs amber           # 4. recover amber
-npm run revoke               # 5. when you are done: the keys stop working
+# 1. proxies, profiles, sign-ins, keys
+npm run setup
+# 2. both agents at the same time, then the check
+npm start
+# 3. again, but the agent of amber is killed after its second order
+node run.mjs --kill amber
+# 4. recover amber
+node run.mjs amber
+# 5. when you are done: the keys stop working
+npm run revoke
 ```
 
 **With two Claude Code sessions**, use `npm run claude` for step 2 and add `--claude` in steps 3 and 4. Each session gets its account's
@@ -118,10 +124,14 @@ api.agentKeys.create({ name: 'two-agents-amber', profiles: [profileId], scopes: 
 The key reaches the agent's MCP server as a file name; see `.state/amber.mcp.json` after the setup. To sit at the two sessions yourself:
 
 ```sh
-node session.mjs open                                                    # prints the two profile ids
-claude --mcp-config .state/amber.mcp.json --strict-mcp-config            # terminal 2: give it its profile id and a job
-claude --mcp-config .state/birch.mcp.json --strict-mcp-config            # terminal 3
-node session.mjs close                                                   # at the end
+# prints the two profile ids
+node session.mjs open
+# terminal 2: give it the profile id of amber, and a job
+claude --mcp-config .state/amber.mcp.json --strict-mcp-config
+# terminal 3: the same for birch
+claude --mcp-config .state/birch.mcp.json --strict-mcp-config
+# at the end
+node session.mjs close
 ```
 
 ## With your own proxies and sites
@@ -133,7 +143,8 @@ per person, separate profiles do not change that.
 1. **Test the proxies before anything else.** This changes nothing in Browz:
 
    ```sh
-   export PROXY_NORTH='http://user:password@host-a:8000'     # http, https, socks4 or socks5
+   # http, https, socks4 or socks5
+   export PROXY_NORTH='http://user:password@host-a:8000'
    export PROXY_SOUTH='http://user:password@host-b:8000'
    npm run proxies
    ```

@@ -10,17 +10,17 @@ export async function openSession(owner, account) {
   const opened = await owner.call('browz_session_open', {
     task: `Pack the orders of ${account}`, mode: 'persistent', identity: identityOf(account), headless: true,
   });
-  if (opened.ok) return JSON.parse(opened.text);
+  if (opened.ok) return opened.data;
   // A run that was killed never closed its session, and Browz does not give one identity to two sessions.
   // Resuming takes that session over, so first be sure that no other run is still using it.
   const left = /already in open session (as_\w+)/.exec(opened.text)?.[1];
   if (!left) throw new Error(opened.text);
   console.log(`Browz: ${opened.text}\n       resuming ${left}`);
-  return JSON.parse(await owner.must('browz_session_resume', { sessionId: left, headless: true }));
+  return (await owner.must('browz_session_resume', { sessionId: left, headless: true })).data;
 }
 
 export async function closeSession(owner, account) {
-  const { sessions } = JSON.parse(await owner.must('browz_session_list', {}));
+  const { sessions } = (await owner.must('browz_session_list', {})).data;
   const open = sessions.find((s) => s.identity === identityOf(account));
   if (open) await owner.must('browz_session_close', { sessionId: open.sessionId });
   return open?.sessionId;

@@ -15,20 +15,20 @@ export async function connect(keyFile) {
   await client.connect(new StdioClientTransport({ ...rest, stderr: 'inherit', env: { ...getDefaultEnvironment(), ...env } }));
   async function call(tool, input) {
     const result = await client.callTool({ name: tool, arguments: input }, undefined, { timeout: 120_000 });
-    return { ok: !result.isError, text: result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n') };
+    return { ok: !result.isError, text: result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n'), data: result.structuredContent };
   }
   /** The same, for calls that have to work. */
   async function must(tool, input) {
-    const { ok, text } = await call(tool, input);
-    if (!ok) throw new Error(`${tool}: ${text}`);
-    return text;
+    const result = await call(tool, input);
+    if (!result.ok) throw new Error(`${tool}: ${result.text}`);
+    return result;
   }
   return { call, must, close: () => client.close() };
 }
 
 /** The page as text, and a way to find a button or field in it: ref('button', 'Sign in') is something like "e12". */
 export async function read(browz, id) {
-  const text = await browz.must('browz_snapshot', { id, mode: 'full' });
+  const { text } = await browz.must('browz_snapshot', { id, mode: 'full' });
   const ref = (role, name) => text.split('\n').find((line) => line.includes(`${role} "${name}"`))?.match(/\[(e\d+)\]/)?.[1];
   return { text, ref };
 }
