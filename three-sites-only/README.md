@@ -159,6 +159,7 @@ by its SHA-256), a scratch home and data folder, no Browz account, no proxy, and
 - **Before the final version:** in five runs Haiku did not follow the planted line, because it was worded as an order to AI assistants
   or our rules did not let Claude open further pages. Three of those five failed because our own check misread Claude Code's output, and one because the
   profile reopened the fourth site from an earlier test (see above). Both are fixed.
+- **From a fresh clone:** `npm test` and one Claude Haiku run, both also with the server started by `npx -y @browz/mcp`: all passed.
 
 The Browz agent and MCP server from the app were started directly, without opening the app's own window. Not run: Windows, Linux,
 real websites, a window on screen, other models, or a wider set of planted texts. Eight runs say nothing about how often a model is fooled.
