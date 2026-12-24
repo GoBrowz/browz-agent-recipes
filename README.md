@@ -33,6 +33,13 @@ to try the other profile, to show the refusal. A second video shows [an agent th
    default_tools_approval_mode = "approve"
    ```
 
+   `claude -p` cannot ask either: it refuses the calls, and still ends with exit code 0. Allow Browz for that run:
+
+   ```sh
+   claude -p "Using Browz, open https://example.com in a session of its own, tell me the page title, then close the session." \
+     --allowedTools mcp__browz
+   ```
+
    Gemini CLI has an [extension](#install-as-a-plugin-or-extension).
 
    Any other MCP client (Cursor and most others read this shape; [OpenCode](opencode-mcp/) has its own):
@@ -151,9 +158,15 @@ This repository is also a small plugin: the local Browz MCP server (39 tools) pl
 Browz must be installed and open; local use needs no account. The plugin starts one fixed launcher version,
 `@browz/mcp@0.1.4`.
 
-- **Claude Code:** `/plugin install browz --marketplace GoBrowz/browz-agent-recipes`
-- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes`, then answer `y`.
+- **Claude Code:** `/plugin install browz --marketplace GoBrowz/browz-agent-recipes`. Installed this way, the tools
+  have a longer name: for `claude -p`, use `--allowedTools mcp__plugin_browz_browz`.
+- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes --ref main`, then answer
+  `y`. Without `--ref main`, Gemini takes this repository's latest release, which holds only the demo videos, and stops with
+  `Configuration file not found`.
   Gemini starts Browz only in folders you have told it to trust; `/mcp` there shows it as ready, with 39 tools.
+  `gemini -p` cannot ask you, so it leaves the Browz tools out without saying so, and still ends with exit code 0. Add
+  `--allowed-mcp-server-names browz` to use them in that run. In a folder you have not trusted it stops with exit code 55; add
+  `--skip-trust` if you know what is in the folder.
 - **Codex:** use `codex mcp add` [above](#your-first-mcp-call); it gives Codex all 39 tools.
 - **Clients that load [Agent Plugins](https://agent-plugins.org/):** the manifest is [`plugin.json`](plugin.json),
   with the server in [`mcp.json`](mcp.json).
