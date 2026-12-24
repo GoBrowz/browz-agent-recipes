@@ -238,8 +238,8 @@ It keeps the work, the cookies and the sign-ins apart. It does not hide that bot
   recipe makes two and uses them every time. `index.mjs` needs room for two more on each run, so without an account it runs once,
   in a Browz that has at most one profile.
 - **`EADDRINUSE`, port 4220, 4221 or 4222**: something else uses it. Set `PORT=5220`, the same in both terminals, and run the setup again.
-- **Linux**: the Browz app has a known problem on Ubuntu 23.10 and later. See the
-  [download page](https://gobrowz.com/download?ref=gh-recipes) first.
+- **Linux**: use Browz 0.1.13 or later from the [download page](https://gobrowz.com/download?ref=gh-recipes). On Ubuntu
+  23.10 and later, click Allow in the Browz window the first time and enter your password, once.
 
 ## What was run
 

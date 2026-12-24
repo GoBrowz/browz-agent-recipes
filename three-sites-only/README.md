@@ -151,8 +151,8 @@ Use it only where the site's terms allow automated access, and within the
 - **`unauthorized`**: the key has expired (one day here) or was revoked. Run `npm run key`.
 - **`trial-profile-limit`**: without an account Browz keeps up to 3 profiles on a computer; a free account has 5. This recipe
   makes one and uses it every time.
-- **Linux**: the Browz app has a known problem on Ubuntu 23.10 and later. See the
-  [download page](https://gobrowz.com/download?ref=gh-recipes) first.
+- **Linux**: use Browz 0.1.13 or later from the [download page](https://gobrowz.com/download?ref=gh-recipes). On Ubuntu
+  23.10 and later, click Allow in the Browz window the first time and enter your password, once.
 
 ## What was run
 

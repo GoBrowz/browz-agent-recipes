@@ -196,8 +196,8 @@ needed", not "try again".
 - **You are signed out sooner than you expect**: see the table at the top; some sites also end a session when the address or device changes.
   A Browz profile keeps its device settings and its proxy between runs. The timezone follows the proxy's exit;
   languages are set on the profile.
-- **Linux**: the Browz app has a known problem on Ubuntu 23.10 and later. See the
-  [download page](https://gobrowz.com/download?ref=gh-recipes) first.
+- **Linux**: use Browz 0.1.13 or later from the [download page](https://gobrowz.com/download?ref=gh-recipes). On Ubuntu
+  23.10 and later, click Allow in the Browz window the first time and enter your password, once.
 - **A model can say "OK" when it is not.** In one of our runs Claude stopped correctly on the signed-out page, then
   wrote "OK: Not done". Decide from the page, in code, as both scripts here do.
 
