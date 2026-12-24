@@ -47,7 +47,8 @@ every project, with all its tools, run this once instead:
 codex mcp add browz -- npx -y @browz/mcp
 ```
 
-Then add `required = true` under `[mcp_servers.browz]` in `~/.codex/config.toml`, so that Codex waits for Browz. To check,
+Then add `required = true` under `[mcp_servers.browz]` in `~/.codex/config.toml`, so that Codex waits for Browz. For
+`codex exec`, also add `default_tools_approval_mode = "approve"`; it lets Codex use every Browz tool without asking. To check,
 type `/mcp` inside Codex: it should say `browz: connected (39 tools)`. `codex mcp list` shows only the saved entry.
 
 ## Expected output
@@ -72,7 +73,11 @@ not run with an OpenAI model for this release.
 - `required = true` makes Codex wait for the server and stop with an error when it does not start.
   Without it, Codex waits only a second for optional servers when it builds the first tool list.
 - `default_tools_approval_mode = "approve"` runs the eight tools without asking; `"prompt"` asks you
-  about each call. `codex exec` cannot ask, so it needs `"approve"`.
+  about each call. `codex exec` cannot ask, so it needs `"approve"`. Without it the call ends with
+  `MCP tool call cancelled: interactive approval is unavailable in exec mode`, and `codex exec` still exits
+  with code 0. `approval_policy = "never"` does not help: it refuses the same calls.
+- In a script, add `--json` and look for `"status":"failed"` on `mcp_tool_call` items instead of relying on the
+  exit code. Outside a Git repository, `codex exec` also needs `--skip-git-repo-check`.
 - Codex passes only a few environment variables on to MCP servers. `env_vars` names the `BROWZ_*` ones
   to let through, such as `BROWZ_LOCAL_AGENT_TOKEN_FILE`.
 - For real limits, give Codex a local agent key instead of the owner's token

@@ -25,8 +25,8 @@ to try the other profile, to show the refusal. A second video shows [an agent th
    ```
 
    Codex may begin a turn before a server started with `npx` is ready, and `codex exec` cannot ask you to allow a
-   call. For `codex exec`, add these two lines under `[mcp_servers.browz]` in `~/.codex/config.toml`; the second
-   lets Codex use Browz without asking:
+   call: it cancels it, and still ends with exit code 0. For `codex exec`, add these two lines under
+   `[mcp_servers.browz]` in `~/.codex/config.toml`; the second lets Codex use Browz without asking:
 
    ```toml
    required = true
