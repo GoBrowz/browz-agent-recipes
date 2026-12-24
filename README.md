@@ -160,9 +160,7 @@ Browz must be installed and open; local use needs no account. The plugin starts 
 
 - **Claude Code:** `/plugin install browz --marketplace GoBrowz/browz-agent-recipes`. Installed this way, the tools
   have a longer name: for `claude -p`, use `--allowedTools mcp__plugin_browz_browz`.
-- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes --ref main`, then answer
-  `y`. Without `--ref main`, Gemini takes this repository's latest release, which holds only the demo videos, and stops with
-  `Configuration file not found`.
+- **Gemini CLI:** `gemini extensions install https://github.com/GoBrowz/browz-agent-recipes`, then answer `y`.
   Gemini starts Browz only in folders you have told it to trust; `/mcp` there shows it as ready, with 39 tools.
   `gemini -p` cannot ask you, so it leaves the Browz tools out without saying so, and still ends with exit code 0. Add
   `--allowed-mcp-server-names browz` to use them in that run. In a folder you have not trusted it stops with exit code 55; add
