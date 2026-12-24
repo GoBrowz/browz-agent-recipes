@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { Browz, localCredentials } from '@browz/sdk';
 import { connect } from './browz.mjs';
 import { check, overlapped, shopLog } from './check.mjs';
-import { STATE_FILE, keyFile, readState } from './config.mjs';
+import { SHOP, SHOP_PORT, STATE_FILE, identityOf, keyFile, readState } from './config.mjs';
 
 const withClaude = process.argv.includes('--claude');
 const node = (...args) => { const r = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 420_000 }); return { code: r.status, output: r.stdout + r.stderr }; };
@@ -76,6 +76,21 @@ try {
   assert.equal(node('session.mjs', 'close', 'amber').code, 0);
   await owner.close();
   step('the same with the browser stopped as well: resumed, still signed in');
+
+  // Two agents that want the same account. The second is refused, and the first goes on as if nothing had happened.
+  await fetch(`http://127.0.0.1:${SHOP_PORT}/reset`, { method: 'POST' });
+  assert.equal(node('session.mjs', 'open', 'amber').code, 0);
+  const first = await connect(keyFile('amber')), second = await connect();
+  const id = state.amber.profileId;
+  await first.must('browz_navigate', { id, url: `${SHOP}/orders` });
+  const refused = await second.call('browz_session_open', { task: 'a second agent', mode: 'persistent', identity: identityOf('amber'), headless: true });
+  assert.ok(!refused.ok && /already in open session/.test(refused.text), refused.text);
+  assert.match((await first.must('browz_snapshot', { id, mode: 'full' })).text, /Signed in as amber/);
+  await first.close(); await second.close();
+  assert.equal(node('agent.mjs', 'amber').code, 0);
+  assert.equal(packedBy(await shopLog(), 'amber').length, 4);
+  assert.equal(node('session.mjs', 'close', 'amber').code, 0);
+  step('a second session for the same account is refused; the first is still signed in and packs all 4');
 
   // A limit in the README, checked so that it stays true.
   const wider = await api.agentKeys.create({ name: 'two-agents-test', profiles: [state.amber.profileId], days: 1 });

@@ -10,6 +10,7 @@
     "start": "node agent.mjs",
     "next-day": "node demo-site.mjs --next-day",
     "expire": "node demo-site.mjs --expire",
+    "cookies": "node cookie-check.mjs",
     "test": "node test.mjs"
   },
   "dependencies": {

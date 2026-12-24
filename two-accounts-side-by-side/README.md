@@ -1,12 +1,59 @@
-# Two agents at once, each in its own profile, with its own proxy and sign-in
+# Run several AI agents at once: fix "Browser is already in use" and keep each account separate
 
-You look after two accounts and want an agent on each, at the same time, over MCP. The mix-ups to avoid are easy to
-make: one agent acting in the other's account, a cookie carried across, a request that leaves through the wrong proxy.
+```text
+Error: Browser is already in use for /…/mcp-chrome-ee4a69f, use --isolated to run multiple instances of the same browser
+```
+
+You started a second agent, and [Playwright MCP](https://github.com/microsoft/playwright-mcp) answered with this. Nothing is broken. It keeps your cookies in one saved
+profile per project folder, and Chrome lets only one browser use a profile at a time. (No second agent? Then an earlier one is still running; quit it.)
+
+**The fix is free. Pick the line that fits:**
+
+| Your agents need | Do this | Keep in mind |
+|---|---|---|
+| no sign-in | give each one `--isolated` | every run starts empty |
+| **an account each** | give each one its own `--user-data-dir` | sign in once in each |
+| **the same account, at the same time** | one shared server with `--shared-browser-context` | the agents can see and use each other's tabs |
+
+```sh
+# no sign-in
+claude mcp add browser -- npx -y @playwright/mcp@latest --isolated
+
+# an account each: two servers, and tell each agent which one is its own
+claude mcp add browser-a -- npx -y @playwright/mcp@latest --user-data-dir ~/.agent-browsers/account-a
+claude mcp add browser-b -- npx -y @playwright/mcp@latest --user-data-dir ~/.agent-browsers/account-b
+```
+
+```sh
+# the same account: start one server and leave it running
+npx -y @playwright/mcp@latest --port 8931 --shared-browser-context --user-data-dir ~/.agent-browsers/shared
+# in another terminal
+claude mcp add --transport http browser http://localhost:8931/mcp
+```
+
+With the shared server, tell every agent to **open a new tab of its own first**. Without that, our second agent's first page replaced the page the first one was working
+on; with it, both stayed on their own tab. If a sign-in is gone after a restart, see [stay-signed-in](../stay-signed-in/).
+
+If one of these solves it, you are done.
+
+## What this recipe adds
+
+With both servers in one project, only your instructions stop an agent from picking up the wrong one. This recipe is for when that is not enough: you look after two accounts, want an
+agent on each at the same time, and a mix-up would hurt. One agent acting in the other's account, a cookie carried across, a request that leaves through the wrong proxy.
 
 Here each agent gets a [Browz](https://gobrowz.com/?ref=gh-recipes) profile of its own, tied to its own proxy, and a key that
 opens that profile and no other. A small made-up shop runs on your computer behind two test proxies, so you need no real accounts
 and buy no proxy. The shop writes down every request with the proxy, the account and the cookies it came with, and the run is judged
 from that log, **not from what the agents say**.
+
+**Several agents sharing one signed-in account at the same time is not what this does.** Browz opens one session for each identity and refuses the second:
+
+```text
+Error: identity two-agents/amber is already in open session as_5d6ceb…; resume or close that session (two agents never share one identity's storage)
+```
+
+The first agent carries on undisturbed. If your agents need the same account, let them take turns, give each a sign-in of its own where the site allows
+it (two team members, say), or use the shared Playwright MCP server above.
 
 [![Two Claude Code agents work at the same time in Browz, each in its own profile with its own proxy and sign-in. Each packs its own account's four orders in a local demo shop. The shop's log shows 22 requests, none mixed. When amber's agent tries birch's profile, Browz refuses.](https://raw.githubusercontent.com/GoBrowz/browz-agent-recipes/media/two-agents.gif)](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12)
 
@@ -32,7 +79,7 @@ agent to pack birch's orders too, to show the refusal. The window bars, agent pa
 | `config.mjs`, `browz.mjs` | who works where; a few lines that call the Browz MCP server |
 | `index.mjs` | the short version, over the Local API: two sign-ins side by side, no agents, keys or test proxies. It makes two profiles of its own |
 
-## Steps
+## Run it
 
 You need the Browz app, installed and open ([download](https://gobrowz.com/download?ref=gh-recipes); no account
 needed), Node.js 20.11 or later, and an internet connection: Browz looks up each proxy's exit address before it opens a profile.
@@ -85,7 +132,7 @@ OK: 22 requests, each through its own account's proxy, no cookie shared.
 
 The check fails (exit code 1) when any request came through the other proxy or none, a cookie was seen with two accounts or two proxies,
 an order was packed twice or not at all, or the two did not overlap in time. `npm test` also spoils a copy of the log in each
-of these ways but the last, to show that the check can fail.
+of these ways but the last, to show that the check can fail, and opens a second session for the same account, to show that it is refused.
 
 ## When one agent dies
 
@@ -183,6 +230,7 @@ It keeps the work, the cookies and the sign-ins apart. It does not hide that bot
 
 ## What can go wrong
 
+- **`Browser is already in use for …`**: that is Playwright MCP, not Browz. See the top of this page.
 - **`not signed in as amber`**: the demo shop forgets sign-ins when it restarts. Run `npm run setup` again. On a real site a person signs in again; see
   [stay-signed-in](../stay-signed-in/).
 - **`unauthorized: this agent token was revoked by the owner`**, or expired (one day here): run `npm run setup`.
@@ -205,9 +253,12 @@ its SHA-256), a scratch home and data folder, no Browz account, the two test pro
   `setup.mjs` updates a proxy, and ran it again from a fresh clone, below.
 - **Later the same day** we gave the shop's pages the look they have in the video; nothing else changed. `npm test`, and `npm test -- --claude` with Claude
   Haiku, passed again.
-- **From a fresh clone, with an empty data folder:** `npm test`, and `npm test -- --claude` with Claude Haiku twice: all passed.
+- **The fixes at the top,** with Playwright MCP 0.0.88 and Chrome 159.0.8154.113, headless, two clients each: the error; `--isolated` twice; two folders, each with its own
+  cookies; and one shared server, with and without a tab each. Two scripts made the calls, not two agents.
+- **After adding the second session that is refused:** `npm test` passed, and `npm test -- --claude` with Claude Haiku twice and Claude Sonnet once.
+- **From a fresh clone, with an empty data folder:** `npm test`, and `npm test -- --claude` with Claude Haiku: all passed.
 
-Eight clean runs of a short, friendly job say little about longer ones. The Browz agent and MCP server from the app were started directly, without
+A few clean runs of a short, friendly job say little about longer ones. The Browz agent and MCP server from the app were started directly, without
 opening the app's own window. Not run: Windows, Linux, commercial proxies, real websites, a sign-in by hand, a window on screen, more than two
 agents, or the two Claude Code sessions typed into by a person.
 

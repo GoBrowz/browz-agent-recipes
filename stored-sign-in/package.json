@@ -7,7 +7,8 @@
   "scripts": {
     "site": "node demo-site.mjs",
     "start": "node agent.mjs",
-    "check": "node --check demo-site.mjs && node --check agent.mjs"
+    "unattended-test": "node unattended/test.mjs",
+    "check": "node --check demo-site.mjs && node --check agent.mjs && node --check unattended/run.mjs && node --check unattended/test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2"

@@ -1,15 +1,69 @@
-# Stay signed in between runs, and notice when you no longer are
+# Why your AI agent keeps getting signed out, and how to keep it signed in
 
-An agent that has to sign in on every run keeps asking you for passwords and codes, so you want it to stay
-signed in. The trap is the day the session ends: many sites then show a normal page with nothing
-in it, and the agent reports "no open orders" as if it were true.
+You sign in once, the agent works, and tomorrow it is back at the login page. There are four usual causes, and three of them have a free
+fix that needs nothing from us:
+
+| Why it is signed out | How to tell | The fix |
+|---|---|---|
+| **The browser starts empty.** Nothing is saved between runs | Signed out of every site, every run | Use a saved profile. [Playwright MCP](https://github.com/microsoft/playwright-mcp) has one unless you pass `--isolated`; if you need that, start it from a saved state with `--storage-state` |
+| **It is another profile.** Playwright MCP keeps one for each folder you start your agent in | Signed in when you work in one project, signed out in the next | Name the profile yourself: `--user-data-dir /full/path/agent-browser` |
+| **The cookie has no expiry date.** Chrome normally drops such a cookie when it closes | Some sites remember you, others never do, although the profile is saved | Start installed Chrome with `--restore-last-session`, [below](#the-cookie-that-disappears) |
+| **The site ended the session**: a time limit, a changed password, a sign-out elsewhere, a new address | It worked for hours or days, then stopped, without a restart | No browser setting helps. Notice it, and sign in again: that is what this recipe does |
+
+Whichever browser you use, take the last row seriously. Many sites show a signed-out visitor a normal page with nothing in it, and the agent
+reports "no open orders" as if it were true.
+
+## The cookie that disappears
+
+A site can give your sign-in cookie an expiry date, or leave it out. Without one, Chrome keeps it only until the browser closes, also in a saved
+profile. For an agent that can be often: a headless Playwright MCP also closes its browser by itself after an hour without a tool call
+(`--idle-timeout`).
+
+We measured it on 24 December 2026 with Playwright MCP 0.0.88, Chrome 159.0.8154.113 and macOS. "3 of 3" means the cookie was still there after three out of
+three restarts:
+
+| Saved profile | Cookie with a date | Cookie without a date |
+|---|---|---|
+| Playwright MCP, as it comes | 3 of 3 | **0 of 3** |
+| Playwright MCP with `--restore-last-session` | 3 of 3 | 3 of 3 |
+| Browz 0.1.12, which passes that switch itself | 3 of 3 | 3 of 3 |
+
+Both Playwright MCP rows came out the same when the agent closed the browser and when its client simply left. All of it ran headless.
+
+**The free fix.** Save this as `browser.json`, with your own path:
+
+```json
+{"browser": {"browserName": "chromium", "userDataDir": "/full/path/agent-browser",
+  "launchOptions": {"channel": "chrome", "args": ["--restore-last-session"]}}}
+```
+
+```sh
+claude mcp add browser -- npx -y @playwright/mcp@latest --config /full/path/browser.json
+```
+
+Then ask your agent to open the site, and sign in once by hand in the window that appears. Two things to know: Chrome also reopens the tabs of the last run, and that folder
+is as good as your password, so keep it private.
+
+**Check it on your computer**, against a small page of its own (Node.js 20 and installed Chrome; about three minutes):
+
+```sh
+cd stay-signed-in
+npm install
+npm run cookies
+# the same for a saved Browz profile, with Browz open
+npm run cookies -- --browz
+```
+
+If that is all you needed, you are done.
+
+## What this recipe adds
 
 Here a person signs in once, in a [Browz](https://gobrowz.com/?ref=gh-recipes) profile. Every later run opens that
 same profile and **must find a marker that only a signed-in page shows** before it uses anything on the page. No marker: it
 saves nothing, says so, and exits with code 3 until a person signs in again.
 
 It runs against a small demo shop on your own computer with a made-up account, so you need no real account
-to try it.
+to try it. The shop's sign-in cookie has no expiry date.
 
 [![Claude Code is asked to mark a demo shop's paid orders as packed. It opens a saved Browz profile that is already signed in, packs two orders, leaves the unpaid one and reports back. In a second run, with Browz closed in between, it is still signed in and packs two more.](https://raw.githubusercontent.com/GoBrowz/browz-agent-recipes/media/stays-signed-in.gif)](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12)
 
@@ -23,9 +77,10 @@ drawn for the video. [Do the same job yourself](#the-job-in-the-video).*
 | `claude-code/` | the same job done by Claude Code over MCP, told the rules and checked by the script |
 | `demo-site.mjs` | the demo shop, whose signed-out orders page looks like an empty one |
 | `test.mjs` | sign in, run, expire, stop, sign in again: all of it, with no person and no model |
+| `cookie-check.mjs` | the measurement above: which cookies survive a restart |
 | `browz.mjs` | a few lines that start the Browz MCP server and call its tools |
 
-## Steps
+## Run it
 
 You need the Browz app, installed and open ([download](https://gobrowz.com/download?ref=gh-recipes); no account
 needed), and Node.js 20 or later.
@@ -138,7 +193,7 @@ needed", not "try again".
   changed its wording. Look at what `browz_snapshot` returns.
 - **The sign-in window does not appear**: a person needs a computer with a screen. Under `browz-mcp serve` profiles
   have no window; there, use a [stored sign-in](../stored-sign-in/).
-- **You are signed out sooner than you expect**: some sites end a session when the address or device changes.
+- **You are signed out sooner than you expect**: see the table at the top; some sites also end a session when the address or device changes.
   A Browz profile keeps its device settings and its proxy between runs. The timezone follows the proxy's exit;
   languages are set on the profile.
 - **Linux**: the Browz app has a known problem on Ubuntu 23.10 and later. See the
@@ -152,8 +207,7 @@ On 23 December 2026, on Apple silicon Macs, with the released Browz 0.1.12 for m
 SHA-256), a scratch home and data folder, no Browz account, no proxy, and only the demo shop:
 
 - **Script, headless:** `npm test` passed. By hand: stopped before the sign-in, signed in, closed Browz's agent and started it again,
-  ran twice (same profile, 3 orders), and stopped after `npm run expire`. It also stayed signed in when the shop's
-  cookie had no expiry date.
+  ran twice (same profile, 3 orders), and stopped after `npm run expire`.
 - **Hand-off, with a window:** steps 1 to 5 and a second sign-in. The person was a stand-in script that typed into the page.
 - **Claude Code 2.1.357 with Claude Haiku 5.5, headless:** `claude-code/run.mjs` five times: twice signed in (exit 0),
   three times after the session had ended (exit 3). Two earlier versions taught us the current shape: rules kept
@@ -163,8 +217,11 @@ SHA-256), a scratch home and data folder, no Browz account, no proxy, and only t
 - **On 24 December,** after the shop got the look, the order status and the "Mark packed" buttons it has in the video: `npm test` passed; with Claude Haiku,
   `run.mjs` once, and `run.mjs --pack` signed in on both days, with Browz closed in between (it packed the two paid orders each time and left the
   third), and once after the session had ended (exit 3).
-- **From a fresh clone:** `npm test` with the server started by `npx -y @browz/mcp`, and `run.mjs` once signed out and
-  once signed in.
+- **Later on 24 December,** after the shop's sign-in cookie lost its expiry date, which is the harder case: `npm test` passed; signed in, stopped Browz's agent, started it again, and was still
+  signed in; `run.mjs` with Claude Haiku passed three times signed in, and stopped with exit 3 twice when signed out. `npm run cookies` with Playwright MCP 0.0.88 and
+  Chrome 159.0.8154.113, and `npm run cookies -- --browz`, gave the table at the top. The `browser.json` there was run as printed, but headless and by a script.
+  A headless Playwright MCP that closed its browser when idle (after 4 seconds instead of an hour) also lost the cookie without a date, and kept it with the switch.
+- **From a fresh clone, that day:** `npm run cookies`, the same with `-- --browz`, `npm test`, and `run.mjs` twice signed out (exit 3).
 
 The Browz agent and MCP server from the app were started directly, without opening the app's own window. Not run: Windows, Linux, a
 real website, a real person at the hand-off, or another model.

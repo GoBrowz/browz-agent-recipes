@@ -5,6 +5,9 @@
 //   node demo-site.mjs              # username + password + one-time code
 //   node demo-site.mjs --no-totp    # username + password only
 //
+// Two switches for the unattended test, for `curl -X POST`: /expire ends every session, as sites do, and
+// /change-password makes the stored password a wrong one.
+//
 // Each start makes a fresh random password and TOTP seed. The site writes them to a file only you
 // can read (mode 600), one per line in the order `browz credential add --password-stdin` reads
 // them: the password, then the seed. Hand that file to Browz, then delete it (the site also deletes it
@@ -29,7 +32,7 @@ const unbase32 = (s) => {
   const bits = [...s].map((c) => B32.indexOf(c).toString(2).padStart(5, '0')).join('');
   return Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
 };
-const password = randomBytes(18).toString('base64url');
+let password = randomBytes(18).toString('base64url');
 const seed = base32(randomBytes(20));
 
 /** RFC 6238: SHA-1, 30-second steps, 6 digits. */
@@ -51,6 +54,7 @@ const secretsFile = join(dir, 'secrets');
 writeFileSync(secretsFile, WITH_TOTP ? `${password}\n${seed}\n` : `${password}\n`, { mode: 0o600 });
 
 // ── The site ───────────────────────────────────────────────────────────────────────────────────
+const ORDERS = '<h2>Open orders</h2><ul><li>1041 Blue mug: paid</li><li>1042 Desk lamp: awaiting payment</li><li>1043 Notebook: paid</li></ul>';
 const sessions = new Map(); // cookie value -> 'password' (code still due) | 'ok'
 const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
 <style>body{font:16px system-ui;max-width:420px;margin:48px auto}label{display:block;margin:12px 0}input{display:block;width:100%;padding:6px}</style>
@@ -98,8 +102,10 @@ const server = http.createServer(async (req, res) => {
     sessions.set(sid, 'ok');
     return redirect(res, '/account');
   }
+  if (req.method === 'POST' && path === '/expire') { sessions.clear(); return send(res, 200, 'ok'); }
+  if (req.method === 'POST' && path === '/change-password') { password = randomBytes(18).toString('base64url'); sessions.clear(); return send(res, 200, 'ok'); }
   if (path === '/account') {
-    if (state === 'ok') return send(res, 200, page('Account', `<h1>Signed in as ${USERNAME}</h1><p>Your demo account is open.</p>`));
+    if (state === 'ok') return send(res, 200, page('Account', `<h1>Signed in as ${USERNAME}</h1><p>Your demo account is open.</p>${ORDERS}`));
     return redirect(res, '/login');
   }
   if (path === '/login' || path === '/') return send(res, 200, loginForm());

@@ -7,7 +7,7 @@
 #   BROWZ_MCP   the browz-mcp binary for agent.mjs (default: npx -y @browz/mcp)
 #   AGENT=claude  let Claude Code (claude-code/) be the agent instead of agent.mjs
 #   MCP_CONFIG  with AGENT=claude: another MCP config than claude-code/.mcp.json
-#   KEEP=1      keep the demo profile and the stored sign-in afterwards
+#   KEEP=1      keep the stored sign-in afterwards (the demo profile, signin-demo, always stays, for the next run)
 set -eu
 cd "$(dirname "$0")"
 cli=/Applications/Browz.app/Contents/Resources/browz-agent; [ -x "$cli" ] || cli=browz
@@ -18,10 +18,7 @@ profile=''
 cred=''
 cleanup() {
   [ -n "$site_pid" ] && kill "$site_pid" 2>/dev/null || true   # the site deletes its secrets file
-  if [ "${KEEP:-}" != 1 ]; then
-    [ -n "$cred" ] && $BROWZ credential remove "$cred" >/dev/null 2>&1 || true
-    [ -n "$profile" ] && $BROWZ delete "$profile" >/dev/null 2>&1 || true
-  fi
+  [ "${KEEP:-}" = 1 ] || [ -z "$cred" ] || $BROWZ credential remove "$cred" >/dev/null 2>&1 || true
   rm -rf "$work"
 }
 trap cleanup EXIT INT TERM
@@ -35,7 +32,10 @@ secrets=$(awk '/^secrets file/ { print $3 }' "$work/site.log")
 echo "site          $url"
 
 echo '== 2. a profile for the agent'
-profile=$($BROWZ --json create "signin-demo" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].id))')
+# The same profile every time: in 0.1.12 a deleted one still counts towards the 3 you have without an account.
+id_of='const l=JSON.parse(require("fs").readFileSync(0)); console.log((l.find((p) => p.name === "signin-demo") || {}).id || "")'
+profile=$($BROWZ --json list | node -e "$id_of")
+[ -n "$profile" ] || profile=$($BROWZ --json create signin-demo | node -e "$id_of")
 echo "profile       $profile"
 
 echo '== 3. store the sign-in in Browz: password and TOTP seed from stdin, never the command line'

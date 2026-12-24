@@ -6,6 +6,7 @@
 //
 // It behaves like many real sites in one awkward way: without a valid session, /orders does not fail.
 // It answers 200 with the same heading and "You have no open orders."
+// Its sign-in cookie has no expiry date, the harder kind to keep: many browsers drop those when they close.
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 
@@ -63,7 +64,7 @@ http.createServer(async (req, res) => {
     if (form.get('username') !== USER || form.get('password') !== PASSWORD) return send(401, signInForm('<p role="alert">Wrong username or password.</p>'));
     const id = randomUUID();
     sessions.add(id);
-    return send(303, '', { Location: '/orders', 'Set-Cookie': `demo_sid=${id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000` });
+    return send(303, '', { Location: '/orders', 'Set-Cookie': `demo_sid=${id}; Path=/; HttpOnly; SameSite=Lax` });
   }
   const number = /^\/pack\/(\d+)$/.exec(req.url)?.[1];
   if (req.method === 'POST' && number && sessions.has(sid)) {
