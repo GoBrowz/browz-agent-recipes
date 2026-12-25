@@ -6,7 +6,7 @@ fix that needs nothing from us:
 | Why it is signed out | How to tell | The fix |
 |---|---|---|
 | **The browser starts empty.** Nothing is saved between runs | Signed out of every site, every run | Use a saved profile. [Playwright MCP](https://github.com/microsoft/playwright-mcp) has one unless you pass `--isolated`; if you need that, start it from a saved state with `--storage-state` |
-| **It is another profile.** Playwright MCP keeps one for each folder you start your agent in | Signed in when you work in one project, signed out in the next | Name the profile yourself: `--user-data-dir /full/path/agent-browser` |
+| **It is another profile.** Playwright MCP keeps one for each folder you start your agent in | Signed in when you work in one project, signed out in the next | Name the profile yourself: `--user-data-dir /full/path/agent-browser`, or keep one for each project [on purpose](../one-browser-per-project/) |
 | **The cookie has no expiry date.** Chrome normally drops such a cookie when it closes | Some sites remember you, others never do, although the profile is saved | Start installed Chrome with `--restore-last-session`, [below](#the-cookie-that-disappears) |
 | **The site ended the session**: a time limit, a changed password, a sign-out elsewhere, a new address | It worked for hours or days, then stopped, without a restart | No browser setting helps. Notice it, and sign in again: that is what this recipe does |
 

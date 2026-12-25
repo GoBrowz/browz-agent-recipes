@@ -4,6 +4,9 @@ Give [OpenCode](https://opencode.ai/docs/mcp-servers/) a real browser for each t
 its own cookies and storage, plus a consistent fingerprint, wiped when the task ends. It works with
 whichever model you use in OpenCode.
 
+*For OpenCode 2 (checked with 2.6.7 on 26 December 2026). Still on version 1? Use [the files from before](https://github.com/GoBrowz/browz-agent-recipes/tree/9de4b3e/opencode-mcp).
+A separate browser for each project, also without Browz: [one-browser-per-project](../one-browser-per-project/).*
+
 ## What it does
 
 - `opencode.json` adds the Browz MCP server to this project and allows eight of its tools (session, page
@@ -12,7 +15,7 @@ whichever model you use in OpenCode.
 - `AGENTS.md` tells the agent how to browse: open a `browz_session_open` session per task, read with
   `browz_snapshot`, act with `browz_act`, hand sign-ins to you with `browz_request_human`, and close
   the session with `browz_session_close`.
-- `try-it.sh` runs a sample prompt with `opencode run`.
+- `try-it.sh` waits until Browz has connected, then runs a sample prompt with `opencode run`.
 - `check.mjs` tests the whole setup without a model key, with a scripted stand-in for the model.
 
 ## Prerequisites
@@ -20,7 +23,7 @@ whichever model you use in OpenCode.
 - The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
   The MCP server reads the app's own token from its data folder, so no token goes in any config. A Browz
   account is optional for local use.
-- OpenCode (`npm install -g opencode-ai`) and Node.js 20 or later (for `npx`). Without Node, set
+- OpenCode 2 (`npm install -g @opencode/cli`) and Node.js 20 or later (for `npx`). Without Node, set
   `command` to the binary inside the app
   (`["/Applications/Browz.app/Contents/Resources/browz-mcp"]` on macOS).
 
@@ -42,7 +45,7 @@ Or run `opencode` in this folder and type the prompt in `prompt.txt`:
 > and the text of its only link, take a screenshot, then close the session.
 
 For your own project, copy the `mcp` block into its `opencode.json` and the `AGENTS.md` section into its
-`AGENTS.md`. Leave out the `permission` block if the agent should keep its other tools.
+`AGENTS.md`. Leave out the `permissions` block if the agent should keep its other tools.
 
 ## Expected output
 
@@ -60,19 +63,25 @@ With a model, the answer looks like this:
 - Screenshot taken (image captured by Browz; I can't display images in this session). Isolated ephemeral session closed.
 ```
 
-Run on 23 Dec 2026 with OpenCode 1.19.6 against Browz 0.1.12 (a headless `browz-mcp serve` agent,
-scratch data folder): `check.mjs` with these files as they are, and the sample prompt once with a real
-model, OpenCode's free `opencode/big-pickle`, which gave the answer above. That model run used the same
-`mcp` block and `AGENTS.md`, before the `permission` block was narrowed to the eight tools; the narrowed
-version ran with the scripted model.
+Run on 26 Dec 2026 with OpenCode 2.6.7 against the released Browz 0.1.12 for macOS (its agent started without the window,
+scratch data folder): `check.mjs` with these files as they are, with the scripted model. No real model has run them on
+OpenCode 2 yet. The answer above is from 23 Dec 2026, OpenCode 1.19.6 and its free `opencode/big-pickle`.
 
 ## Good to know
 
+- **The first turn can start without the browser.** OpenCode 2 waits two seconds for a new server, and `npx` often needs longer. In our
+  tests `opencode run` then went ahead with no Browz tools and still ended with exit code 0. After Browz has connected once in a
+  project, OpenCode remembers its tools: run `opencode mcp list` until it says `✓ browz  connected`. The first try can answer
+  `No MCP servers configured`. That command leaves OpenCode's background service running; `opencode service stop` ends it.
+- **Coming from version 1?** The old `mcp` and `permission` blocks still loaded in our test. OpenCode's
+  [migration guide](https://opencode.ai/docs/migrate-v1) turns the old `timeout` into a limit for every call too, so `60000` would also cut
+  off a wait for a person after a minute. This file sets only the time to start and to list the tools.
 - OpenCode names an MCP tool `<server>_<tool>`, so `browz_navigate` of the server `browz` is
   `browz_browz_navigate`. Permission rules use those names, and the last rule that matches wins.
 - Give the agent the tools it needs and no more. While we built this recipe, a model that still had the
   shell fetched the page with `curl` in the middle of the task, outside the Browz profile and its proxy.
-  `"*": "deny"` prevents that.
+  The first rule, which denies everything, prevents that. It also turns off OpenCode's Code Mode for this
+  folder, so the model sees the eight tools by name.
 - For real limits, give OpenCode a local agent key instead of the owner's token
   (`npx -y @browz/mcp agent-token create --data ~/.browz --name opencode --profiles own --sites example.com` prints it once;
   save it to a file only you can read, then set `BROWZ_LOCAL_AGENT_TOKEN_FILE=<file>`). Browz enforces

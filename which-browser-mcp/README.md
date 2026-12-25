@@ -68,6 +68,8 @@ claude mcp add shop-a -- npx -y @playwright/mcp@latest --user-data-dir ~/.agent-
 claude mcp add shop-b -- npx -y @playwright/mcp@latest --user-data-dir ~/.agent-browsers/shop-b
 ```
 
+For one account in each project, there is a script and a tested guide: [one-browser-per-project](../one-browser-per-project/).
+
 You can also combine them: [Playwright MCP's tools in a Browz profile](../playwright-mcp/).
 
 Every server adds its tool descriptions to the model's context, unless your client loads them on demand. We counted:

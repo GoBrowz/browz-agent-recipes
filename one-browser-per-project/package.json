@@ -1,0 +1,16 @@
+{
+  "name": "one-browser-per-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Give each project its own signed-in browser: a script that writes the project config, and the tests behind the guide",
+  "license": "MIT",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "test": "node check.mjs",
+    "test:clients": "node clients.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

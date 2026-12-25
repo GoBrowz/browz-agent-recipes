@@ -1,22 +1,23 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "browz": {
-      "type": "local",
-      "command": ["npx", "-y", "@browz/mcp"],
-      "enabled": true,
-      "timeout": 60000
+    "servers": {
+      "browz": {
+        "type": "local",
+        "command": ["npx", "-y", "@browz/mcp"],
+        "timeout": { "startup": 60000, "catalog": 60000 }
+      }
     }
   },
-  "permission": {
-    "*": "deny",
-    "browz_browz_session_open": "allow",
-    "browz_browz_session_close": "allow",
-    "browz_browz_request_human": "allow",
-    "browz_browz_navigate": "allow",
-    "browz_browz_snapshot": "allow",
-    "browz_browz_act": "allow",
-    "browz_browz_wait": "allow",
-    "browz_browz_screenshot": "allow"
-  }
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "browz_browz_session_open", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_session_close", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_request_human", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_navigate", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_snapshot", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_act", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_wait", "resource": "*", "effect": "allow" },
+    { "action": "browz_browz_screenshot", "resource": "*", "effect": "allow" }
+  ]
 }

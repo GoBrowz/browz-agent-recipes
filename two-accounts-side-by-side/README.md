@@ -34,6 +34,8 @@ claude mcp add --transport http browser http://localhost:8931/mcp
 With the shared server, tell every agent to **open a new tab of its own first**. Without that, our second agent's first page replaced the page the first one was working
 on; with it, both stayed on their own tab. If a sign-in is gone after a restart, see [stay-signed-in](../stay-signed-in/).
 
+If each of your projects has its own account, see [one-browser-per-project](../one-browser-per-project/).
+
 If one of these solves it, you are done.
 
 ## What this recipe adds

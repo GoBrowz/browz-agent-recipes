@@ -1,6 +1,6 @@
 // Checks this folder's OpenCode setup without a model key.
 //
-//   node check.mjs        (OpenCode installed, the Browz app open)
+//   node check.mjs        (OpenCode 2 installed, the Browz app open)
 //
 // It runs the real `opencode run` with opencode.json and AGENTS.md as they are, and a scripted stand-in for
 // the model: a small OpenAI-compatible server on 127.0.0.1 that asks for the same Browz calls a model would
@@ -8,7 +8,7 @@
 // are real. OpenCode gets throwaway config and data folders, so your own settings and keys are not used.
 //
 // Prints one JSON line and exits 0 only when the title is "Example Domain" and the browser was wiped.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
@@ -73,6 +73,16 @@ try {
   };
   const env = { ...process.env, OPENCODE_CONFIG_CONTENT: JSON.stringify(provider) };
   for (const kind of ['CONFIG', 'DATA', 'STATE', 'CACHE']) env[`XDG_${kind}_HOME`] = join(home, kind.toLowerCase());
+  // OpenCode 2 starts the first turn after two seconds, with or without the server. Once Browz has connected in a project, its tools
+  // are remembered, so wait for that first. "mcp list" starts OpenCode's background service; it is stopped again.
+  const opencodeNow = (...args) => spawnSync('opencode', args, { cwd: here, env, encoding: 'utf8' }).stdout ?? '';
+  let list = '';
+  for (let i = 0; i < 60 && !/browz\s+connected/.test(list); i++) {
+    if (i) await new Promise((ok) => setTimeout(ok, 1000));
+    list = opencodeNow('mcp', 'list');
+  }
+  opencodeNow('service', 'stop');
+  if (!/browz\s+connected/.test(list)) throw new Error(`Browz did not connect: ${list.trim()}`);
   const prompt = readFileSync(join(here, 'prompt.txt'), 'utf8').trim();
   const opencode = spawn('opencode', ['run', '--model', 'scripted/scripted', prompt], { cwd: here, env, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '';

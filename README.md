@@ -85,6 +85,7 @@ needs a Browz account and the app open on your computer.
 - *How can an agent log in without seeing my password or 2FA code, even at 3 am?* [Stored sign-in, with an unattended run](stored-sign-in/)
 - *"Browser is already in use": how do I run several agents at once, and keep each account separate?* [Two agents, two accounts](two-accounts-side-by-side/)
 - *My agent is stuck at a login or 2FA code: how do I do that step myself and let it carry on?* [Free ways to wait, then a hand-off](human-handoff/)
+- *How do I keep each project signed in to its own account, also with two apps on localhost?* [One browser per project](one-browser-per-project/), for Claude Code, Codex, OpenCode, Cursor and VS Code
 - *Playwright MCP, Chrome DevTools MCP or Browz?* [Which browser MCP server for which job](which-browser-mcp/), compared and tested on 25 December 2026
 
 Every folder is a small complete project with its own README: what it does, prerequisites, how to run
@@ -96,7 +97,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 |---|---|---|---|
 | [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1, 0.1.12) |
 | [codex-mcp](codex-mcp/) | Codex with one isolated, wiped browser per task and only the tools it needs | local MCP (stdio), `.codex/config.toml` | ran `check` with a scripted model (Codex 0.180, 0.1.12) |
-| [opencode-mcp](opencode-mcp/) | OpenCode as a browsing agent: Browz tools allowed, everything else denied | local MCP (stdio), `opencode.json` | ran with a model and `check` (OpenCode 1.19, 0.1.12) |
+| [opencode-mcp](opencode-mcp/) | OpenCode as a browsing agent: Browz tools allowed, everything else denied | local MCP (stdio), `opencode.json` | ran `check` with a scripted model (OpenCode 2.6, 0.1.12, 26 Dec) |
 | [goose-mcp](goose-mcp/) | Goose with Browz, and an unattended run that exits 1 when the browser work did not happen | local MCP (stdio), `goose configure`, a Goose recipe | ran with a model and `check` (Goose 1.64, 0.1.12, 25 Dec) |
 | [openclaw-mcp](openclaw-mcp/) | OpenClaw with Browz, and an unattended run that exits 1 when the browser work did not happen | local MCP (stdio), `openclaw mcp add`, `openclaw agent exec` | ran with a model and `check` (OpenClaw 2026.12, 0.1.12, 25 Dec) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
@@ -122,6 +123,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
 | [two-accounts-side-by-side](two-accounts-side-by-side/) | Several agents at once: what "Browser is already in use" means and its free fixes, then two agents, each in its own profile with its own proxy, cookies, sign-in and key; proved from the shop's log, with one agent killed and recovered | local MCP with an agent key per agent, `browz_session_open`, `browz_session_resume`, `@browz/sdk` | ran (script and Claude Code, 0.1.12) |
+| [one-browser-per-project](one-browser-per-project/) | A script that gives a project its own signed-in browser in five clients' config files, with a free server; two tasks in one project; two apps on localhost; then a Browz key for each project | Playwright MCP; Browz optional | ran (Claude Code, Codex, OpenCode with a scripted model, 26 Dec; Cursor's start only; VS Code from its documentation) |
 | [stay-signed-in](stay-signed-in/) | Why agents get signed out, with a check of which cookies survive a restart; then an agent that stays signed in between runs, and stops with a clear message when the session has ended | local MCP, persistent `browz_session_open`, `browz_wait`, `browz_request_human` | ran (script, hand-off and Claude Code, 0.1.12) |
 | [three-sites-only](three-sites-only/) | A research agent whose key allows three sites and one profile: a planted line sends it to a fourth, Browz refuses, the run reports it | local MCP with an agent key, `--sites`, `--profiles` | ran (script and Claude Code, 0.1.12) |
 | [human-handoff](human-handoff/) | How an agent can wait while a person signs in or types a code: free ways first, then a hand-off in which the agent cannot look, with a cancel, a timeout and a wrong code | local MCP, persistent `browz_session_open`, `browz_request_human` | ran (script and Claude Code, with a window, 0.1.12) |
@@ -130,7 +132,7 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
 folder, using only our own demo pages, `example.com` and `example.org`. The rows marked 0.1.12 were
-run on 9, 10, 19, 23, 24 and 25 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
+run on 9, 10, 19, 23, 24, 25 and 26 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
 framework and the profile with a scripted stand-in for the model.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
