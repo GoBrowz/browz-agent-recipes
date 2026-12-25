@@ -1,12 +1,14 @@
 {
   "name": "browz-recipe-human-handoff",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Human in the loop: an MCP agent hands a Browz window to a person for sign-in, then continues",
+  "description": "An agent hands its browser to a person for a sign-in or a code, waits, and carries on in the same tab",
   "scripts": {
     "start": "node index.mjs",
-    "check": "node --check index.mjs"
+    "test": "node test.mjs",
+    "test:claude": "node test-claude.mjs",
+    "shop": "node demo-shop.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2"

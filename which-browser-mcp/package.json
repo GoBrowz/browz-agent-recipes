@@ -1,0 +1,16 @@
+{
+  "name": "browz-guide-which-browser-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The tests behind 'Which browser MCP server for which job?'",
+  "scripts": {
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
