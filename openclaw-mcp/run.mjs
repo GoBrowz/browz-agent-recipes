@@ -31,4 +31,4 @@ if (!result.ok) fail(result.error?.message ?? result.status);
 console.log(result.final);
 const { tools = [], failures = 0 } = result.toolSummary ?? {};
 if (!tools.some((name) => name.includes('browz_'))) fail('OpenClaw made no Browz call. Did the server start?');
-if (failures) fail(`${failures} tool call(s) failed. Is Browz open?`);
+if (failures) fail(`${failures} tool call(s) failed. Is Browz open? The answer above should say more.`);

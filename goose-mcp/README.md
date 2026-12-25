@@ -87,7 +87,7 @@ I ran this in its own Browz session, an ephemeral profile. The session is closed
 Run on 25 Dec 2026 on a Mac with the Goose CLI 1.64.0, `@browz/mcp` 0.1.4 and Browz 0.1.12 (a headless
 `browz-mcp serve` agent, scratch data folder). `goose configure`, `goose session` and the table above ran with a scripted
 model. `run.mjs` ran with a real one, Claude Haiku through Goose's
-[Claude ACP provider](https://goose-docs.ai/docs/guides/acp-providers): twice with Browz open, once with it closed.
+[Claude ACP provider](https://goose-docs.ai/docs/guides/acp-providers), with Browz open and with it closed.
 Not tested: Goose Desktop, Windows and Linux.
 
 ## Good to know

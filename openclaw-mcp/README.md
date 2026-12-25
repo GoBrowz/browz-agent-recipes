@@ -73,7 +73,7 @@ I opened https://example.com in its own ephemeral Browz session, read the title,
 Run on 25 Dec 2026 on a Mac with OpenClaw 2026.12.20 (npm, Node.js 24.21), `@browz/mcp` 0.1.4 and Browz 0.1.12 (a
 headless `browz-mcp serve` agent, scratch data folder). The Gateway, `openclaw tui`, `openclaw agent` and the table
 above ran with a scripted model. `run.mjs` ran with a real one, Claude Haiku through OpenClaw's
-[Claude CLI backend](https://docs.openclaw.ai/gateway/cli-backends): twice with Browz open, once with it closed.
+[Claude CLI backend](https://docs.openclaw.ai/gateway/cli-backends), with Browz open and with it closed.
 Not tested: the dashboard, chat channels, the OpenClaw desktop apps, Windows and Linux.
 
 ## Good to know
