@@ -97,6 +97,8 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | [claude-code-mcp](claude-code-mcp/) | Claude Code with one isolated, wiped browser per task | local MCP (stdio), `browz_session_open` | ran (Claude Code 2.1, 0.1.12) |
 | [codex-mcp](codex-mcp/) | Codex with one isolated, wiped browser per task and only the tools it needs | local MCP (stdio), `.codex/config.toml` | ran `check` with a scripted model (Codex 0.180, 0.1.12) |
 | [opencode-mcp](opencode-mcp/) | OpenCode as a browsing agent: Browz tools allowed, everything else denied | local MCP (stdio), `opencode.json` | ran with a model and `check` (OpenCode 1.19, 0.1.12) |
+| [goose-mcp](goose-mcp/) | Goose with Browz, and an unattended run that exits 1 when the browser work did not happen | local MCP (stdio), `goose configure`, a Goose recipe | ran with a model and `check` (Goose 1.64, 0.1.12, 25 Dec) |
+| [openclaw-mcp](openclaw-mcp/) | OpenClaw with Browz, and an unattended run that exits 1 when the browser work did not happen | local MCP (stdio), `openclaw mcp add`, `openclaw agent exec` | ran with a model and `check` (OpenClaw 2026.12, 0.1.12, 25 Dec) |
 | [cursor-mcp](cursor-mcp/) | Cursor's agent opening pages in Browz, with a project rule | local MCP (stdio) | config only |
 | [openai-agents-hosted-mcp](openai-agents-hosted-mcp/) | An OpenAI Agents SDK agent on the hosted server with an agent token | hosted MCP (Streamable HTTP) | ran `--no-llm` against `serve` (0.1.12) |
 | [playwright-cdp](playwright-cdp/) | Existing Playwright code inside a Browz profile | Local API + CDP | ran (again on 0.1.12) |

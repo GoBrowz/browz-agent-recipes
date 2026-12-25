@@ -1,0 +1,38 @@
+# A Goose recipe: a browsing agent with eight Browz tools and none of Goose's own (no shell, no file editing).
+#   goose run --recipe browz.yaml
+version: 1.0.0
+title: Browse with Browz
+description: One task, one isolated Browz browser, wiped when the task ends.
+instructions: |
+  Use the Browz tools for every web page.
+  - Start with browz_session_open (task says what you are doing) and end with browz_session_close. Pass the
+    returned profileId as id to the page tools.
+  - Read a page with browz_snapshot and act with browz_act on the refs it returns. Take a new snapshot after
+    every navigation.
+  - If a snapshot says NEEDS A PERSON, call browz_request_human with a short reason and wait. Never type a
+    password or code, and never try to solve a CAPTCHA.
+  - If a Browz call fails, say so. Never answer from memory.
+prompt: "{{ task }}"
+parameters:
+  - key: task
+    input_type: string
+    requirement: optional
+    default: >-
+      Using Browz, open https://example.com in a session of its own, tell me the page title, then close the session.
+    description: What the agent should do
+extensions:
+  - type: stdio
+    name: browz
+    description: Browz browser
+    cmd: npx
+    args: ["-y", "@browz/mcp"]
+    timeout: 300
+    available_tools:
+      - browz_session_open
+      - browz_session_close
+      - browz_request_human
+      - browz_navigate
+      - browz_snapshot
+      - browz_act
+      - browz_wait
+      - browz_screenshot
