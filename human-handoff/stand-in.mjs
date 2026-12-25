@@ -32,14 +32,17 @@ export async function submit(profileId, url, fields) {
   const socket = new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let next = 0;
-  const send = (method, params) => new Promise((resolve) => {
+  // The right code ends the hand-off, and the agent may close the browser before the last answer is here: then there is nothing left to wait for.
+  const closed = new Promise((resolve) => { socket.onclose = () => resolve({ closed: true }); });
+  const send = (method, params) => Promise.race([closed, new Promise((resolve) => {
+    if (socket.readyState !== WebSocket.OPEN) return;
     const id = ++next;
     socket.addEventListener('message', function reply({ data: text }) {
       const message = JSON.parse(text);
       if (message.id === id) { socket.removeEventListener('message', reply); resolve(message.result); }
     });
     socket.send(JSON.stringify({ id, method, params }));
-  });
+  })]);
   const js = async (expression) => (await send('Runtime.evaluate', { expression }))?.result?.value;
   await send('Emulation.setFocusEmulationEnabled', { enabled: true }); // typing works too when another window has the focus
   for (const [name, text] of Object.entries(fields)) {
