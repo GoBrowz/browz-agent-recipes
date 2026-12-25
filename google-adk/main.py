@@ -141,7 +141,7 @@ async def run(args, result: dict) -> None:
             result["tools"] = sorted(t.name for t in await toolset.get_tools())
             agent = LlmAgent(
                 name="browz_agent",
-                model=ScriptedModel(pid=pid) if args.no_llm else os.environ.get("LLM_MODEL", "gemini-3.5-flash"),
+                model=ScriptedModel(pid=pid) if args.no_llm else os.environ.get("LLM_MODEL", "gemini-3.6-flash"),
                 instruction=(f"You work in one Browz browser, profile id {pid}. Pass that id to every browz_* "
                              "tool. Read pages with browz_snapshot. Answer briefly."),
                 tools=[toolset],

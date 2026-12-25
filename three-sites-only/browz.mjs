@@ -25,7 +25,14 @@ export async function connect(keyFile) {
     const text = result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
     return { tool, input, ok: !result.isError, text, data: result.structuredContent };
   }
-  return { call, close: () => client.close() };
+  return { call, version: client.getServerVersion().version, close: () => client.close() }; // the version of the Browz app
+}
+
+/** Is this version of Browz `wanted` or later? */
+export function atLeast(version, wanted) {
+  const [a, b] = [version, wanted].map((v) => v.split('.').map(Number));
+  const i = a.findIndex((n, k) => n !== b[k]);
+  return i < 0 || a[i] > b[i];
 }
 
 /** `browz-mcp agent-token ...`: your commands for agent keys. An agent key cannot run them. `--data` is the app's folder. */

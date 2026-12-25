@@ -184,7 +184,7 @@ enough, for example when you look after many client accounts:
 - **A proxy saved with the profile,** if a client's account needs one. If it does not answer, the profile does not open.
 
 It is closed source, with a [free plan](https://gobrowz.com/pricing?ref=gh-recipes): up to 3 profiles without an account, 5 with one.
-[Download it](https://gobrowz.com/download?ref=gh-recipes) (now 0.1.12 for Mac and Windows, 0.1.13 for Linux), open it, make a profile, sign in there,
+[Download it](https://gobrowz.com/download?ref=gh-recipes) (Mac, Windows and Linux), open it, make a profile, sign in there,
 close the profile and copy its id. Then:
 
 ```sh

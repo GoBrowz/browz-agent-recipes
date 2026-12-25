@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { Browz, localCredentials } from '@browz/sdk';
 import { connect } from './browz.mjs';
 import { check, overlapped, shopLog } from './check.mjs';
-import { SHOP, SHOP_PORT, STATE_FILE, identityOf, keyFile, readState } from './config.mjs';
+import { PROXIES, SHOP, SHOP_PORT, STATE_FILE, identityOf, keyFile, readState } from './config.mjs';
 
 const withClaude = process.argv.includes('--claude');
 const node = (...args) => { const r = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 420_000 }); return { code: r.status, output: r.stdout + r.stderr }; };
@@ -92,13 +92,24 @@ try {
   assert.equal(node('session.mjs', 'close', 'amber').code, 0);
   step('a second session for the same account is refused; the first is still signed in and packs all 4');
 
-  // A limit in the README, checked so that it stays true.
+  // What a key for one profile sees of your proxies when you leave the scopes out. The README says it for both versions.
+  const { version, close } = await connect();
+  await close();
+  const number = (v) => v.split('.').reduce((n, part) => n * 1000 + Number(part), 0);
+  const ownOnly = number(version) >= number('0.1.14');
   const wider = await api.agentKeys.create({ name: 'two-agents-test', profiles: [state.amber.profileId], days: 1 });
   try {
     const agent = new Browz({ ...(await localCredentials()), token: wider.token });
-    assert.ok((await agent.proxies.list()).some((p) => p.user === 'south-user'));
+    const listed = await agent.proxies.list();
+    assert.ok(PROXIES.every(({ pass }) => !JSON.stringify(listed).includes(pass)), 'a proxy password was listed');
+    if (ownOnly) {
+      assert.deepEqual(listed.map((p) => p.name), ['two-agents-north']);
+      assert.ok(!/north-user|south/.test(JSON.stringify(listed)), JSON.stringify(listed));
+    } else assert.ok(listed.some((p) => p.user === 'south-user'));
   } finally { await api.agentKeys.revoke(wider.agent.id); }
-  step("limit: a key with Browz's default scopes, for one profile, still lists every proxy with its host and username");
+  step(ownOnly
+    ? `Browz ${version}: a key with the default scopes, for one profile, lists that profile's proxy only, without its username`
+    : `limit of Browz ${version}, gone in 0.1.14: a key with the default scopes, for one profile, still lists every proxy with its host and username`);
 
   const agent = await connect(keyFile('amber')); // connected before the key is revoked
   assert.equal(node('setup.mjs', 'revoke').code, 0);

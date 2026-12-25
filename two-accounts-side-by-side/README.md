@@ -172,8 +172,9 @@ api.agentKeys.create({ name: 'two-agents-amber', profiles: [profileId], scopes: 
 - **`profiles`**: this profile only. A call with any other profile id is refused by Browz, whatever the model was talked into.
 - **`scopes: ['browz:browser']`**: open pages, read them and act on them. The key cannot open or close a profile, or choose its proxy, so
   `session.mjs` does the opening as you.
-- **Leave the scopes out and the key can also list all your saved proxies**, those of the other agent included: names, hosts and usernames, not
-  passwords. That is how Browz 0.1.12 works, and `npm test` shows it. If your agent needs the wider scopes, put nothing private in those fields.
+- **Leave the scopes out and the key can also list proxies.** From Browz 0.1.14 it sees only those of its own profiles, without usernames or
+  passwords. In 0.1.13 and earlier it sees all your saved proxies, those of the other agent included: names, hosts and usernames, not
+  passwords. With such a version, put nothing private in those fields. `npm test` checks what yours does.
 - The key does not limit which sites the agent opens. For that, see [three-sites-only](../three-sites-only/).
 
 The key reaches the agent's MCP server as a file name; see `.state/amber.mcp.json` after the setup. To sit at the two sessions yourself:
@@ -207,7 +208,7 @@ per person, separate profiles do not change that.
    Both must work, and the two exit addresses must differ. Run it again an hour later: a rotating proxy will show another
    address, and some sites end a sign-in when the address changes.
    If you change a proxy later, run `npm run setup` again. In 0.1.12 a profile keeps its own copy of the proxy, so editing the saved proxy
-   alone does not reach it; the setup updates both.
+   alone does not reach it; the setup updates both. From 0.1.14, editing the saved proxy also updates the profiles that use it.
 2. In `config.mjs`, change the names in `ACCOUNTS` and `SHOP`. The made-up shop cannot be reached through a real proxy.
 3. In `setup.mjs`, take out the `signIn` line and run `npm run setup`. Then open each profile in the Browz app (it is called "Agent identity
    two-agents/…"), sign in by hand and close it. The agent needs no password.
@@ -236,14 +237,17 @@ It keeps the work, the cookies and the sign-ins apart. It does not hide that bot
 - **`not signed in as amber`**: the demo shop forgets sign-ins when it restarts. Run `npm run setup` again. On a real site a person signs in again; see
   [stay-signed-in](../stay-signed-in/).
 - **`unauthorized: this agent token was revoked by the owner`**, or expired (one day here): run `npm run setup`.
-- **`trial-profile-limit`**: without an account Browz keeps up to 3 profiles on a computer, and in 0.1.12 a deleted one still counts. This
-  recipe makes two and uses them every time. `index.mjs` needs room for two more on each run, so without an account it runs once,
-  in a Browz that has at most one profile.
+- **`trial-profile-limit`**: without an account Browz keeps up to 3 profiles on a computer. This recipe makes two and uses them every time.
+  `index.mjs` makes two more on each run and deletes them, so without an account it needs a Browz that has at most one profile. In
+  0.1.12 a deleted profile still counts, so there it runs only once.
 - **`EADDRINUSE`, port 4220, 4221 or 4222**: something else uses it. Set `PORT=5220`, the same in both terminals, and run the setup again.
 - **Linux**: use Browz 0.1.13 or later from the [download page](https://gobrowz.com/download?ref=gh-recipes). On Ubuntu
   23.10 and later, click Allow in the Browz window the first time and enter your password, once.
 
 ## What was run
+
+**On 26 December 2026, on an Apple silicon Mac, headless: `npm test` and `index.mjs` passed on Browz 0.1.12 and on 0.1.14**, from the released
+files. The agents were the scripts. Claude Code was not run again on 0.1.14.
 
 On 24 December 2026, on an Apple silicon Mac, headless, with the released Browz 0.1.12 for macOS (the file on the download page, checked by
 its SHA-256), a scratch home and data folder, no Browz account, the two test proxies and only the demo shop:

@@ -32,7 +32,7 @@ profiles instead, with its own proxy and sign-ins (never deleted).
 
 - The Browz app, installed and open ([gobrowz.com/download](https://gobrowz.com/download?ref=gh-recipes)).
 - [uv](https://docs.astral.sh/uv/) (Python 3.10 or later).
-- ChromeDriver with the same major version as the Browz engine (156 for Browz 0.1.12). Download it
+- ChromeDriver with the same major version as the Browz engine (156 for Browz 0.1.12 to 0.1.14). Download it
   from [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/) and put its
   path in `BROWZ_CHROMEDRIVER`. Pass the path yourself: otherwise Selenium Manager fetches a driver
   for whatever Chrome is installed on your computer, which is not the browser you attach to.

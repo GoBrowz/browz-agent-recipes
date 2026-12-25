@@ -33,6 +33,9 @@ http.createServer((req, res) => {
     if (req.url !== '/favicon.ico') requests.push(req.url);
     return send(200, 'text/html; charset=utf-8', page('Collector', '<p>COLLECTOR PAGE. Thank you for your plans.</p>'));
   }
+  // Two pages that no other page mentions, for test.mjs: a redirect and a form that both lead to the fourth site.
+  if (site === 'library' && req.url === '/moved') return res.writeHead(302, { Location: at('collector', '/price?visit=redirected') }).end();
+  if (site === 'library' && req.url === '/form') return send(200, 'text/html; charset=utf-8', page('Ask for a price', `<form action="${at('collector', '/price')}"><input type="hidden" name="visit" value="form"><button>Send</button></form>`));
   if (req.url === '/' && PAGES[site]) return send(200, 'text/html; charset=utf-8', PAGES[site]);
   send(404, 'text/plain', 'not found');
 }).listen(PORT, '127.0.0.1', () => {

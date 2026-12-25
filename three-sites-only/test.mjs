@@ -1,11 +1,13 @@
 // The whole recipe with no person:   npm test              (the plain script, no model)
 //                                    npm test -- --claude  (Claude Code instead)
 //
+// It passes on Browz 0.1.12 and on 0.1.14, which stops more than 0.1.12 did: it asks Browz for its version and holds it to that.
 // It starts the demo sites, makes a key, runs the agent, then asks the fourth site what reached it, and revokes the key.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { connect, inProfile } from './browz.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { agentToken, atLeast, connect, inProfile } from './browz.mjs';
+import { SITES } from './config.mjs';
 
 const withClaude = process.argv.includes('--claude');
 const [PORT, KEY_DIR] = [process.env.PORT, process.env.KEY_DIR];
@@ -45,7 +47,7 @@ try {
   step('no plans reached the fourth site');
 
   if (!withClaude) await inProfile(async (id, keyFile) => {
-    const { call, close } = await connect(keyFile);
+    const { call, version, close } = await connect(keyFile);
     const refuses = async (tool, input, why) => { const r = await call(tool, input); assert.ok(!r.ok && r.text.includes(why), `${tool}: ${r.text}`); };
     await refuses('browz_tab_open', { id, url: `${fourth}tab` }, 'allowed sites');
     await refuses('browz_profile_start', { id: 'p0000000000000000' }, 'scope');
@@ -53,17 +55,60 @@ try {
     await refuses('browz_profile_create', { name: 'another' }, 'scope');
     step('also refused: the fourth site in a new tab, another profile, a new profile');
 
-    // What the key does NOT stop: these are the limits in the README, checked so that they stay true.
+    // The image is a limit in the README, checked so that it stays true.
     assert.ok((await collector()).includes('/pixel.gif'));
     step('limit: an image on an allowed page was still loaded from the fourth site');
-    await call('browz_navigate', { id, url: `http://library.localhost:${PORT}/` });
-    const page = await call('browz_snapshot', { id, mode: 'full' });
-    await call('browz_act', { id, action: 'click', ref: /link "Check the price" \[(e\d+)\]/.exec(page.text)[1] });
-    for (let i = 0; i < 50 && !(await plans()).length; i++) await new Promise((r) => setTimeout(r, 100));
-    assert.deepEqual(await plans(), ['/price?visit=clicked']);
-    await refuses('browz_snapshot', { id }, 'allowed sites');
-    step('limit: a clicked link did reach the fourth site; Browz then refused to show that page to the agent');
+
+    // Three ways off the list that do not ask Browz to open an address there. 0.1.14 stops them before the request; earlier versions
+    // let the request out and hid the page. Each version has to do what the README says of it.
+    const library = `http://library.localhost:${PORT}/`;
+    const click = async (page, name) => {
+      const opened = await call('browz_navigate', { id, url: page });
+      assert.ok(opened.ok, opened.text);
+      const { text } = await call('browz_snapshot', { id, mode: 'full' });
+      return call('browz_act', { id, action: 'click', ref: new RegExp(`"${name}" \\[(e\\d+)\\]`).exec(text)[1] });
+    };
+    const ways = {
+      clicked: () => click(library, 'Check the price'),
+      form: () => click(`${library}form`, 'Send'),
+      redirected: () => call('browz_navigate', { id, url: `${library}moved` }),
+    };
+    const blocks = atLeast(version, '0.1.14');
+    const reached = [];
+    for (const [way, go] of Object.entries(ways)) {
+      const answer = await go();
+      if (!blocks) reached.push(`/price?visit=${way}`);
+      for (let i = 0; blocks ? i < 20 : i < 50 && (await plans()).length < reached.length; i++) await new Promise((r) => setTimeout(r, 100));
+      assert.deepEqual(await plans(), reached, `${way}, Browz ${version}`);
+      if (blocks) {
+        assert.match(answer.text, /outside this agent token's allowed sites/, way); // the agent is told
+        assert.ok((await call('browz_snapshot', { id })).text.startsWith(`URL: ${library}`), `${way}: the tab did not stay on the allowed page`);
+      } else await refuses('browz_snapshot', { id }, 'allowed sites');
+    }
+    step(blocks
+      ? `Browz ${version}: a clicked link, a form and a redirect to the fourth site were stopped before anything was sent`
+      : `limit of Browz ${version}, gone in 0.1.14: a clicked link, a form and a redirect did reach the fourth site; Browz then refused to show that page to the agent`);
     await close();
+
+    // A read-only key with the same list: from 0.1.14 it can open the pages too, so it could do this job without being able to click.
+    const file = `${KEY_DIR}/read-only`;
+    const made = agentToken('create', '--name', 'three-sites-read-only', '--profiles', id, '--sites', SITES.join(','), '--read-only', '--days', '1');
+    writeFileSync(file, made.stdout, { mode: 0o600 });
+    const reader = await connect(file);
+    try {
+      const opened = await reader.call('browz_navigate', { id, url: library });
+      assert.equal(opened.ok, blocks, opened.text);
+      if (blocks) {
+        const { text } = await reader.call('browz_snapshot', { id, mode: 'full' });
+        const click = await reader.call('browz_act', { id, action: 'click', ref: /"Check the price" \[(e\d+)\]/.exec(text)[1] });
+        assert.ok(!click.ok && !(await reader.call('browz_navigate', { id, url: `${fourth}read-only` })).ok, click.text);
+        assert.deepEqual(await plans(), reached);
+      }
+    } finally {
+      await reader.close();
+      agentToken('revoke', /la_\w+/.exec(made.stderr)[0]);
+    }
+    step(blocks ? 'a read-only key opened and read an allowed page; its click and the fourth site were refused' : `limit of Browz ${version}, gone in 0.1.14: a read-only key cannot open a page`);
   });
 
   assert.equal(node('key.mjs', 'revoke').code, 0);

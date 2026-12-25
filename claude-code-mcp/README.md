@@ -15,8 +15,10 @@ Copy `.mcp.json` and the `CLAUDE.md` section into your own project, or add the s
 project with:
 
 ```sh
-claude mcp add browz -- npx -y @browz/mcp
+claude mcp add --scope user browz -- npx -y @browz/mcp
 ```
+
+Without `--scope user`, Claude Code adds it for the current folder only.
 
 `claude -p` cannot ask you to allow a call. Without `--allowedTools mcp__browz` (`try-it.sh` passes it), it refuses each one (`Claude requested
 permissions to use mcp__browz__browz_session_open, but you haven't granted it yet.`) and still ends with exit code 0. In a script, add

@@ -51,22 +51,24 @@ None of the three lists is a complete fence.
 
 - **Playwright MCP**: `--allowed-origins` "does not serve as a security boundary and does not affect redirects" [[1]](#sources).
 - **Chrome DevTools MCP**: `--allowedUrlPattern` blocks page loads and the requests a page makes [[7]](#sources). By its description this is the widest of the three. It needs Chrome 149 or later. We did not test it.
-- **Browz**: an agent key's site list covers the addresses the agent opens itself. A clicked link or a redirect can still reach another site: [three-sites-only](../three-sites-only/).
+- **Browz**: an agent key's site list covers every page a tab opens; from 0.1.14 that includes clicked links, forms and redirects, which earlier versions let through. It does not cover what an allowed page loads by itself, such as images, scripts and frames: [three-sites-only](../three-sites-only/).
 
 ## Set them up
 
 ```sh
 # Playwright MCP
-claude mcp add playwright -- npx -y @playwright/mcp@latest
+claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
 # Chrome DevTools MCP
-claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest
+claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@latest
 # Browz: install and open the app first, https://gobrowz.com/download
-claude mcp add browz -- npx -y @browz/mcp
+claude mcp add --scope user browz -- npx -y @browz/mcp
 
-# two accounts with a free server: one entry and one folder each
+# two accounts with a free server: one entry and one folder each, here for the current project only
 claude mcp add shop-a -- npx -y @playwright/mcp@latest --user-data-dir ~/.agent-browsers/shop-a
 claude mcp add shop-b -- npx -y @playwright/mcp@latest --user-data-dir ~/.agent-browsers/shop-b
 ```
+
+`--scope user` adds a server for all your projects; without it, Claude Code adds it for the current folder only.
 
 For one account in each project, there is a script and a tested guide: [one-browser-per-project](../one-browser-per-project/).
 

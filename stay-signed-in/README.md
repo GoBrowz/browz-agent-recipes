@@ -119,7 +119,8 @@ node claude-code/run.mjs
 It gives Claude the task, the rules in `rules.md` and five Browz tools. It then looks for the marker itself, in
 the page snapshots Claude received, so the exit code does not depend on how Claude words its answer. The sign-in
 is still yours to do, with step 2. To use the rules in your own project, paste them into its `CLAUDE.md` and add the server with
-`claude mcp add browz -- npx -y @browz/mcp`.
+`claude mcp add --scope user browz -- npx -y @browz/mcp` (without `--scope user`, only the folder you
+run it in gets Browz).
 
 ### The job in the video
 
@@ -187,7 +188,7 @@ needed", not "try again".
   another run is using the profile. If no other run is active, close it with `browz_session_close` and that
   session id; the sign-in is kept.
 - **`trial-profile-limit`**: without an account Browz keeps up to 3 profiles on a computer; a free
-  account has 5. In 0.1.12 a deleted profile still counts towards the 3. This recipe uses one, and the test uses
+  account has 5. In 0.1.12 a deleted profile still counts towards the 3; in later versions it frees its place. This recipe uses one, and the test uses
   the same one.
 - **The agent stops although you are signed in**: the marker is not in the page text (it may be an image), or the site
   changed its wording. Look at what `browz_snapshot` returns.

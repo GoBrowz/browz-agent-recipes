@@ -101,8 +101,8 @@ The password is out of reach. **The account is not.** Once signed in, the agent 
 change a setting, send a message. A page that tricks the agent, tricks it as you. So:
 
 - **Give it an account with few rights**, if the site has such a thing, and no saved card.
-- **The key's site list covers the pages the agent opens and where a sign-in may be filled.** In 0.1.12 a clicked link or a redirect can still lead to another site; Browz then hides
-  that page from the agent. More in [three-sites-only](../three-sites-only/).
+- **The key's site list covers the pages the agent opens and where a sign-in may be filled.** From 0.1.14 that includes clicked
+  links, forms and redirects; in earlier versions these can still lead to another site, and Browz only hides that page from the agent. More in [three-sites-only](../three-sites-only/).
 - **A key covers Browz, not the computer.** `run.mjs` starts Claude Code with its built-in tools off. An agent with a shell on the same computer can do much
   more, so run one you do not trust as another user or in a container.
 - **To withdraw it:** `browz agent-token revoke la_…` works at once. The site's session goes on until you sign out there or change the password.
@@ -265,10 +265,13 @@ Claude Code  I signed in, and the page I reached is headed **"Signed in as demo-
 - For a page with no stored sign-in, or a CAPTCHA, the agent hands the window to you with
   `browz_request_human` ([human-handoff](../human-handoff/)). A person completes CAPTCHAs; Browz never
   solves them.
-- Without an account Browz keeps up to 3 profiles on a computer, and in 0.1.12 a deleted one still counts (`trial-profile-limit`). This recipe uses one
+- Without an account Browz keeps up to 3 profiles on a computer, and in 0.1.12 a deleted one still counts, unlike in later versions (`trial-profile-limit`). This recipe uses one
   and keeps it.
 
 ## What was run
+
+**On 26 December 2026: `./try-it.sh`, with the script as the agent, passed on Browz 0.1.12 and on 0.1.14**, on an Apple silicon Mac, headless.
+`npm run unattended-test` needs Claude and was not run on 0.1.14.
 
 On 24 December 2026, on an Apple silicon Mac, with the released Browz 0.1.12 for macOS (the file on the download page, checked by its SHA-256) as
 `browz-mcp serve`, without a window, a scratch home and data folder, no Browz account, and only the demo shop. Claude Code was version 2.1.357.

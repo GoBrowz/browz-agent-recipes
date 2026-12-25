@@ -48,7 +48,7 @@ ended with exit code 0 and `"ok": true` in each of these cases:
 | Situation | What the run shows |
 |---|---|
 | It worked | `toolSummary.failures` is 0 |
-| Browz is closed | `no Browz agent is reachable`, `toolSummary.failures` above 0 |
+| Browz is closed | `Browz is not open` (before 0.1.14: `no Browz agent is reachable`), `toolSummary.failures` above 0 |
 | The server did not start | `failed to start server "browz"` on stderr, no `browz_` name in `toolSummary.tools` |
 | Browz tools blocked by `tools.deny`, or the `minimal` tool profile | `Unknown tool id: browz__…`, no `browz_` name in `toolSummary.tools` |
 

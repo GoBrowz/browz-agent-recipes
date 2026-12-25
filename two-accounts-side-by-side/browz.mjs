@@ -23,7 +23,7 @@ export async function connect(keyFile) {
     if (!result.ok) throw new Error(`${tool}: ${result.text}`);
     return result;
   }
-  return { call, must, close: () => client.close() };
+  return { call, must, version: client.getServerVersion().version, close: () => client.close() }; // the version of the Browz app
 }
 
 /** The page as text, and a way to find a button or field in it: ref('button', 'Sign in') is something like "e12". */

@@ -40,13 +40,20 @@ export async function submit(profileId, url, fields) {
     });
     socket.send(JSON.stringify({ id, method, params }));
   });
+  const js = async (expression) => (await send('Runtime.evaluate', { expression }))?.result?.value;
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true }); // typing works too when another window has the focus
   for (const [name, text] of Object.entries(fields)) {
-    await send('Runtime.evaluate', { expression: `document.querySelector('[name=${name}]').focus()` });
+    for (let i = 0; !await js(`document.querySelector('[name=${name}]')?.focus(), document.activeElement?.name === '${name}'`); i++) { // a slow page
+      if (i === 50) throw new Error(`no field "${name}" on ${await js('location.href')}`);
+      await sleep(200);
+    }
     await send('Input.insertText', { text });
   }
+  await js('window.submitted = true');
   const enter = { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 };
   await send('Input.dispatchKeyEvent', { type: 'keyDown', text: '\r', ...enter });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', ...enter });
-  await sleep(1200);
+  for (let i = 0; i < 50 && await js('window.submitted') !== undefined; i++) await sleep(200); // until the next page is there
+  await sleep(500);
   socket.close();
 }

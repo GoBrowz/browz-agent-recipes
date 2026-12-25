@@ -65,7 +65,7 @@ node run.mjs "Using Browz, open https://example.org in a session of its own and 
 |---|---|---|
 | Goose's default mode (`auto`) | works, asks nothing, exit 0 | exit 0 |
 | `GOOSE_MODE` is `approve` or `smart_approve` | stops at the first Browz call that needs approval, exit 1 | sets `auto` for its own run |
-| Browz is closed | `no Browz agent is reachable`, **exit 0** | exit 1 |
+| Browz is closed | `Browz is not open` (before 0.1.14: `no Browz agent is reachable`), **exit 0** | exit 1 |
 | The extension did not start | `Failed to start extension 'browz'`, goes on without it, **exit 0** | exit 1 |
 
 ## Expected output

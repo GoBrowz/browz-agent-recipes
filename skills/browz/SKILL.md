@@ -15,7 +15,7 @@ account.
 ## Connect
 
 - **Local MCP (stdio), preferred:** `npx -y @browz/mcp` (or `uvx browz-mcp`). For Claude Code:
-  `claude mcp add browz -- npx -y @browz/mcp`; for Codex: `codex mcp add browz -- npx -y @browz/mcp`. It reads the app's own credentials, so there is no
+  `claude mcp add --scope user browz -- npx -y @browz/mcp`; for Codex: `codex mcp add browz -- npx -y @browz/mcp`. It reads the app's own credentials, so there is no
   token to paste.
 - **Hosted MCP (free public beta), for cloud agents:** `https://mcp.gobrowz.com/mcp` (Streamable
   HTTP, OAuth 2.1 or a Browz agent token as a bearer token). It relays to the user's computer, which

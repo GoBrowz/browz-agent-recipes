@@ -111,7 +111,7 @@ PASSED
 ## With your own agent
 
 ```sh
-claude mcp add browz -- npx -y @browz/mcp
+claude mcp add --scope user browz -- npx -y @browz/mcp
 ```
 
 Then paste [`claude-code/rules.md`](claude-code/rules.md) into your project's `CLAUDE.md` or `AGENTS.md`. The rules that matter most: never type a password or
@@ -147,11 +147,15 @@ WORK_URL=https://shop.example/orders MARKER='Signed in as maria' IDENTITY=shop/m
 - **`MARKER`** is text that only a signed-in page shows, best with the account's name in it.
 - **`doneWhenUrlContains`** ends the wait when the address contains that text. `index.mjs` uses the path of `WORK_URL`. If your sign-in page carries it as well
   (`/login?next=/orders`), the wait ends at once: leave the option out and click **I'm done**.
-- **To press the last button yourself** (a confirmation, a payment), have the agent call the same tool with `kind: "other"` and a clear `reason`. This is an instruction to the agent. Nothing in
-  Browz makes it ask first.
+- **To press the last button yourself** (a confirmation, a payment), have the agent call the same tool with `kind: "other"` and a clear `reason`. This is an instruction to the agent, and it can forget it.
+  From Browz 0.1.14 the agent's key can enforce it: make the key with `--approve post,purchase,payment`, and Browz holds such a click until you approve or refuse it in the app. It is **off by default**,
+  Browz recognises such a click from the page and can miss one, and we have only tried it with posting a comment on a test page, not with a purchase or a payment.
 - **An agent in the cloud** can use the same tool through the hosted server. One call then waits about 70 seconds and is repeated. You still finish at your own computer.
 
 ## What was run
+
+**On 26 December 2026: `npm test`, with real windows, passed on Browz 0.1.12 and on 0.1.14**, on an Apple silicon Mac that nobody was using. There the stand-in for the person first typed too
+early, on both versions; it now waits for each page. Claude Code was not run again.
 
 On 25 December 2026, on an Apple silicon Mac, with the released Browz 0.1.12 for macOS (the file on the download page, checked by its SHA-256), a scratch home and data folder, no Browz account, and
 only the demo shop:

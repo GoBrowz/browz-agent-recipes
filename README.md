@@ -18,8 +18,8 @@ to try the other profile, to show the refusal. A second video shows [an agent th
 2. Add the server to your agent:
 
    ```sh
-   # Claude Code
-   claude mcp add browz -- npx -y @browz/mcp
+   # Claude Code, in every folder; without --scope user it is added for the current folder only
+   claude mcp add --scope user browz -- npx -y @browz/mcp
    # Codex
    codex mcp add browz -- npx -y @browz/mcp
    ```
@@ -122,18 +122,20 @@ the setup without a model key. JavaScript recipes need Node.js 20+, Python ones
 | [selenium](selenium/) | Selenium in a saved profile that keeps its cookies and proxy between runs | Local API + ChromeDriver `debuggerAddress` | ran (0.1.12, ChromeDriver 156) |
 | [typescript-sdk-proxy](typescript-sdk-proxy/) | A profile behind a proxy: create, launch, screenshot, stop | `@browz/sdk` | ran, type-checked |
 | [python-rest-api](python-rest-api/) | The whole loop from Python with the standard library | Local API (REST) | ran |
-| [two-accounts-side-by-side](two-accounts-side-by-side/) | Several agents at once: what "Browser is already in use" means and its free fixes, then two agents, each in its own profile with its own proxy, cookies, sign-in and key; proved from the shop's log, with one agent killed and recovered | local MCP with an agent key per agent, `browz_session_open`, `browz_session_resume`, `@browz/sdk` | ran (script and Claude Code, 0.1.12) |
+| [two-accounts-side-by-side](two-accounts-side-by-side/) | Several agents at once: what "Browser is already in use" means and its free fixes, then two agents, each in its own profile with its own proxy, cookies, sign-in and key; proved from the shop's log, with one agent killed and recovered | local MCP with an agent key per agent, `browz_session_open`, `browz_session_resume`, `@browz/sdk` | ran (script on 0.1.12 and 0.1.14, Claude Code on 0.1.12) |
 | [one-browser-per-project](one-browser-per-project/) | A script that gives a project its own signed-in browser in five clients' config files, with a free server; two tasks in one project; two apps on localhost; then a Browz key for each project | Playwright MCP; Browz optional | ran (Claude Code, Codex, OpenCode with a scripted model, 26 Dec; Cursor's start only; VS Code from its documentation) |
-| [stay-signed-in](stay-signed-in/) | Why agents get signed out, with a check of which cookies survive a restart; then an agent that stays signed in between runs, and stops with a clear message when the session has ended | local MCP, persistent `browz_session_open`, `browz_wait`, `browz_request_human` | ran (script, hand-off and Claude Code, 0.1.12) |
-| [three-sites-only](three-sites-only/) | A research agent whose key allows three sites and one profile: a planted line sends it to a fourth, Browz refuses, the run reports it | local MCP with an agent key, `--sites`, `--profiles` | ran (script and Claude Code, 0.1.12) |
-| [human-handoff](human-handoff/) | How an agent can wait while a person signs in or types a code: free ways first, then a hand-off in which the agent cannot look, with a cancel, a timeout and a wrong code | local MCP, persistent `browz_session_open`, `browz_request_human` | ran (script and Claude Code, with a window, 0.1.12) |
-| [stored-sign-in](stored-sign-in/) | The agent signs in with a password and 2FA code stored in Browz and never sees them, also unattended; the transcript is searched for both, and a failed sign-in stops the run | local MCP with an agent key, `browz_credential_fill` | ran (script and Claude Code, 0.1.12) |
+| [stay-signed-in](stay-signed-in/) | Why agents get signed out, with a check of which cookies survive a restart; then an agent that stays signed in between runs, and stops with a clear message when the session has ended | local MCP, persistent `browz_session_open`, `browz_wait`, `browz_request_human` | ran (script on 0.1.12 and 0.1.14, hand-off and Claude Code on 0.1.12) |
+| [three-sites-only](three-sites-only/) | A research agent whose key allows three sites and one profile: a planted line sends it to a fourth, Browz refuses, the run reports it | local MCP with an agent key, `--sites`, `--profiles` | ran (script on 0.1.12 and 0.1.14, Claude Code on 0.1.12) |
+| [human-handoff](human-handoff/) | How an agent can wait while a person signs in or types a code: free ways first, then a hand-off in which the agent cannot look, with a cancel, a timeout and a wrong code | local MCP, persistent `browz_session_open`, `browz_request_human` | ran with a window (script on 0.1.12 and 0.1.14, Claude Code on 0.1.12) |
+| [stored-sign-in](stored-sign-in/) | The agent signs in with a password and 2FA code stored in Browz and never sees them, also unattended; the transcript is searched for both, and a failed sign-in stops the run | local MCP with an agent key, `browz_credential_fill` | ran (script on 0.1.12 and 0.1.14, Claude Code on 0.1.12) |
 | [headless-scheduled](headless-scheduled/) | A scheduled job on a server: one wiped session per page | `browz-mcp serve`, cron/systemd/launchd | ran |
 
 "Ran" means the recipe was run end to end against Browz 0.1.8 on 12 Nov 2026, against a scratch data
 folder, using only our own demo pages, `example.com` and `example.org`. The rows marked 0.1.12 were
 run on 9, 10, 19, 23, 24, 25 and 26 Dec 2026 against Browz 0.1.12 the same way; `--no-llm` and `check` runs exercise the
-framework and the profile with a scripted stand-in for the model.
+framework and the profile with a scripted stand-in for the model. On 26 Dec 2026 every row with a script, `--no-llm` or
+`check` run also passed on Browz 0.1.14 on a Mac, except one-browser-per-project, whose tests do not use Browz. Runs with a real model were not repeated on 0.1.14. Where 0.1.14 behaves
+differently from 0.1.12, the recipe says so.
 
 The hosted MCP server is listed on Glama, where you can browse its tools and check its score:
 [![Browz MCP connector](https://glama.ai/mcp/connectors/com.gobrowz/browz/badges/score.svg)](https://glama.ai/mcp/connectors/com.gobrowz/browz)

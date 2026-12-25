@@ -42,7 +42,7 @@ cd google-adk
 uv sync
 # the wiring, no model: should print "ok": true
 uv run main.py --no-llm
-# LLM_MODEL=<model id> to choose (default gemini-3.5-flash)
+# LLM_MODEL=<model id> to choose (default gemini-3.6-flash)
 echo 'GOOGLE_API_KEY=...' > .env
 # the agent with the model
 uv run main.py
