@@ -85,6 +85,7 @@ needs a Browz account and the app open on your computer.
 - *How can an agent log in without seeing my password or 2FA code, even at 3 am?* [Stored sign-in, with an unattended run](stored-sign-in/)
 - *"Browser is already in use": how do I run several agents at once, and keep each account separate?* [Two agents, two accounts](two-accounts-side-by-side/)
 - *My agent is stuck at a login or 2FA code: how do I do that step myself and let it carry on?* [Free ways to wait, then a hand-off](human-handoff/)
+- *Why is my agent's cron job green when it never opened the browser?* [Exit code 0 in six clients, and a check that fails instead](exit-code-zero/)
 - *How do I keep each project signed in to its own account, also with two apps on localhost?* [One browser per project](one-browser-per-project/), for Claude Code, Codex, OpenCode, Cursor and VS Code
 - *Playwright MCP, Chrome DevTools MCP or Browz?* [Which browser MCP server for which job](which-browser-mcp/), compared and tested on 25 December 2026
 
