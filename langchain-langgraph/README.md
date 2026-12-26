@@ -74,7 +74,7 @@ tools and was not run for this release.
 
 - The versions are pinned in `pyproject.toml` and `uv.lock`. `langchain.mcp` is marked beta in
   LangChain 1.5; the script silences its import warning. With an older LangChain,
-  `langchain-mcp-adapters` does the same job: `MultiServerMCPClient`, `client.session("browz")` and
+  `langchain-mcp-adapters`, which LangChain no longer maintains, does the same job: `MultiServerMCPClient`, `client.session("browz")` and
   `load_mcp_tools(session)` (`browz.agents.langchain_tool_session()` wraps them).
 - Give the agent only the tools it needs. Keeping the session tools in the graph means the agent
   cannot open a second browser or delete a profile, and the browser is closed even when the model

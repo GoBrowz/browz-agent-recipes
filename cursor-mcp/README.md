@@ -19,7 +19,7 @@ bug report, or read a page behind a sign-in you complete yourself.
 ## Run it
 
 1. Copy the `.cursor` folder into your project's root (merge it with an existing one).
-2. In Cursor, open *Settings › MCP* and check that `browz` is listed and enabled. The first start
+2. In Cursor (the app is now called Grok Build), open *Customize › MCPs* and check that `browz` is listed and enabled. The first start
    downloads `@browz/mcp` from npm.
 3. In the agent chat, ask for example:
 
