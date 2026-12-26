@@ -17,9 +17,8 @@ each page it checks.
 ## Prerequisites
 
 - The Browz binaries on the server: on macOS the app bundle
-  (`/Applications/Browz.app/Contents/Resources/browz-mcp`; the app need not be open); on Linux x64
-  the agent and engine package or the Docker image (see the headless guide,
-  [gobrowz.com/docs/ai-agents](https://gobrowz.com/docs/ai-agents?ref=gh-recipes)). Run it as an ordinary user, never
+  (`/Applications/Browz.app/Contents/Resources/browz-mcp`; the app need not be open); on Linux x64,
+  unpack the AppImage ([the commands](https://gobrowz.com/anti-detect-browser-for-linux?ref=gh-recipes#server)). Run it as an ordinary user, never
   root.
 - Node.js 20 or later for `run.mjs`.
 - About 0.25 GB of memory per open session, plus 1 GB.
@@ -32,7 +31,7 @@ umask 077; openssl rand -hex 32 > ~/.browz-mcp-token
 
 # 2. The headless agent (keep it running: a systemd service, a LaunchAgent, or Docker).
 BROWZ_MCP_TOKEN_FILE=~/.browz-mcp-token /Applications/Browz.app/Contents/Resources/browz-mcp serve
-#    Linux: BROWZ_MCP_TOKEN_FILE=… BROWZ_CHROMIUM_BINARY=/opt/browz-engine/…/chrome /opt/browz/bin/browz-mcp serve
+#    Linux: BROWZ_MCP_TOKEN_FILE=… BROWZ_CHROMIUM_BINARY=…/squashfs-root/browz-engine-linux64/chrome …/squashfs-root/usr/lib/Browz/browz-mcp serve
 
 # 3. The check.
 cd headless-scheduled
