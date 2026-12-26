@@ -23,9 +23,9 @@ Exit code of the client on its own, in four situations. **0** in bold is a job t
 
 | Client | Server does not start | Server needs 15 s to start | Call refused | Browser closed |
 |---|---|---|---|---|
-| Claude Code 2.1.358, `claude -p` | **0** ᴿ | **0** | **0** ᴿ | **0** ᴿ |
+| Claude Code 2.1.358, `claude -p` | **0** ᴿ | **0**, or works with the option | **0** ᴿ | **0** ᴿ |
 | Codex 0.180.0, `codex exec` | **0**, or 1 with `required = true` | **0**, or works with the options | **0** | **0** |
-| Gemini CLI 0.74.1, `gemini -p` | **0** | works | **0** | **0** |
+| Gemini CLI 0.74.1, `gemini -p` | **0** | works, once the server is allowed | **0** | **0** |
 | Goose 1.64.0, `goose run` | **0** | **0** | 1, with a clear message ᴿ | **0** |
 | OpenClaw 2026.12.21, `openclaw agent exec` | **0** | works | **0** | **0** |
 | OpenCode 2.6.7, `opencode run` | **0** | **0**, or works after `mcp list` | **0** | **0** |
